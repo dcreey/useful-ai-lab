@@ -114,7 +114,7 @@ window.PROJECTS = [
     tagline: "Learn Spanish vocabulary, with a focus on Mexican idioms.",
     description:
       "A flashcard app for Spanish vocabulary, especially Mexican idioms, phrases and terms. Includes an offline rules engine that points out Spanish mistakes in the Translate tab and dictionary search. It collects nothing and talks to no external services. Anyone can use, reuse and modify it.",
-    status: "beta",
+    status: "live",
     updated: "2026-12-09",
     platform: "iPhone",
     principles: ["free", "open-source", "on-device", "private"],
@@ -129,9 +129,13 @@ window.PROJECTS = [
       ]
     },
     next: "",
-    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/flasher" }],
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/us/app/el-pie/id6763797810" },
+      { label: "Source on GitHub", url: "https://github.com/dcreey/flasher" }
+    ],
     log: [
-      { date: "2026-12-09", text: "Offline Spanish checker added; unit and end-to-end test suites for TestFlight." }
+      { date: "2026-12-09", text: "Offline Spanish checker added; unit and end-to-end test suites for TestFlight." },
+      { date: "2026-11-18", text: "Version 1.13 on the App Store." }
     ]
   },
   {
@@ -140,8 +144,8 @@ window.PROJECTS = [
     tagline: "A trip budget you share with friends, in any currency.",
     description:
       "Track what you spend on a trip together. Expenses in any currency are converted with free exchange rates that are cached on the phone, so saving one never waits on the network. Share a trip with friends through iCloud, spread costs across every day of a trip, and set up repeating expenses. When a week closes, the trip gets a short piece of real history about a place you visited, from Wikipedia. In English and Spanish. It must cost nothing to run: no servers, no paid APIs.",
-    status: "building",
-    updated: "2026-11-17",
+    status: "live",
+    updated: "2026-11-18",
     platform: "iPhone",
     credit: "Riva Reed",
     principles: ["free", "no-server", "private"],
@@ -155,8 +159,9 @@ window.PROJECTS = [
       ]
     },
     next: "",
-    links: [],
+    links: [{ label: "App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936" }],
     log: [
+      { date: "2026-11-18", text: "Version 1.3 on the App Store." },
       { date: "2026-11-17", text: "Shared trips through iCloud, multi-currency expenses and weekly place stories." }
     ]
   },
