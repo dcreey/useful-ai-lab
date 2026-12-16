@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useful AI Lab</title>
+<meta name="description" content="An open notebook of projects that make AI useful for as many people as possible. Free first, open source, no servers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6b3a'/><circle cx='16' cy='16' r='6' fill='%23f6f4ee'/></svg>">
+<style>
+  :root {
+    --paper: #f6f4ee;
+    --card: #fffdf8;
+    --ink: #1b1b18;
+    --muted: #5f5d55;
+    --line: #dedad0;
+    --accent: #2f6b3a;
+    --accent-soft: #e3eee2;
+    --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --s-idea: #8a8578; --s-research: #7a5fa6; --s-prototype: #b06a1e;
+    --s-building: #2a6aa8; --s-beta: #1f8a7a; --s-live: #2f6b3a; --s-paused: #9a9a9a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141412; --card: #1c1c19; --ink: #ecebe5; --muted: #a3a197;
+      --line: #33322d; --accent: #7cc28a; --accent-soft: #22301f;
+      --s-idea: #a8a397; --s-research: #b49ae0; --s-prototype: #e0a35a;
+      --s-building: #7ab3ea; --s-beta: #5fcab8; --s-live: #7cc28a; --s-paused: #8a8a8a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.55 var(--sans);
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  .mark { display: flex; align-items: center; gap: 10px; font: 600 17px var(--serif); color: var(--ink); text-decoration: none; }
+  .dot { width: 18px; height: 18px; border-radius: 5px; background: var(--accent); position: relative; }
+  .dot::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--paper); }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 14px; }
+  nav a:hover { color: var(--ink); }
+
+  .hero { padding-top: 72px; padding-bottom: 48px; }
+  .eyebrow { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font: 500 clamp(34px, 5.5vw, 56px)/1.08 var(--serif); letter-spacing: -.015em; margin: 14px 0 18px; max-width: 16ch; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 58ch; margin: 0; }
+  .stats { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; }
+  .stat b { display: block; font: 500 32px var(--serif); }
+  .stat span { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font: 500 26px var(--serif); margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
+  .principle .n { font: 12px var(--mono); color: var(--accent); }
+  .principle h3 { font: 600 16px var(--sans); margin: 6px 0 4px; }
+  .principle p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px; }
+  .chip {
+    font: 13px var(--sans); padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip .c { color: var(--muted); margin-left: 4px; font-family: var(--mono); font-size: 11px; }
+  .chip[aria-pressed="true"] .c { color: inherit; opacity: .7; }
+  .search {
+    margin-left: auto; font: 14px var(--sans); padding: 7px 12px; border-radius: 8px; min-width: 200px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+    display: flex; flex-direction: column; gap: 12px; cursor: pointer; text-align: left;
+    font: inherit; color: inherit; transition: border-color .15s, transform .15s;
+  }
+  .card:hover, .card:focus-visible { border-color: var(--muted); transform: translateY(-1px); outline: none; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card h3 { font: 500 21px/1.2 var(--serif); margin: 0; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .meta { font: 12px var(--mono); color: var(--muted); }
+
+  .pill { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 6px; }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  .track { display: flex; gap: 4px; }
+  .track i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+  .track i.on { background: var(--sc); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tag { font: 11.5px var(--mono); padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+  .tag.low { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+
+  .method-line { font-size: 13.5px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 10px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .method-line b { color: var(--accent); font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-right: 4px; }
+  .method { background: var(--accent-soft); border-radius: 10px; padding: 16px 18px; }
+  .method p { margin: 0 0 8px; font-weight: 500; }
+  .method ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
+  .method li { margin: 4px 0; }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+
+  dialog {
+    width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 64px); border: 1px solid var(--line);
+    border-radius: 14px; padding: 0; background: var(--card); color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(20, 20, 18, .45); }
+  .dlg { padding: 28px 30px 30px; }
+  .dlg h2 { font-size: 30px; margin: 10px 0 8px; }
+  .dlg .tagline { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+  .dlg h4 { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 24px 0 8px; }
+  .dlg dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14.5px; }
+  .dlg dt { color: var(--muted); }
+  .dlg dd { margin: 0; }
+  .stages { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: var(--muted); margin-top: 6px; text-transform: uppercase; }
+  .stages .here { color: var(--sc); font-weight: 700; }
+  .log { list-style: none; padding: 0; margin: 0; }
+  .log li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
+  .log time { font: 12px var(--mono); color: var(--muted); padding-top: 2px; }
+  .close { position: sticky; top: 0; float: right; margin: 12px 12px 0 0; border: 0; background: none; color: var(--muted); font-size: 26px; cursor: pointer; line-height: 1; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    nav a:not(:last-child) { display: none; }
+    .hero { padding-top: 48px; padding-bottom: 32px; }
+    .stats { gap: 24px; }
+    .search { margin-left: 0; width: 100%; }
+    .grid { grid-template-columns: 1fr; }
+    .dlg { padding: 22px 20px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><span class="dot"></span><span id="siteTitle">Useful AI Lab</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#principles">Principles</a>
+      <a id="suggestLink" href="#" hidden>Suggest an idea</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">An open lab notebook</div>
+    <h1 id="mission">Making AI useful for as many people as possible.</h1>
+    <p class="lede">Small, practical tools built in the open. Free first, low-cost only where it has to be, open source wherever possible, and designed to run without a server to pay for or a company to trust.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section id="principles">
+    <div class="wrap">
+      <h2>Principles</h2>
+      <p class="sub">Every project here is held to the same rules.</p>
+      <div class="principles">
+        <div class="principle"><div class="n">01</div><h3>No cost first</h3><p>If it can be free to use and free to run, it is. Low-cost only when there is no other way, and the cost is stated.</p></div>
+        <div class="principle"><div class="n">02</div><h3>Open source</h3><p>Code, data pipelines and findings are published so anyone can check, reuse or fork them.</p></div>
+        <div class="principle"><div class="n">03</div><h3>No backend</h3><p>On-device, static files, or the user's own storage. Nothing that dies when a server bill goes unpaid.</p></div>
+        <div class="principle"><div class="n">04</div><h3>Private by default</h3><p>No accounts, no analytics, no ads. Your data stays with you.</p></div>
+        <div class="principle"><div class="n">05</div><h3>Built for everyone</h3><p>Plain language, public data, and tools that make sense to people of any income or background.</p></div>
+        <div class="principle"><div class="n">06</div><h3>Show the method</h3><p>Every project says how AI was used to make it, what people checked, and where AI was kept out, so others can do the same.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">What's being worked on, and how far along it is.</p>
+      <div class="controls" id="controls"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>This site has no backend, no cookies and no analytics. It's one HTML file and one data file.</span>
+    <a id="sourceLink" href="#" hidden>Source</a>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+
+<script src="projects.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SITE = window.SITE || {};
+  var PROJECTS = (window.PROJECTS || []).slice();
+  var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
+  var LABELS = {
+    "free": "free", "open-source": "open source", "no-server": "no server",
+    "on-device": "on-device", "private": "private", "public-data": "public data"
+  };
+  var state = { status: "all", q: "" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeUrl(u) { return /^(https?:|mailto:)/i.test(u || "") ? u : ""; }
+  function color(s) { return "var(--s-" + s + ")"; }
+  function fmtDate(d) {
+    if (!d) return "";
+    var t = new Date(d + "T00:00:00");
+    return isNaN(t) ? d : t.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  }
+  function stageIndex(s) { return STAGES.indexOf(s); }
+  function track(p) {
+    var idx = stageIndex(p.status);
+    return '<div class="track" style="--sc:' + color(p.status) + '" aria-hidden="true">' +
+      STAGES.map(function (_, i) { return '<i class="' + (idx >= 0 && i <= idx ? "on" : "") + '"></i>'; }).join("") +
+      "</div>";
+  }
+  function tags(p) {
+    var out = (p.principles || []).map(function (k) { return '<span class="tag">' + esc(LABELS[k] || k) + "</span>"; });
+    if (p.cost && p.cost.tier === "low") out.push('<span class="tag low">low cost</span>');
+    return out.join("");
+  }
+
+  // Site config
+  if (SITE.title) { document.getElementById("siteTitle").textContent = SITE.title; document.title = SITE.title; }
+  if (SITE.mission) document.getElementById("mission").textContent = SITE.mission;
+  [["suggestLink", SITE.suggestUrl], ["sourceLink", SITE.sourceUrl]].forEach(function (pair) {
+    var u = safeUrl(pair[1]);
+    if (u) { var a = document.getElementById(pair[0]); a.href = u; a.hidden = false; }
+  });
+
+  // Sort: most advanced stage first, then most recently updated
+  PROJECTS.sort(function (a, b) {
+    var pa = a.status === "paused" ? -1 : stageIndex(a.status);
+    var pb = b.status === "paused" ? -1 : stageIndex(b.status);
+    return pb - pa || String(b.updated).localeCompare(String(a.updated));
+  });
+
+  // Stats
+  var count = function (f) { return PROJECTS.filter(f).length; };
+  var active = count(function (p) { return ["prototype", "building", "beta"].indexOf(p.status) >= 0; });
+  var shipped = count(function (p) { return p.status === "live"; });
+  var free = count(function (p) { return (p.principles || []).indexOf("free") >= 0; });
+  document.getElementById("stats").innerHTML = [
+    [PROJECTS.length, "projects"], [active, "in progress"], [shipped, "live"], [free + " / " + PROJECTS.length, "free to use"]
+  ].map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
+
+  // Controls
+  var statuses = ["all"].concat(STAGES.concat(["paused"]).filter(function (s) {
+    return PROJECTS.some(function (p) { return p.status === s; });
+  }));
+  var controls = document.getElementById("controls");
+  controls.innerHTML = statuses.map(function (s) {
+    var n = s === "all" ? PROJECTS.length : count(function (p) { return p.status === s; });
+    return '<button class="chip" data-status="' + s + '" aria-pressed="' + (s === state.status) + '">' +
+      esc(s === "all" ? "All" : s[0].toUpperCase() + s.slice(1)) + '<span class="c">' + n + "</span></button>";
+  }).join("") + '<input class="search" id="q" type="search" placeholder="Search projects" aria-label="Search projects">';
+  controls.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.status = b.dataset.status;
+    controls.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b); });
+    render();
+  });
+  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value.trim().toLowerCase(); render(); });
+
+  // Grid
+  var grid = document.getElementById("grid");
+  function render() {
+    var list = PROJECTS.filter(function (p) {
+      if (state.status !== "all" && p.status !== state.status) return false;
+      if (!state.q) return true;
+      var m = p.method || {};
+      return [p.name, p.tagline, p.description, p.platform, (p.principles || []).join(" "), m.summary, (m.steps || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
+    });
+    grid.innerHTML = list.length ? list.map(function (p) {
+      return '<button class="card" data-slug="' + esc(p.slug) + '">' +
+        '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(p.status) + "</span>" +
+        '<span class="meta">' + esc(p.platform) + "</span></div>" +
+        "<h3>" + esc(p.name) + "</h3><p>" + esc(p.tagline) + "</p>" +
+        (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
+        (p.method && p.method.summary ? '<div class="method-line"><b>Method</b>' + esc(p.method.summary) + "</div>" : "") + track(p) +
+        '<div class="tags">' + tags(p) + "</div>" +
+        '<div class="meta">Updated ' + esc(fmtDate(p.updated)) + "</div></button>";
+    }).join("") : '<div class="empty">No projects match.</div>';
+  }
+  grid.addEventListener("click", function (e) {
+    var c = e.target.closest(".card");
+    if (c) location.hash = c.dataset.slug;
+  });
+  render();
+
+  // Detail dialog, addressable by #slug
+  var dlg = document.getElementById("detail");
+  function open(p) {
+    var idx = stageIndex(p.status);
+    var links = (p.links || []).filter(function (l) { return safeUrl(l.url); });
+    dlg.innerHTML = '<button class="close" aria-label="Close">&times;</button><div class="dlg" style="--sc:' + color(p.status) + '">' +
+      '<span class="pill" style="color:' + color(p.status) + '">' + esc(p.status) + "</span>" +
+      '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
+      track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
+        return '<span class="' + (i === idx ? "here" : "") + '">' + s + "</span>";
+      }).join("") + "</div>" +
+      "<h4>About</h4><p>" + esc(p.description) + "</p>" +
+      (p.method ? '<h4>Method: how AI was used</h4><div class="method">' +
+        (p.method.summary ? "<p>" + esc(p.method.summary) + "</p>" : "") +
+        ((p.method.steps || []).length ? "<ol>" + p.method.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "") +
+        "</div>" : "") +
+      "<h4>Details</h4><dl>" +
+        "<dt>Platform</dt><dd>" + esc(p.platform) + "</dd>" +
+        (p.credit ? "<dt>Made by</dt><dd>" + esc(p.credit) + "</dd>" : "") +
+        (p.cost ? "<dt>Cost to run</dt><dd>" + esc(p.cost.tier === "low" ? "Low" : "Free") + (p.cost.note ? " — " + esc(p.cost.note) : "") + "</dd>" : "") +
+        (p.next ? "<dt>Next</dt><dd>" + esc(p.next) + "</dd>" : "") +
+        "<dt>Updated</dt><dd>" + esc(fmtDate(p.updated)) + "</dd>" +
+      "</dl>" +
+      '<div class="tags" style="margin-top:16px">' + tags(p) + "</div>" +
+      (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+      }).join(" · ") + "</p>" : "") +
+      ((p.log || []).length ? '<h4>Progress log</h4><ul class="log">' + p.log.map(function (e) {
+        return '<li><time datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + "</time><span>" + esc(e.text) + "</span></li>";
+      }).join("") + "</ul>" : "") +
+      "</div>";
+    if (!dlg.open) dlg.showModal();
+  }
+  function route() {
+    var slug = decodeURIComponent(location.hash.slice(1));
+    var p = PROJECTS.filter(function (x) { return x.slug === slug; })[0];
+    if (p) open(p); else if (dlg.open) dlg.close();
+  }
+  function closeDlg() {
+    if (dlg.open) dlg.close();
+  }
+  dlg.addEventListener("click", function (e) {
+    if (e.target === dlg || e.target.closest(".close")) closeDlg();
+  });
+  dlg.addEventListener("close", function () {
+    if (PROJECTS.some(function (p) { return "#" + p.slug === location.hash; })) {
+      history.replaceState(null, "", location.pathname + location.search + "#projects");
+    }
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
