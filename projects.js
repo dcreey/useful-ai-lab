@@ -43,29 +43,29 @@ window.PROJECTS = [
     name: "Exnay: Opt Out Kit",
     tagline: "Get your personal data out of data brokers, from your phone.",
     description:
-      "An iPhone app that knows about 830 data brokers, works out the best way to opt out of each, does as much of it as it can on the phone, and walks you through the rest. No account, no server, no analytics, no ads. What you enter stays encrypted on your phone and goes only to the broker you opt out of. Supports California's DROP and Global Privacy Control, in English, French, Spanish and German.",
+      "An iPhone app that knows about 830 data brokers, works out the best way to opt out of each, does as much of it as it can on the phone, and walks you through the rest. No account, no tracking, no ads, and nothing that depends on our servers. What you enter stays encrypted on your phone and goes only to the broker you opt out of. Works with California's new one-step deletion request and the Global Privacy Control signal, in English, French, Spanish and German.",
     status: "building",
     updated: "2026-12-08",
     platform: "iPhone",
     principles: ["free", "open-source", "no-server", "private"],
-    cost: { tier: "free", note: "Runs entirely on the phone. MIT licensed." },
+    cost: { tier: "free", note: "Runs entirely on the phone. Free for anyone to use and copy." },
     method: {
-      summary: "Claude Code wrote the app and the tools that build its broker directory. No AI runs inside the app.",
+      summary: "Claude wrote the app and the tools that build its list of brokers. No AI runs inside the app.",
       steps: [
-        "Built with Claude Code: 384 of 391 commits were written together with Claude (Sonnet and Opus).",
-        "The directory of about 830 brokers is built by scripts, not by hand: they start from US state broker registries, then crawl each site's opt-out form and record what they find and when.",
-        "Instruction files for the AI (AGENTS.md, CLAUDE.md) and a written set of principles keep every change consistent: never solve a human check, never give legal advice, never send data anywhere but the broker.",
-        "Unit and interface tests check each change before it ships."
+        "Claude helped write almost all of it: 384 of 391 changes to the code.",
+        "The list of about 830 brokers is built automatically, not by hand: it starts from the official lists some US states keep, then visits each broker's opt-out page and records what it finds and when.",
+        "Written instructions for the AI and a set of principles keep every change consistent: never solve a human check, never give legal advice, never send data anywhere but the broker.",
+        "Automatic tests check every change before it reaches people."
       ]
     },
     next: "",
     support: [
       { label: "Report a broken opt-out", url: "https://github.com/dcreey/opt-out-kit/issues", text: "Brokers change their forms often. Tell us which one stopped working." },
-      { label: "Help with the code or data", url: "https://github.com/dcreey/opt-out-kit", text: "The broker list and state rules are plain files anyone can improve." }
+      { label: "Help with the code or data", url: "https://github.com/dcreey/opt-out-kit", text: "The broker list and state rules are open for anyone to improve." }
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/opt-out-kit" }],
     log: [
-      { date: "2026-12-08", text: "Daily opt-out queue, form filling, email opt-outs and optional automatic re-sends." }
+      { date: "2026-12-08", text: "A daily to-do list of opt-outs, filling in forms for you, opting out by email, and optional automatic repeats." }
     ]
   },
   {
@@ -73,18 +73,18 @@ window.PROJECTS = [
     name: "Medical Cost Map",
     tagline: "See what medical care costs on a map, in everyday words.",
     description:
-      "A free website that shows what care costs, from region to city down to a single hospital. Search for \"having a baby\" or \"mammogram\" and see prices at a glance. Built only from public data: the prices hospitals and insurers are required to publish, plus public CMS and Medicare datasets. The goal is that anyone, of any income or background, understands it immediately.",
+      "A free website that shows what care costs, from region to city down to a single hospital. Search for \"having a baby\" or \"mammogram\" and see prices at a glance. Built only from public data: the prices hospitals and insurers are required to publish, plus public Medicare data. The goal is that anyone, of any income or background, understands it immediately.",
     status: "building",
     updated: "2026-10-19",
-    platform: "Web + data",
+    platform: "Website",
     principles: ["free", "no-server", "public-data"],
-    cost: { tier: "low", note: "A data pipeline turns price files into a static dataset served from cloud storage. No app server." },
+    cost: { tier: "low", note: "Hospital price files are turned into simple data files and stored online for a small fee. Nothing else to run." },
     method: {
-      summary: "AI builds the data pipeline and turns everyday words into billing codes. It never produces a price.",
+      summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
       steps: [
-        "Built with Claude Code: 66 of 67 commits were written together with Claude.",
-        "The pipeline Claude wrote reads hospitals' published price files, which come in many shapes, and turns them into one static dataset.",
-        "Design: a language model maps everyday searches (\"having a baby\") to the right billing codes, or asks one clarifying question (vaginal birth or planned C-section?).",
+        "Claude helped write almost all of it: 66 of 67 changes to the code.",
+        "The tools Claude wrote read hospitals' published price files, which come in many different formats, and combine them into one.",
+        "Planned: an AI model matches everyday searches (\"having a baby\") to the right billing codes, or asks one clarifying question (vaginal birth or planned C-section?).",
         "Rule: numbers come from published data, never from AI."
       ]
     },
@@ -94,26 +94,26 @@ window.PROJECTS = [
     ],
     links: [],
     log: [
-      { date: "2026-10-19", text: "Pipeline ingests hospital price files for one metro (Chicago) and builds a national static dataset." }
+      { date: "2026-10-19", text: "Reads hospital price files for one city (Chicago) and builds the first national data." }
     ]
   },
   {
     slug: "pe-tracker",
-    name: "PE Tracker",
+    name: "Who Owns It?",
     tagline: "Is that business independent, a chain, or private-equity owned?",
     description:
-      "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Every source maps into one schema, so adding an industry means adding a source, not changing the app. Pilot region: Illinois.",
+      "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Adding a new kind of business means adding a new source of records, not rebuilding the map. Starting with Illinois.",
     status: "building",
     updated: "2026-10-08",
-    platform: "Web + data",
+    platform: "Website",
     principles: ["free", "no-server", "public-data"],
-    cost: { tier: "low", note: "Static site and data files on cloud storage. No app server." },
+    cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
     method: {
-      summary: "Claude Code built the public-records pipeline. A low-cost AI classifier is planned only where no registry exists.",
+      summary: "Claude built the tools that gather public records. Low-cost AI is planned only where no official ownership list exists.",
       steps: [
-        "Built with Claude Code: all 52 commits were written together with Claude.",
-        "Where ownership is on record, such as nursing homes in CMS data, classification uses that data directly, with no AI at runtime.",
-        "Plan for dentists and vets, which have no ownership registry: read each practice's website and have a low-cost language model classify it, tested first on a small Illinois sample with free tools."
+        "Claude helped write all of it: 52 of 52 changes to the code.",
+        "Where ownership is on record, such as nursing homes in Medicare's data, the map uses those records directly, with no AI.",
+        "Planned for dentists and vets, which have no official ownership list: read each practice's website and have a low-cost AI model sort it, tested first on a small Illinois sample with free tools."
       ]
     },
     next: "",
@@ -122,7 +122,7 @@ window.PROJECTS = [
     ],
     links: [],
     log: [
-      { date: "2026-10-08", text: "Illinois pilot: fetch, geocode, classify and build pipeline; nursing homes first." }
+      { date: "2026-10-08", text: "Illinois first: gathering records, placing businesses on the map and sorting them, starting with nursing homes." }
     ]
   },
   {
@@ -130,18 +130,18 @@ window.PROJECTS = [
     name: "El Pie",
     tagline: "Learn Spanish vocabulary, with a focus on Mexican idioms.",
     description:
-      "A flashcard app for Spanish vocabulary, especially Mexican idioms, phrases and terms. Includes an offline rules engine that points out Spanish mistakes in the Translate tab and dictionary search. It collects nothing and talks to no external services. Anyone can use, reuse and modify it.",
+      "A flashcard app for Spanish vocabulary, especially Mexican idioms, phrases and terms. It also points out Spanish mistakes as you type, even with no internet connection. It collects nothing and connects to nothing. Anyone can use, reuse and modify it.",
     status: "live",
     updated: "2026-12-09",
     platform: "iPhone",
     principles: ["free", "open-source", "on-device", "private"],
-    cost: { tier: "free", note: "Fully offline. No services to pay for." },
+    cost: { tier: "free", note: "Works with no internet connection. Nothing to pay for." },
     method: {
-      summary: "Claude Code built the app and researched the Spanish behind it. Tests check the content; no AI runs in the app.",
+      summary: "Claude built the app and researched the Spanish behind it. Automatic checks test the content; no AI runs in the app.",
       steps: [
-        "Built with Claude Code: 85 of 96 commits were written together with Claude.",
-        "Claude researched how Mexican Spanish differs from Spain's, and the notes and sources are kept in the repository.",
-        "Word lists and practice sentences were generated once by scripts, then reviewed, and data tests check them on every build.",
+        "Claude helped write most of it: 85 of 96 changes to the code.",
+        "Claude researched how Mexican Spanish differs from Spain's, and the notes and sources are published with the app.",
+        "Word lists and practice sentences were made once with AI, then reviewed, and automatic checks test them every time the app changes.",
         "Some grammar judgements are Claude's and haven't yet been checked by a native speaker. The docs say which."
       ]
     },
@@ -155,7 +155,7 @@ window.PROJECTS = [
       { label: "Source on GitHub", url: "https://github.com/dcreey/flasher" }
     ],
     log: [
-      { date: "2026-12-09", text: "Offline Spanish checker added; unit and end-to-end test suites for TestFlight." },
+      { date: "2026-12-09", text: "Spanish mistake checker added, plus automatic tests for the whole app." },
       { date: "2026-11-18", text: "Version 1.13 on the App Store." }
     ]
   },
@@ -164,19 +164,19 @@ window.PROJECTS = [
     name: "BananaBucks",
     tagline: "A trip budget you share with friends, in any currency.",
     description:
-      "Track what you spend on a trip together. Expenses in any currency are converted with free exchange rates that are cached on the phone, so saving one never waits on the network. Share a trip with friends through iCloud, spread costs across every day of a trip, and set up repeating expenses. When a week closes, the trip gets a short piece of real history about a place you visited, from Wikipedia. In English and Spanish. It must cost nothing to run: no servers, no paid APIs.",
+      "Track what you spend on a trip together. Expenses in any currency are converted with free exchange rates saved on the phone, so adding one never waits for the internet. Share a trip with friends through iCloud, spread costs across every day of a trip, and set up repeating expenses. When a week closes, the trip gets a short piece of real history about a place you visited, from Wikipedia. In English and Spanish. It must cost nothing to run: no servers and no paid services.",
     status: "live",
     updated: "2026-11-18",
     platform: "iPhone",
     credit: "Riva Reed",
     principles: ["free", "no-server", "private"],
-    cost: { tier: "free", note: "iCloud for sync and sharing, a free exchange-rate feed, Wikipedia's public API and Apple's on-device translation." },
+    cost: { tier: "free", note: "iCloud for syncing and sharing, free exchange rates, Wikipedia and Apple's built-in translation." },
     method: {
-      summary: "Built with Claude Code under a written rule: the app must cost nothing to run, so no paid AI at runtime.",
+      summary: "Built with Claude under a written rule: the app must cost nothing to run, so it never pays for AI.",
       steps: [
-        "All 50 commits were written together with Claude.",
-        "The instructions file the AI reads starts with the cost rule: no servers, no paid APIs (AI models included), nothing with metered pricing.",
-        "Where the app needs language, it uses free tools on the phone: Apple's on-device translation turns Wikipedia stories into Spanish."
+        "Claude helped write all of it: 50 of 50 changes to the code.",
+        "The instructions the AI reads start with the cost rule: no servers, no paid services (AI included), nothing that charges by use.",
+        "Where the app needs language, it uses free tools on the phone: Apple's built-in translation turns Wikipedia stories into Spanish."
       ]
     },
     next: "",
@@ -192,31 +192,40 @@ window.PROJECTS = [
   },
   {
     slug: "ai-court-filings",
-    name: "AI and Self-Represented Court Filings",
-    tagline: "How many people now go to court without a lawyer, with AI's help?",
+    name: "AI Detection for Court Filings",
+    tagline: "Count how many court filings read like AI wrote them, on your own computer.",
     description:
-      "Research into people who represent themselves in court (pro se) using AI to draft filings, built entirely on free public data. No court records whether a filing was written with AI, so the work ranks the signals that do exist, from a judge saying so to leftover chatbot text, and measures the trend. In federal civil cases, the share filed by a self-represented plaintiff rose from about 11–12% (2017–2021) to about 20% in 2026. A scan of 2,431 federal opinions found 491 likely cases, about 322 of them not in the main public database of AI-hallucination cases.",
-    status: "research",
-    updated: "2026-12-10",
-    platform: "Research",
-    principles: ["free", "no-server", "public-data"],
-    cost: { tier: "free", note: "Free public data (Federal Judicial Center, GovInfo, a public case database), run on a laptop with Python." },
+      "A free, open-source tool that estimates how much of a U.S. court filing reads like AI-generated text. It runs on your own computer, so filings never leave it. Since ChatGPT, the share of federal civil cases filed by people without a lawyer has risen from about 10–12% to about 17–20%, but no court records whether a filing used AI. The tool is built to count across many filings, not to judge one person: a score is evidence about writing style, not proof. On U.S. Supreme Court petitions from people without lawyers, it flagged 0 of 191 from before ChatGPT and 39 of 188 (21%) from 2024–25.",
+    status: "beta",
+    updated: "2026-12-15",
+    platform: "Mac, Windows or Linux",
+    principles: ["free", "open-source", "on-device", "private", "public-data"],
+    cost: { tier: "free", note: "Runs on your own computer with free models and free public training data. About 10 seconds a filing on an Apple-silicon Mac." },
     method: {
-      summary: "AI wrote the scripts that gather and search free court data. AI-text detectors were tested and found unreliable.",
+      summary: "Claude built the tool and the research behind it. An existing AI model does the scoring, and every result is tested on filings it never saw.",
       steps: [
-        "Claude Code wrote the Python scripts that download free public data (Federal Judicial Center case records, GovInfo opinions, a public database of AI-hallucination cases) and search it.",
-        "Signals were ranked from strongest (a judge's finding) to weakest (writing style), and the scan filters out common false matches, such as opinions that only cite other AI cases.",
-        "Citations in filings were checked automatically against real opinions.",
-        "Off-the-shelf AI-text detectors were tested on filings. One could not tell flagged filings from ordinary self-represented writing, which is a finding in itself."
+        "Claude wrote the tools that gather free public court records, and the detector itself: 6 of 7 changes to the code.",
+        "Off-the-shelf AI-text detectors were tested first. One could not tell flagged filings from ordinary self-represented writing, so the tool combines two kinds of evidence instead: a free AI-writing detector (EditLens) and about 70 grammar measures.",
+        "A filing is flagged only when both agree, which keeps false flags on pre-ChatGPT human filings to about 0–1.5% at the default setting.",
+        "Accuracy is measured on filings the tool never learned from, and the false-alarm test uses 992 filings written by people before ChatGPT existed.",
+        "The instructions warn against using a score to accuse or punish anyone. It is meant for studying groups of filings."
       ]
     },
     next: "",
     support: [
-      { label: "Pass it on", text: "Share it with legal aid groups, court staff or anyone helping people who represent themselves." }
+      { label: "Add human filings from your court", url: "https://github.com/dcreey/ai-detection-law/blob/main/CONTRIBUTING.md", text: "Local, pre-ChatGPT filings are the best way to make it accurate where you are." },
+      { label: "Report a wrong result or a problem", url: "https://github.com/dcreey/ai-detection-law/issues" },
+      { label: "Pass it on", text: "Share it with court researchers, legal aid groups and court staff." }
     ],
-    links: [],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/ai-detection-law" },
+      { label: "Model card", url: "https://github.com/dcreey/ai-detection-law/blob/main/docs/MODEL_CARD.md" },
+      { label: "Results", url: "https://github.com/dcreey/ai-detection-law/blob/main/docs/RESULTS.md" }
+    ],
     log: [
-      { date: "2026-12-10", text: "First full run: signal ranking, federal trend statistics and an opinion scan." }
+      { date: "2026-12-15", text: "Cost estimates for AI-assisted lawsuits; federal numbers reconciled with published studies." },
+      { date: "2026-12-14", text: "First public release: the detector, accuracy tests and Supreme Court results." },
+      { date: "2026-12-10", text: "First research results: ways to spot AI use, federal trends and a scan of judges' decisions." }
     ]
   }
 ];

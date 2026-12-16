@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Useful AI Lab</title>
-<meta name="description" content="An open notebook of projects that make AI useful for as many people as possible. Free first, open source, no servers.">
+<meta name="description" content="Free tools that make AI useful for as many people as possible. Free first, open for anyone, private by default.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6b3a'/><circle cx='16' cy='16' r='6' fill='%23f6f4ee'/></svg>">
 <style>
   :root {
@@ -160,9 +160,9 @@
 
 <main>
   <div class="wrap hero">
-    <div class="eyebrow">An open lab notebook</div>
+    <div class="eyebrow">Free tools, made in the open</div>
     <h1 id="mission">Making AI useful for as many people as possible.</h1>
-    <p class="lede">Small, practical tools built in the open. Free first, low-cost only where it has to be, open source wherever possible, and designed to run without a server to pay for or a company to trust.</p>
+    <p class="lede">Small, practical tools that anyone can use. Free first, low-cost only when it has to be, open for anyone to check, and made to work without a company to pay or to trust.</p>
     <div class="stats" id="stats"></div>
   </div>
 
@@ -171,12 +171,12 @@
       <h2>Principles</h2>
       <p class="sub">Every project here is held to the same rules.</p>
       <div class="principles">
-        <div class="principle"><div class="n">01</div><h3>No cost first</h3><p>If it can be free to use and free to run, it is. Low-cost only when there is no other way, and the cost is stated.</p></div>
-        <div class="principle"><div class="n">02</div><h3>Open source</h3><p>Code, data pipelines and findings are published so anyone can check, reuse or fork them.</p></div>
-        <div class="principle"><div class="n">03</div><h3>No backend</h3><p>On-device, static files, or the user's own storage. Nothing that dies when a server bill goes unpaid.</p></div>
-        <div class="principle"><div class="n">04</div><h3>Private by default</h3><p>No accounts, no analytics, no ads. Your data stays with you.</p></div>
+        <div class="principle"><div class="n">01</div><h3>Free first</h3><p>If it can be free to use and free to keep running, it is. When something has to cost money, it's kept low and we say so.</p></div>
+        <div class="principle"><div class="n">02</div><h3>Open for anyone</h3><p>The code, data and findings are published so anyone can check them, reuse them or build on them.</p></div>
+        <div class="principle"><div class="n">03</div><h3>Nothing to shut down</h3><p>Tools run on your own phone or computer, not on our servers. Nothing stops working because a bill went unpaid.</p></div>
+        <div class="principle"><div class="n">04</div><h3>Private by default</h3><p>No accounts, no tracking, no ads. Your information stays with you.</p></div>
         <div class="principle"><div class="n">05</div><h3>Built for everyone</h3><p>Plain language, public data, and tools that make sense to people of any income or background.</p></div>
-        <div class="principle"><div class="n">06</div><h3>Show the method</h3><p>Every project says how AI was used to make it, what people checked, and where AI was kept out, so others can do the same.</p></div>
+        <div class="principle"><div class="n">06</div><h3>Show how AI was used</h3><p>Every project says how AI was used to make it, what people checked, and where AI was kept out, so others can do the same.</p></div>
       </div>
     </div>
   </section>
@@ -193,7 +193,7 @@
 
 <footer>
   <div class="wrap">
-    <span>This site has no backend, no cookies and no analytics. It's one HTML file and one data file.</span>
+    <span>This site has no cookies, no tracking and no ads.</span>
     <a id="sourceLink" href="#" hidden>Source</a>
   </div>
 </footer>
@@ -207,9 +207,12 @@
   var SITE = window.SITE || {};
   var PROJECTS = (window.PROJECTS || []).slice();
   var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
+  // What people see for each stage. The keys above stay as they are in projects.js.
+  var STAGE_NAMES = { idea: "idea", research: "research", prototype: "trying out", building: "building", beta: "testing", live: "ready", paused: "paused" };
+  function stageName(s) { return STAGE_NAMES[s] || s; }
   var LABELS = {
-    "free": "free", "open-source": "open source", "no-server": "no server",
-    "on-device": "on-device", "private": "private", "public-data": "public data"
+    "free": "free", "open-source": "open for anyone", "no-server": "no servers",
+    "on-device": "runs on your device", "private": "private", "public-data": "public data"
   };
   var state = { status: "all", q: "" };
 
@@ -259,7 +262,7 @@
   var shipped = count(function (p) { return p.status === "live"; });
   var free = count(function (p) { return (p.principles || []).indexOf("free") >= 0; });
   document.getElementById("stats").innerHTML = [
-    [PROJECTS.length, "projects"], [active, "in progress"], [shipped, "live"], [free + " / " + PROJECTS.length, "free to use"]
+    [PROJECTS.length, "projects"], [active, "in progress"], [shipped, "ready to use"], [free + " / " + PROJECTS.length, "free to use"]
   ].map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
 
   // Controls
@@ -270,7 +273,7 @@
   controls.innerHTML = statuses.map(function (s) {
     var n = s === "all" ? PROJECTS.length : count(function (p) { return p.status === s; });
     return '<button class="chip" data-status="' + s + '" aria-pressed="' + (s === state.status) + '">' +
-      esc(s === "all" ? "All" : s[0].toUpperCase() + s.slice(1)) + '<span class="c">' + n + "</span></button>";
+      esc(s === "all" ? "All" : stageName(s)[0].toUpperCase() + stageName(s).slice(1)) + '<span class="c">' + n + "</span></button>";
   }).join("") + '<input class="search" id="q" type="search" placeholder="Search projects" aria-label="Search projects">';
   controls.addEventListener("click", function (e) {
     var b = e.target.closest(".chip");
@@ -292,11 +295,11 @@
     });
     grid.innerHTML = list.length ? list.map(function (p) {
       return '<button class="card" data-slug="' + esc(p.slug) + '">' +
-        '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(p.status) + "</span>" +
+        '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + "</span>" +
         '<span class="meta">' + esc(p.platform) + "</span></div>" +
         "<h3>" + esc(p.name) + "</h3><p>" + esc(p.tagline) + "</p>" +
         (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
-        (p.method && p.method.summary ? '<div class="method-line"><b>Method</b>' + esc(p.method.summary) + "</div>" : "") + track(p) +
+        (p.method && p.method.summary ? '<div class="method-line"><b>How AI helped</b>' + esc(p.method.summary) + "</div>" : "") + track(p) +
         '<div class="tags">' + tags(p) + "</div>" +
         '<div class="meta">Updated ' + esc(fmtDate(p.updated)) + "</div></button>";
     }).join("") : '<div class="empty">No projects match.</div>';
@@ -317,18 +320,18 @@
       support.unshift({ label: "Sponsor on GitHub", url: SITE.sponsorUrl, text: "Monthly or one-time, through GitHub. It pays for the time and the running costs." });
     }
     dlg.innerHTML = '<button class="close" aria-label="Close">&times;</button><div class="dlg" style="--sc:' + color(p.status) + '">' +
-      '<span class="pill" style="color:' + color(p.status) + '">' + esc(p.status) + "</span>" +
+      '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + "</span>" +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
-        return '<span class="' + (i === idx ? "here" : "") + '">' + s + "</span>";
+        return '<span class="' + (i === idx ? "here" : "") + '">' + stageName(s) + "</span>";
       }).join("") + "</div>" +
       "<h4>About</h4><p>" + esc(p.description) + "</p>" +
-      (p.method ? '<h4>Method: how AI was used</h4><div class="method">' +
+      (p.method ? '<h4>How AI was used</h4><div class="method">' +
         (p.method.summary ? "<p>" + esc(p.method.summary) + "</p>" : "") +
         ((p.method.steps || []).length ? "<ol>" + p.method.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "") +
         "</div>" : "") +
       "<h4>Details</h4><dl>" +
-        "<dt>Platform</dt><dd>" + esc(p.platform) + "</dd>" +
+        "<dt>Works on</dt><dd>" + esc(p.platform) + "</dd>" +
         (p.credit ? "<dt>Made by</dt><dd>" + esc(p.credit) + "</dd>" : "") +
         (p.cost ? "<dt>Cost to run</dt><dd>" + esc(p.cost.tier === "low" ? "Low" : "Free") + (p.cost.note ? " — " + esc(p.cost.note) : "") + "</dd>" : "") +
         (p.next ? "<dt>Next</dt><dd>" + esc(p.next) + "</dd>" : "") +
@@ -344,7 +347,7 @@
       (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
         return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       }).join(" · ") + "</p>" : "") +
-      ((p.log || []).length ? '<h4>Progress log</h4><ul class="log">' + p.log.map(function (e) {
+      ((p.log || []).length ? '<h4>Progress</h4><ul class="log">' + p.log.map(function (e) {
         return '<li><time datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + "</time><span>" + esc(e.text) + "</span></li>";
       }).join("") + "</ul>" : "") +
       "</div>";
