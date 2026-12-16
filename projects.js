@@ -67,7 +67,9 @@ window.PROJECTS = [
     goals: [
       "Release it on the App Store.",
       "Add New Jersey's and Connecticut's broker lists as those states open them in 2026–27.",
-      "Help people outside the US: start with national do-not-call and do-not-mail lists in the UK, Canada, Australia, France, Spain, Italy and Mexico."
+      "Help people outside the US: start with national do-not-call and do-not-mail lists in the UK, Canada, Australia, France, Spain, Italy and Mexico.",
+      "Make it for Android phones too.",
+      "Find new data brokers automatically as they appear, so the list stays complete without anyone checking by hand."
     ],
     support: [
       { label: "Report a broken opt-out", url: "https://github.com/dcreey/opt-out-kit/issues", text: "Brokers change their forms often. Tell us which one stopped working." },
