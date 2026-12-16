@@ -136,7 +136,7 @@
 
   @media (max-width: 640px) {
     .wrap { padding: 0 18px; }
-    nav a:not(:last-child) { display: none; }
+    nav a:not(#suggestLink) { display: none; }
     .hero { padding-top: 48px; padding-bottom: 32px; }
     .stats { gap: 24px; }
     .search { margin-left: 0; width: 100%; }
@@ -154,6 +154,7 @@
       <a href="#projects">Projects</a>
       <a href="#principles">Principles</a>
       <a id="suggestLink" href="#" hidden>Suggest an idea</a>
+      <a id="addLink" href="#" hidden>Add your project</a>
     </nav>
   </div>
 </header>
@@ -184,7 +185,7 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">What's being worked on, and how far along it is.</p>
+      <p class="sub">What's being worked on, and how far along it is.<span id="addLine" hidden> Built something that fits? <a id="addLink2" href="#">Add your project</a>.</span></p>
       <div class="controls" id="controls"></div>
       <div class="grid" id="grid"></div>
     </div>
@@ -244,9 +245,10 @@
   // Site config
   if (SITE.title) { document.getElementById("siteTitle").textContent = SITE.title; document.title = SITE.title; }
   if (SITE.mission) document.getElementById("mission").textContent = SITE.mission;
-  [["suggestLink", SITE.suggestUrl], ["sourceLink", SITE.sourceUrl]].forEach(function (pair) {
+  [["suggestLink", SITE.suggestUrl], ["addLink", SITE.addProjectUrl], ["addLink2", SITE.addProjectUrl], ["sourceLink", SITE.sourceUrl]].forEach(function (pair) {
     var u = safeUrl(pair[1]);
     if (u) { var a = document.getElementById(pair[0]); a.href = u; a.hidden = false; }
+    if (u && pair[0] === "addLink2") document.getElementById("addLine").hidden = false;
   });
 
   // Sort: most advanced stage first, then most recently updated

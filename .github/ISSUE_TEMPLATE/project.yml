@@ -1,0 +1,79 @@
+name: Add your project
+description: You built a tool, app or study that uses AI to help people, and want it listed.
+title: "Project: "
+labels: ["project"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing what you built. Plain words are perfect.
+        Projects listed on Useful AI Lab are free (or low-cost) to use, private, and say how AI was used to make them. Everything here is public, so please don't include anyone's personal details.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do, and for whom?
+      description: One or two sentences, the way you'd explain it to a friend.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Where can people find it?
+      description: Website, App Store or Google Play page, source code, or a write-up.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: How far along is it?
+      options:
+        - Trying out (an early version)
+        - Building
+        - Testing (people can try it)
+        - Ready to use
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: How was AI used to make it?
+      description: What did AI do, what did people check, and where is AI deliberately not used? Every project on the site answers this, so others can learn from it.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What does it cost?
+      description: To use, and to keep running. Say if it needs an account, shows ads or collects data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Which of these are true?
+      description: None are required, but they're what the site looks for.
+      options:
+        - label: Free to use
+        - label: The code is public (open source)
+        - label: Works without a company's servers
+        - label: Runs on your own phone or computer
+        - label: No account, tracking or ads
+        - label: Built on public data
+  - type: input
+    id: credit
+    attributes:
+      label: Who made it?
+      description: The name to credit on the site. Leave blank to be listed without a name.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I made this project, or I have permission from the people who did to have it listed.
+          required: true

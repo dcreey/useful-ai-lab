@@ -32,6 +32,8 @@ window.SITE = {
   // Examples: "https://github.com/you/useful-ai-lab/issues/new", "mailto:hello@example.org"
   suggestUrl: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml",
   sourceUrl: "https://github.com/dcreey/useful-ai-lab",
+  // Where people can send a project they already built. Leave "" to hide the link.
+  addProjectUrl: "https://github.com/dcreey/useful-ai-lab/issues/new?template=project.yml",
   // Your GitHub Sponsors page, e.g. "https://github.com/sponsors/dcreey".
   // Leave "" until Sponsors is approved; the sponsor link stays hidden until then.
   sponsorUrl: "https://github.com/sponsors/dcreey"
