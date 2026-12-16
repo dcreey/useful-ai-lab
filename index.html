@@ -90,6 +90,7 @@
   .meta { font: 12px var(--mono); color: var(--muted); }
 
   .pill { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 6px; }
+  .pill .note { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12.5px; }
   .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 
   .track { display: flex; gap: 4px; }
@@ -304,7 +305,7 @@
     });
     grid.innerHTML = list.length ? list.map(function (p) {
       return '<button class="card" data-slug="' + esc(p.slug) + '">' +
-        '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + "</span>" +
+        '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
         '<span class="meta">' + esc(p.platform) + "</span></div>" +
         "<h3>" + esc(p.name) + "</h3><p>" + esc(p.tagline) + "</p>" +
         (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
@@ -335,7 +336,7 @@
       support.unshift({ label: "Sponsor on GitHub", url: SITE.sponsorUrl, text: "Monthly or one-time, through GitHub. It pays for the time and the running costs." });
     }
     return '<div class="dlg" style="--sc:' + color(p.status) + '">' +
-      '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + "</span>" +
+      '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
         return '<span class="' + (i === idx ? "here" : "") + '">' + stageName(s) + "</span>";

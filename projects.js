@@ -9,6 +9,7 @@
 //   tagline     one line: what it does for a person
 //   description a few sentences
 //   status      idea | research | prototype | building | beta | live | paused
+//   statusNote  optional few words shown next to the stage, e.g. "Waiting for App Store review"
 //   updated     YYYY-MM-DD of the last real progress
 //   platform    e.g. "iPhone", "Web", "Data"
 //   principles  any of: free, open-source, no-server, on-device, private, public-data
@@ -46,8 +47,9 @@ window.PROJECTS = [
     tagline: "Get your personal data out of data brokers, from your phone.",
     description:
       "An iPhone app that knows about 830 data brokers, works out the best way to opt out of each, does as much of it as it can on the phone, and walks you through the rest. No account, no tracking, no ads, and nothing that depends on our servers. What you enter stays encrypted on your phone and goes only to the broker you opt out of. Works with California's new one-step deletion request and the Global Privacy Control signal, in English, French, Spanish and German.",
-    status: "building",
-    updated: "2026-12-08",
+    status: "beta",
+    statusNote: "Waiting for App Store review",
+    updated: "2026-12-16",
     platform: "iPhone",
     principles: ["free", "open-source", "no-server", "private"],
     cost: { tier: "free", note: "Runs entirely on the phone. Free for anyone to use and copy." },
@@ -67,6 +69,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/opt-out-kit" }],
     log: [
+      { date: "2026-12-16", text: "Sent to Apple for App Store review." },
       { date: "2026-12-08", text: "A daily to-do list of opt-outs, filling in forms for you, opting out by email, and optional automatic repeats." }
     ]
   },
