@@ -133,9 +133,9 @@ window.PROJECTS = [
   {
     slug: "el-pie",
     name: "El Pie",
-    tagline: "Learn Spanish vocabulary, with a focus on Mexican idioms.",
+    tagline: "Learn Spanish the way it's spoken in Mexico: dictionary, translator, drills and courses, all on your phone.",
     description:
-      "A flashcard app for Spanish vocabulary, especially Mexican idioms, phrases and terms. It also points out Spanish mistakes as you type, even with no internet connection. It collects nothing and connects to nothing. Anyone can use, reuse and modify it.",
+      "A free Spanish app with a Mexican focus. A 42,000-word dictionary with phrases, sayings, regional meanings and full conjugations for more than 4,400 verbs. A translator that puts Spanish into Mexican wording and checks your own Spanish as you type, explaining each mistake. Verb drills with fill-in-the-blank sentences across 28 tenses. Courses on the subjunctive (89 steps) and on por vs para, with a checker that picks the right one and says why. Flashcards that start from a placement quiz. Switch between Mexican and Colombian Spanish. It collects nothing and connects to nothing, and anyone can use, reuse and modify it.",
     status: "live",
     updated: "2026-12-09",
     platform: "iPhone",
@@ -144,8 +144,9 @@ window.PROJECTS = [
     method: {
       summary: "Claude built the app and researched the Spanish behind it. Automatic checks test the content; no AI runs in the app.",
       steps: [
-        "Claude helped write most of it: 85 of 96 changes to the code.",
-        "Claude researched how Mexican Spanish differs from Spain's, and the notes and sources are published with the app.",
+        "Claude helped write most of it: 88 of 97 changes to the code.",
+        "Claude researched how Mexican Spanish differs from Spain's, the rules of the subjunctive and of por vs para, and checked irregular verbs against Wiktionary and the Royal Spanish Academy's lists. The research and sources are published with the app.",
+        "The por vs para checker was tested on 500 sentences it had never seen: right 93% of the time, and 98% when it says it's sure.",
         "Word lists and practice sentences were made once with AI, then reviewed, and automatic checks test them every time the app changes.",
         "Some grammar judgements are Claude's and haven't yet been checked by a native speaker. The docs say which."
       ]
@@ -160,8 +161,13 @@ window.PROJECTS = [
       { label: "Source on GitHub", url: "https://github.com/dcreey/flasher" }
     ],
     log: [
-      { date: "2026-12-09", text: "Spanish mistake checker added, plus automatic tests for the whole app." },
-      { date: "2026-11-18", text: "Version 1.13 on the App Store." }
+      { date: "2026-12-09", text: "Automatic tests for the whole app; the Spanish checker accepts Mexican-only words like checar." },
+      { date: "2026-11-19", text: "Por vs para course and checker added." },
+      { date: "2026-11-18", text: "Version 1.13 on the App Store." },
+      { date: "2026-11-07", text: "Subjunctive course added to a new Learn tab." },
+      { date: "2026-11-05", text: "Verb drills: fill-in-the-blank sentences in 28 tenses." },
+      { date: "2026-10-31", text: "Translator added, with Mexican wording and a checker for your own Spanish." },
+      { date: "2026-10-30", text: "42,000-word dictionary with search in English or Spanish." }
     ]
   },
   {
