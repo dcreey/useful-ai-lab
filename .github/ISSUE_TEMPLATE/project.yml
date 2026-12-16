@@ -53,6 +53,11 @@ body:
       description: To use, and to keep running. Say if it needs an account, shows ads or collects data.
     validations:
       required: true
+  - type: textarea
+    id: support
+    attributes:
+      label: How can people support it?
+      description: Links and ways to help, for example a donation or sponsor page, where to report problems, an App Store page to rate it, or help you're looking for (testers, translators, data). Optional.
   - type: checkboxes
     id: principles
     attributes:

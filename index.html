@@ -129,6 +129,10 @@
   .log { list-style: none; padding: 0; margin: 0; }
   .log li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .log time { font: 12px var(--mono); color: var(--muted); padding-top: 2px; }
+  #page { padding-top: 8px; padding-bottom: 48px; }
+  #page .dlg { padding: 0; }
+  #page .back { display: inline-block; padding: 14px 0 6px; color: var(--accent); text-decoration: none; font-size: 15px; }
+  body.paged main { display: none; }
   .close { position: sticky; top: 0; float: right; margin: 12px 12px 0 0; border: 0; background: none; color: var(--muted); font-size: 26px; cursor: pointer; line-height: 1; }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
@@ -191,6 +195,7 @@
     </div>
   </section>
 </main>
+<article id="page" class="wrap" hidden aria-labelledby="dTitle"></article>
 
 <footer>
   <div class="wrap">
@@ -312,16 +317,22 @@
   });
   render();
 
-  // Detail dialog, addressable by #slug
+  // Project detail, addressable by #slug.
+  // Wide screens: a dialog over the list. Phones: its own page, so Back works like any page.
   var dlg = document.getElementById("detail");
-  function open(p) {
+  var page = document.getElementById("page");
+  var phone = window.matchMedia("(max-width: 640px)");
+  var fromList = false;   // opened from the list in this visit, so Back returns there
+  var listScroll = null; // where the list was scrolled; null if a project was opened straight from a link
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function detailHtml(p) {
     var idx = stageIndex(p.status);
     var links = (p.links || []).filter(function (l) { return safeUrl(l.url); });
     var support = (p.support || []).slice();
     if (SITE.sponsorUrl && safeUrl(SITE.sponsorUrl) && p.sponsor !== false) {
       support.unshift({ label: "Sponsor on GitHub", url: SITE.sponsorUrl, text: "Monthly or one-time, through GitHub. It pays for the time and the running costs." });
     }
-    dlg.innerHTML = '<button class="close" aria-label="Close">&times;</button><div class="dlg" style="--sc:' + color(p.status) + '">' +
+    return '<div class="dlg" style="--sc:' + color(p.status) + '">' +
       '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + "</span>" +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
@@ -340,37 +351,77 @@
         "<dt>Updated</dt><dd>" + esc(fmtDate(p.updated)) + "</dd>" +
       "</dl>" +
       '<div class="tags" style="margin-top:16px">' + tags(p) + "</div>" +
+      (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
+        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
+      }).join(" · ") + "</p>" : "") +
       (support.length ? '<h4>How to support</h4><ul class="support">' + support.map(function (s) {
         var label = s.url && safeUrl(s.url)
           ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>"
           : "<b>" + esc(s.label) + "</b>";
         return "<li>" + label + (s.text ? " <span>— " + esc(s.text) + "</span>" : "") + "</li>";
       }).join("") + "</ul>" : "") +
-      (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
-        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
-      }).join(" · ") + "</p>" : "") +
       ((p.log || []).length ? '<h4>Progress</h4><ul class="log">' + p.log.map(function (e) {
         return '<li><time datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + "</time><span>" + esc(e.text) + "</span></li>";
       }).join("") + "</ul>" : "") +
       "</div>";
+  }
+  function current() {
+    var slug = decodeURIComponent(location.hash.slice(1));
+    return PROJECTS.filter(function (x) { return x.slug === slug; })[0];
+  }
+  function showPage(p) {
+    if (dlg.open) dlg.close();
+    dlg.innerHTML = "";
+    if (!document.body.classList.contains("paged")) listScroll = fromList ? window.scrollY : null;
+    page.innerHTML = '<a class="back" href="#projects">&larr; All projects</a>' + detailHtml(p);
+    document.body.classList.add("paged");
+    page.hidden = false;
+    window.scrollTo(0, 0);
+    document.title = p.name + " · " + (SITE.title || "Useful AI Lab");
+  }
+  function hidePage() {
+    if (!document.body.classList.contains("paged")) return;
+    document.body.classList.remove("paged");
+    page.hidden = true;
+    page.innerHTML = "";
+    var target = location.hash && location.hash !== "#projects" && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else if (listScroll === null) document.getElementById("projects").scrollIntoView();
+    else window.scrollTo(0, listScroll);
+  }
+  function showDialog(p) {
+    hidePage();
+    dlg.innerHTML = '<button class="close" aria-label="Close">&times;</button>' + detailHtml(p);
+    dlg.scrollTop = 0;
     if (!dlg.open) dlg.showModal();
   }
   function route() {
-    var slug = decodeURIComponent(location.hash.slice(1));
-    var p = PROJECTS.filter(function (x) { return x.slug === slug; })[0];
-    if (p) open(p); else if (dlg.open) dlg.close();
-  }
-  function closeDlg() {
-    if (dlg.open) dlg.close();
-  }
-  dlg.addEventListener("click", function (e) {
-    if (e.target === dlg || e.target.closest(".close")) closeDlg();
-  });
-  dlg.addEventListener("close", function () {
-    if (PROJECTS.some(function (p) { return "#" + p.slug === location.hash; })) {
-      history.replaceState(null, "", location.pathname + location.search + "#projects");
+    var p = current();
+    if (!p) {
+      fromList = false;
+      if (dlg.open) dlg.close();
+      hidePage();
+      document.title = SITE.title || "Useful AI Lab";
+      return;
     }
+    if (phone.matches) showPage(p); else showDialog(p);
+  }
+  // Leave a project: go back if we came from the list, otherwise replace it with the list.
+  function leave() {
+    if (!current()) return;
+    if (fromList) history.back();
+    else { history.replaceState(null, "", location.pathname + location.search + "#projects"); route(); }
+  }
+  grid.addEventListener("click", function (e) { if (e.target.closest(".card")) fromList = true; }, true);
+  dlg.addEventListener("click", function (e) {
+    if (e.target === dlg || e.target.closest(".close")) dlg.close();
   });
+  // The close event arrives a moment later; ignore it when the dialog closed to show the page.
+  dlg.addEventListener("close", function () { if (!document.body.classList.contains("paged")) leave(); });
+  page.addEventListener("click", function (e) {
+    if (e.target.closest(".back")) { e.preventDefault(); leave(); }
+  });
+  phone.addEventListener("change", function () { if (current()) route(); });
   window.addEventListener("hashchange", route);
   route();
 })();
