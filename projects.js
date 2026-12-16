@@ -196,12 +196,12 @@ window.PROJECTS = [
     name: "BananaBucks",
     tagline: "A trip budget you share with friends, in any currency.",
     description:
-      "Track what you spend on a trip together. Expenses in any currency are converted with free exchange rates saved on the phone, so adding one never waits for the internet. Share a trip with friends through iCloud, spread costs across every day of a trip, and set up repeating expenses. When a week closes, the trip gets a short piece of real history about a place you visited, from Wikipedia. In English and Spanish. It must cost nothing to run: no servers and no paid services.",
+      "Track what you spend on a trip together. Expenses in any currency are converted with free exchange rates saved on the phone, so adding one never waits for the internet. Share a trip with friends through iCloud, spread costs across every day of a trip, and set up repeating expenses. When a week closes, the trip gets a short piece of real history about a place you visited, from Wikipedia. In English and Spanish. It must cost nothing to run: no servers and no paid services. Anyone can use, reuse and modify it.",
     status: "live",
-    updated: "2026-11-18",
+    updated: "2026-12-16",
     platform: "iPhone",
     credit: "Riva Reed",
-    principles: ["free", "no-server", "private"],
+    principles: ["free", "open-source", "no-server", "private"],
     cost: { tier: "free", note: "iCloud for syncing and sharing, free exchange rates, Wikipedia and Apple's built-in translation." },
     method: {
       summary: "Built with Claude under a written rule: the app must cost nothing to run, so it never pays for AI.",
@@ -212,15 +212,17 @@ window.PROJECTS = [
       ]
     },
     next: "",
-    goals: [
-      "Open the code so anyone can use, reuse and improve it."
-    ],
     sponsor: false,
     support: [
-      { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936?action=write-review", text: "Ratings help other travellers find it." }
+      { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936?action=write-review", text: "Ratings help other travellers find it." },
+      { label: "Report a problem", url: "https://github.com/dcreey/banana-bucks/issues" }
     ],
-    links: [{ label: "App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936" }],
+    links: [
+      { label: "App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936" },
+      { label: "Source on GitHub", url: "https://github.com/dcreey/banana-bucks" }
+    ],
     log: [
+      { date: "2026-12-16", text: "The code is now open for anyone on GitHub." },
       { date: "2026-11-18", text: "Version 1.3 on the App Store." },
       { date: "2026-11-17", text: "Shared trips through iCloud, multi-currency expenses and weekly place stories." }
     ]
