@@ -19,3 +19,4 @@ Every tool is free first (low-cost only when it has to be), open for anyone to c
 - [Add a project you built](https://github.com/dcreey/useful-ai-lab/issues/new?template=project.yml)
 - [Sponsor the work](https://github.com/sponsors/dcreey)
 - [Source code for this site](https://github.com/dcreey/useful-ai-lab)
+- [Terms of use](https://usefulailab.org/terms.html)
