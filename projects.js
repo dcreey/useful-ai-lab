@@ -19,6 +19,7 @@
 //               Every project has one. Say what AI did, what people checked, and
 //               where AI is deliberately not used.
 //   next        the next milestone
+//   goals       future goals, in plain words: ["...", "..."]. Shown under "Future goals".
 //   links       [{ label, url }] — only public URLs. Leave empty if private.
 //   support     ways people can help: [{ label, url, text }]. url is optional.
 //               Shown under "How to support", after the sponsor link.
@@ -63,6 +64,11 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    goals: [
+      "Release it on the App Store.",
+      "Add New Jersey's and Connecticut's broker lists as those states open them in 2026–27.",
+      "Help people outside the US: start with national do-not-call and do-not-mail lists in the UK, Canada, Australia, France, Spain, Italy and Mexico."
+    ],
     support: [
       { label: "Report a broken opt-out", url: "https://github.com/dcreey/opt-out-kit/issues", text: "Brokers change their forms often. Tell us which one stopped working." },
       { label: "Help with the code or data", url: "https://github.com/dcreey/opt-out-kit", text: "The broker list and state rules are open for anyone to improve." }
@@ -94,6 +100,11 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    goals: [
+      "Launch for the Chicago area with 5–10 common services, such as having a baby, a mammogram, an MRI and a colonoscopy, in English and Spanish.",
+      "Show it to 10–15 people and check they understand it at a glance before going further.",
+      "Grow state by state toward the whole country, with prices refreshed every month."
+    ],
     support: [
       { label: "Pass it on", text: "Share it with someone facing a medical bill." }
     ],
@@ -122,6 +133,11 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    goals: [
+      "Check the dentist and vet results by hand, then cover every one in Illinois.",
+      "Add more kinds of business: hospice and home health owners, doctors' practices, home services and funeral homes.",
+      "Expand from Illinois to more states."
+    ],
     support: [
       { label: "Pass it on", text: "Share it with someone choosing a nursing home, dentist or vet." }
     ],
@@ -133,9 +149,9 @@ window.PROJECTS = [
   {
     slug: "el-pie",
     name: "El Pie",
-    tagline: "Learn Spanish the way it's spoken in Mexico: dictionary, translator, drills and courses, all on your phone.",
+    tagline: "Learn Spanish the way it's spoken in Mexico and Colombia: dictionary, translator, drills and courses, all on your phone.",
     description:
-      "A free Spanish app with a Mexican focus. A 42,000-word dictionary with phrases, sayings, regional meanings and full conjugations for more than 4,400 verbs. A translator that puts Spanish into Mexican wording and checks your own Spanish as you type, explaining each mistake. Verb drills with fill-in-the-blank sentences across 28 tenses. Courses on the subjunctive (89 steps) and on por vs para, with a checker that picks the right one and says why. Flashcards that start from a placement quiz. Switch between Mexican and Colombian Spanish. It collects nothing and connects to nothing, and anyone can use, reuse and modify it.",
+      "A free Spanish app for the Spanish of Mexico and Colombia. A 42,000-word dictionary with phrases, sayings, regional meanings and full conjugations for more than 4,400 verbs. A translator that puts Spanish into Mexican wording and checks your own Spanish as you type, explaining each mistake. Verb drills with fill-in-the-blank sentences across 28 tenses. Courses on the subjunctive (89 steps) and on por vs para, with a checker that picks the right one and says why. Flashcards that start from a placement quiz. Switch between Mexican and Colombian Spanish for the words, meanings and translations. It collects nothing and connects to nothing, and anyone can use, reuse and modify it.",
     status: "live",
     updated: "2026-12-09",
     platform: "iPhone",
@@ -152,13 +168,18 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    goals: [
+      "Support the Spanish of every Spanish-speaking country, not just Mexico and Colombia.",
+      "Keep the words and regional meanings up to date, refreshed on a regular schedule.",
+      "Have native speakers check the grammar rules that only Claude has reviewed so far."
+    ],
     support: [
       { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/el-pie/id6763797810?action=write-review", text: "Ratings help other learners find it." },
-      { label: "Check the Spanish", url: "https://github.com/dcreey/flasher/issues", text: "Native speakers especially: report a wrong word, idiom or grammar rule." }
+      { label: "Check the Spanish", url: "https://github.com/dcreey/el-pie/issues", text: "Native speakers especially: report a wrong word, idiom or grammar rule." }
     ],
     links: [
       { label: "App Store", url: "https://apps.apple.com/us/app/el-pie/id6763797810" },
-      { label: "Source on GitHub", url: "https://github.com/dcreey/flasher" }
+      { label: "Source on GitHub", url: "https://github.com/dcreey/el-pie" }
     ],
     log: [
       { date: "2026-12-09", text: "Automatic tests for the whole app; the Spanish checker accepts Mexican-only words like checar." },
@@ -191,6 +212,9 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    goals: [
+      "Open the code so anyone can use, reuse and improve it."
+    ],
     sponsor: false,
     support: [
       { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936?action=write-review", text: "Ratings help other travellers find it." }
@@ -223,6 +247,11 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    goals: [
+      "Test it on filings from more courts, starting with human filings written before ChatGPT.",
+      "Help courts and researchers count AI-assisted filings year by year, so changes and new rules can be measured.",
+      "Get better at spotting filings where only part of the text came from AI."
+    ],
     support: [
       { label: "Add human filings from your court", url: "https://github.com/dcreey/ai-detection-law/blob/main/CONTRIBUTING.md", text: "Local, pre-ChatGPT filings are the best way to make it accurate where you are." },
       { label: "Report a wrong result or a problem", url: "https://github.com/dcreey/ai-detection-law/issues" },

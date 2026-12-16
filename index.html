@@ -108,6 +108,8 @@
   .method p { margin: 0 0 8px; font-weight: 500; }
   .method ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
   .method li { margin: 4px 0; }
+  .goals { margin: 0; padding-left: 20px; font-size: 14.5px; }
+  .goals li { margin: 4px 0; }
   .support { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
   .support li { padding: 6px 0; border-top: 1px solid var(--line); }
   .support li:first-child { border-top: 0; }
@@ -301,7 +303,7 @@
       if (state.status !== "all" && p.status !== state.status) return false;
       if (!state.q) return true;
       var m = p.method || {};
-      return [p.name, p.tagline, p.description, p.platform, (p.principles || []).join(" "), m.summary, (m.steps || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
+      return [p.name, p.tagline, p.description, p.platform, (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
     });
     grid.innerHTML = list.length ? list.map(function (p) {
       return '<button class="card" data-slug="' + esc(p.slug) + '">' +
@@ -354,6 +356,7 @@
         "<dt>Updated</dt><dd>" + esc(fmtDate(p.updated)) + "</dd>" +
       "</dl>" +
       '<div class="tags" style="margin-top:16px">' + tags(p) + "</div>" +
+      ((p.goals || []).length ? '<h4>Future goals</h4><ul class="goals">' + p.goals.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" : "") +
       (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
         return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       }).join(" · ") + "</p>" : "") +
