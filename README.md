@@ -8,7 +8,7 @@ It is a static site with no backend, build step, dependencies, cookies or analyt
 
 ## Add or update a project
 
-Edit `projects.js`. Every field is described at the top of the file. A minimal entry:
+Edit `projects.js`. Every field is described at the top of the file. If you add, remove or rename a project, update its line in `llms.txt` too, and the date in `sitemap.xml`. A minimal entry:
 
 ```js
 {

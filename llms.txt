@@ -1,0 +1,21 @@
+# Useful AI Lab
+
+> Free tools that make AI useful for as many people as possible. AI can now do much of the research, building and checking that used to take a team of engineers months, which puts problems within reach that no one was being paid to solve. Every project says how AI was used to make it, what people checked, and where AI was kept out.
+
+Every tool is free first (low-cost only when it has to be), open for anyone to check, private by default, and made to work without a company to pay or to trust. The full, current list of projects, with their stage, how AI was used, future goals and how to support them, is in [projects.js](https://usefulailab.org/projects.js).
+
+## Projects
+
+- [Exnay: Opt Out Kit](https://github.com/dcreey/opt-out-kit): free iPhone app that gets your personal data out of about 830 data brokers. Waiting for App Store review.
+- [El Pie](https://github.com/dcreey/el-pie): free Spanish app for the Spanish of Mexico and Colombia: dictionary, translator that checks your Spanish, verb drills, and courses on the subjunctive and por vs para. [App Store](https://apps.apple.com/us/app/el-pie/id6763797810)
+- [BananaBucks](https://github.com/dcreey/banana-bucks): free trip budget you share with friends, in any currency. By Riva Reed. [App Store](https://apps.apple.com/us/app/bananabucks/id6821101936)
+- [AI Detection for Court Filings](https://github.com/dcreey/ai-detection-law): free tool that estimates how much of a U.S. court filing reads like AI wrote it, run on your own computer. For studying groups of filings, not for accusing anyone.
+- Medical Cost Map: what medical care costs on a map, in everyday words, from published hospital prices. In progress; code not yet public.
+- Who Owns It?: a map of whether local businesses are independent, a chain, or owned by private equity, from public records. In progress; code not yet public.
+
+## Take part
+
+- [Suggest an idea](https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml)
+- [Add a project you built](https://github.com/dcreey/useful-ai-lab/issues/new?template=project.yml)
+- [Sponsor the work](https://github.com/sponsors/dcreey)
+- [Source code for this site](https://github.com/dcreey/useful-ai-lab)
