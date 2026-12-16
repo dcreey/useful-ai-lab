@@ -30,8 +30,8 @@ window.SITE = {
   mission: "Making AI useful for as many people as possible.",
   // Where people can suggest ideas or reach you. Leave "" to hide the link.
   // Examples: "https://github.com/you/useful-ai-lab/issues/new", "mailto:hello@example.org"
-  suggestUrl: "",
-  sourceUrl: "",
+  suggestUrl: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml",
+  sourceUrl: "https://github.com/dcreey/useful-ai-lab",
   // Your GitHub Sponsors page, e.g. "https://github.com/sponsors/dcreey".
   // Leave "" until Sponsors is approved; the sponsor link stays hidden until then.
   sponsorUrl: "https://github.com/sponsors/dcreey"

@@ -1,0 +1,32 @@
+name: Suggest an idea
+description: A problem AI could help with, for free, for lots of people.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. Plain words are perfect; you don't need to know anything technical.
+        Please don't include anyone's personal details. Everything here is public.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: Who has it, and what makes it hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could a free tool help?
+      description: Rough is fine. What would it do for someone?
+  - type: textarea
+    id: who
+    attributes:
+      label: Who would use it?
+      description: For example "renters", "people with a medical bill", "small-town clinics".
+  - type: textarea
+    id: data
+    attributes:
+      label: Anything it could build on?
+      description: Public data, free tools or existing projects you know of. Optional.

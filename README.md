@@ -1,6 +1,8 @@
 # Useful AI Lab
 
-A public tracker of projects that make AI useful for as many people as possible.
+A public tracker of projects that make AI useful for as many people as possible. Live at https://usefulailab.org.
+
+Have an idea? [Suggest it here](https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml). Plain words are fine.
 
 It is a static site with no backend, build step, dependencies, cookies or analytics: `index.html` plus `projects.js`.
 
