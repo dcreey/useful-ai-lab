@@ -106,6 +106,10 @@
   .method p { margin: 0 0 8px; font-weight: 500; }
   .method ol { margin: 0; padding-left: 20px; font-size: 14.5px; }
   .method li { margin: 4px 0; }
+  .support { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
+  .support li { padding: 6px 0; border-top: 1px solid var(--line); }
+  .support li:first-child { border-top: 0; }
+  .support span { color: var(--muted); }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 
   dialog {
@@ -308,6 +312,10 @@
   function open(p) {
     var idx = stageIndex(p.status);
     var links = (p.links || []).filter(function (l) { return safeUrl(l.url); });
+    var support = (p.support || []).slice();
+    if (SITE.sponsorUrl && safeUrl(SITE.sponsorUrl) && p.sponsor !== false) {
+      support.unshift({ label: "Sponsor on GitHub", url: SITE.sponsorUrl, text: "Monthly or one-time, through GitHub. It pays for the time and the running costs." });
+    }
     dlg.innerHTML = '<button class="close" aria-label="Close">&times;</button><div class="dlg" style="--sc:' + color(p.status) + '">' +
       '<span class="pill" style="color:' + color(p.status) + '">' + esc(p.status) + "</span>" +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
@@ -327,6 +335,12 @@
         "<dt>Updated</dt><dd>" + esc(fmtDate(p.updated)) + "</dd>" +
       "</dl>" +
       '<div class="tags" style="margin-top:16px">' + tags(p) + "</div>" +
+      (support.length ? '<h4>How to support</h4><ul class="support">' + support.map(function (s) {
+        var label = s.url && safeUrl(s.url)
+          ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>"
+          : "<b>" + esc(s.label) + "</b>";
+        return "<li>" + label + (s.text ? " <span>— " + esc(s.text) + "</span>" : "") + "</li>";
+      }).join("") + "</ul>" : "") +
       (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
         return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       }).join(" · ") + "</p>" : "") +

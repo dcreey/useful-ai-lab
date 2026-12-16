@@ -19,6 +19,10 @@
 //               where AI is deliberately not used.
 //   next        the next milestone
 //   links       [{ label, url }] — only public URLs. Leave empty if private.
+//   support     ways people can help: [{ label, url, text }]. url is optional.
+//               Shown under "How to support", after the sponsor link.
+//   sponsor     set to false to leave off the site-wide sponsor link
+//               (for projects someone else made, e.g. BananaBucks)
 //   log         [{ date, text }] — progress notes, newest first
 
 window.SITE = {
@@ -27,7 +31,10 @@ window.SITE = {
   // Where people can suggest ideas or reach you. Leave "" to hide the link.
   // Examples: "https://github.com/you/useful-ai-lab/issues/new", "mailto:hello@example.org"
   suggestUrl: "",
-  sourceUrl: ""
+  sourceUrl: "",
+  // Your GitHub Sponsors page, e.g. "https://github.com/sponsors/dcreey".
+  // Leave "" until Sponsors is approved; the sponsor link stays hidden until then.
+  sponsorUrl: ""
 };
 
 window.PROJECTS = [
@@ -52,6 +59,10 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    support: [
+      { label: "Report a broken opt-out", url: "https://github.com/dcreey/opt-out-kit/issues", text: "Brokers change their forms often. Tell us which one stopped working." },
+      { label: "Help with the code or data", url: "https://github.com/dcreey/opt-out-kit", text: "The broker list and state rules are plain files anyone can improve." }
+    ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/opt-out-kit" }],
     log: [
       { date: "2026-12-08", text: "Daily opt-out queue, form filling, email opt-outs and optional automatic re-sends." }
@@ -78,6 +89,9 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    support: [
+      { label: "Pass it on", text: "Share it with someone facing a medical bill." }
+    ],
     links: [],
     log: [
       { date: "2026-10-19", text: "Pipeline ingests hospital price files for one metro (Chicago) and builds a national static dataset." }
@@ -103,6 +117,9 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    support: [
+      { label: "Pass it on", text: "Share it with someone choosing a nursing home, dentist or vet." }
+    ],
     links: [],
     log: [
       { date: "2026-10-08", text: "Illinois pilot: fetch, geocode, classify and build pipeline; nursing homes first." }
@@ -129,6 +146,10 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    support: [
+      { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/el-pie/id6763797810?action=write-review", text: "Ratings help other learners find it." },
+      { label: "Check the Spanish", url: "https://github.com/dcreey/flasher/issues", text: "Native speakers especially: report a wrong word, idiom or grammar rule." }
+    ],
     links: [
       { label: "App Store", url: "https://apps.apple.com/us/app/el-pie/id6763797810" },
       { label: "Source on GitHub", url: "https://github.com/dcreey/flasher" }
@@ -159,6 +180,10 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    sponsor: false,
+    support: [
+      { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936?action=write-review", text: "Ratings help other travellers find it." }
+    ],
     links: [{ label: "App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936" }],
     log: [
       { date: "2026-11-18", text: "Version 1.3 on the App Store." },
@@ -186,6 +211,9 @@ window.PROJECTS = [
       ]
     },
     next: "",
+    support: [
+      { label: "Pass it on", text: "Share it with legal aid groups, court staff or anyone helping people who represent themselves." }
+    ],
     links: [],
     log: [
       { date: "2026-12-10", text: "First full run: signal ranking, federal trend statistics and an opinion scan." }
