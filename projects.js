@@ -34,7 +34,7 @@ window.SITE = {
   sourceUrl: "",
   // Your GitHub Sponsors page, e.g. "https://github.com/sponsors/dcreey".
   // Leave "" until Sponsors is approved; the sponsor link stays hidden until then.
-  sponsorUrl: ""
+  sponsorUrl: "https://github.com/sponsors/dcreey"
 };
 
 window.PROJECTS = [
