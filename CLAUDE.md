@@ -1,0 +1,32 @@
+# Useful AI Lab (usefulailab.org)
+
+Static site: `index.html`, `terms.html`, `projects.js` (all project data; field list at the top), `llms.txt`, `robots.txt`, `sitemap.xml`. No framework, no backend.
+
+## Publishing
+
+- Hosted on Cloudflare Workers (free plan), project `useful-ai-lab`, connected to this GitHub repo. **Every push to `main` publishes the site within about 2 minutes.** Preview locally first (`sh build.sh`, then serve `dist/`). Other branches get preview addresses and don't touch the live site.
+- `build.sh` copies an allow-list of files into `dist/`, and `wrangler.jsonc` publishes `dist/`. A new file the site serves must be added to `build.sh`, or it won't be published. Never publish repo files (`.claude/`, `.github/`, `CLAUDE.md`, README).
+- `_headers` sets the security headers. The Content-Security-Policy allows no outside resources: scripts and styles inline or from this site, images only `data:`. Anything loaded from elsewhere (fonts, scripts, images, analytics) fails until the policy allows it, and the site promises no tracking. Never allow `static.cloudflareinsights.com`: Cloudflare injects its analytics on the free plan, and this policy is what blocks it.
+- `/terms.html` redirects to `/terms` (Cloudflare's default HTML handling). Both work.
+
+## Content rules
+
+- Project budgets in `projects.js` match `docs/costs.md` in each project's repo (Medical Cost Map: ../healthcare-map, Who Owns It?: ../pe-tracker). Change them together.
+- `live` (a working version) and `app` (where to install it) put a "See it live" / "Get the app" button at the top of a project. Use only public URLs.
+- Never publish the parents' lawsuit, the novak/ analysis, the sublease, travel-map or claude-mon. Don't name litigants or the family case. BananaBucks: credit Riva Reed only.
+
+## Domain and Cloudflare (dashboard, not in code)
+
+DNS for usefulailab.org is on Cloudflare; the registrar is Porkbun. As set on 2026-12-17:
+
+| Setting | Value | If it changes |
+| --- | --- | --- |
+| Records | `usefulailab.org` and `www`: Worker custom domains; `medical-costs`, `who-owns-it`: proxied CNAMEs to `ghs.googlehosted.com` | The maps are configured in their own repos (`docs/cdn.md`, "Live configuration"). |
+| Redirects | `www` → root (Redirect Rule, 301); Always Use HTTPS | — |
+| TLS | minimum 1.2; HSTS 6 months with includeSubDomains, no preload; SSL mode **Full**, not Full (strict) | HSTS: every subdomain must be HTTPS for 6 months. Full (strict) breaks the maps when Google's certificates can't renew behind the proxy. |
+| Bots | Bot Fight Mode off; AI Crawler and Agent policies all Allow; Bot Preference Sync off; AI Labyrinth off; Browser Integrity Check off; managed ruleset on | VPN users, headless browsers and AI tools would be challenged. The site invites AI tools (`robots.txt`, `llms.txt`). |
+| DNSSEC | on; DS record at **Porkbun** (key tag 2371, algorithm 13, digest type 2) | Before turning DNSSEC off or moving DNS off Cloudflare, delete the DS record at Porkbun first and wait a day, or the domain stops resolving. |
+| Email | null MX, `v=spf1 -all`, `_dmarc` `v=DMARC1; p=reject;` | The domain can't send or receive email. Replace all three before setting up email. |
+| `google-site-verification` TXT | keep | The maps' Cloud Run domain mappings depend on it. |
+
+Netlify is no longer used (site deleted 2026-12-17).

@@ -45,7 +45,7 @@ python3 -m http.server 8000
 
 ## Host for free
 
-The site is hosted on Cloudflare Pages' free plan: no traffic limit, and up to 500 deploys a month. It never bills.
+The site is hosted on Cloudflare Workers' free plan (static files only): no traffic limit, and it never bills. The domain's Cloudflare settings, and what breaks if they change, are in `CLAUDE.md`.
 
 - **Deploys:** every push to `main` on GitHub publishes the site. Pull requests get their own preview address.
 - **Build:** `sh build.sh` copies only the site's files into `dist/` (so `.claude/`, `.github/` and the README aren't published). Add any new file the site serves to that list.
