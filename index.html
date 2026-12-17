@@ -128,6 +128,9 @@
   .budget .n { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
   .budget tr.sum td { font-weight: 600; }
   .budget tr.goal td { font-weight: 700; color: var(--fund); border-top: 2px solid var(--fund); }
+  .build { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 13.5px; margin: 6px 0; }
+  .build dt { color: var(--muted); }
+  .build dd { margin: 0; }
   .budget-note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
   .fund-note.dev { border-color: var(--dev); }
   .fund-note.dev b { color: var(--dev); }
@@ -267,7 +270,9 @@
         "<tr><td>Margin for error (" + b.margin + '%)</td><td></td><td class="n">' + money(year * b.margin / 100) + "</td></tr>" : "") +
       '<tr class="sum"><td>Estimated total</td><td class="n">' + (b.margin ? "" : money(monthly)) + '</td><td class="n">' + money(year * (1 + (b.margin || 0) / 100)) + "</td></tr>" +
       (b.goal ? '<tr class="goal"><td>Funding goal' + (b.goalNote ? " " + esc(b.goalNote) : "") + '</td><td></td><td class="n">' + money(b.goal) + "</td></tr>" : "") +
-      "</table>" + (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "");
+      "</table>" +
+      (b.build ? '<dl class="build"><dt>Time to build</dt><dd>' + esc(b.build.time) + "</dd><dt>AI tokens</dt><dd>" + esc(b.build.tokens) + "</dd></dl>" : "") +
+      (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "");
   }
   var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
   // What people see for each stage. The keys above stay as they are in projects.js.

@@ -28,6 +28,7 @@
 //   budget      optional cost estimate, shown under "How to support" when the project needs funding:
 //               { title, items: [{ label, month } or { label, once }], margin, goal, goalNote, note }
 //               margin = optional percent added on top of the subtotal, for error.
+//               build = optional { time, tokens }: plain-language estimate of the rest of the build.
 //               month = dollars per month (shown for a year as well), once = a one-time amount.
 //   needsDeveloper optional: what a developer would take on, in a sentence. Marks the
 //               project "needs a developer" the same way.
@@ -138,7 +139,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "One year of running costs and AI help for all 50 states, with prices refreshed every month: about $900.",
+    needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $600.",
     budget: {
       title: "Estimated cost, first year",
       items: [
@@ -146,15 +147,19 @@ window.PROJECTS = [
         { label: "Storing the site and its data", month: 3 },
         { label: "Refreshing the content network after each update", month: 8 },
         { label: "Serving visitors (about 50,000 visits a month)", month: 5 },
-        { label: "AI help writing the code (Claude Pro plan)", month: 20 },
         { label: "First full run for all 50 states", once: 20 },
         { label: "AI matching everyday words to billing codes (once, then kept)", once: 20 },
-        { label: "Buffer for failed runs and busy months (about 25%)", once: 139 }
+        { label: "AI coding help while building the rest (Claude Pro plan, 2 months)", once: 40 },
+        { label: "Buffer for failed runs and busy months (about 25%)", once: 89 }
       ],
       margin: 25,
-      goal: 900,
+      goal: 600,
+      build: {
+        time: "About 100 hours over 2 months, part-time. So far: about 50 hours over 10 days.",
+        tokens: "About 2 billion, mostly Claude re-reading the code as it works: about $400 at pay-as-you-go prices, covered by the $20-a-month plan above."
+      },
       goalNote: "for one year (rounded up)",
-      note: "Running costs only, not anyone's time. More visitors cost about $1 a month for every 10,000 more visits."
+      note: "Doesn't include anyone's time. More visitors cost about $1 a month for every 10,000 more visits."
     },
     method: {
       summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
@@ -195,7 +200,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
-    needsFunding: "One year of running costs for all 50 states, including AI to sort and double-check ownership: about $3,100. Checking by people is also needed and isn't included.",
+    needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,800. Checking by people is also needed and isn't included.",
     budget: {
       title: "Estimated cost, first year",
       items: [
@@ -206,17 +211,21 @@ window.PROJECTS = [
         { label: "Low-cost AI sorting new and changed dentist and vet websites", month: 2 },
         { label: "AI double-checking new chain and private-equity flags", month: 35 },
         { label: "AI researching newly found owners", month: 20 },
-        { label: "AI help writing the code (Claude Pro plan)", month: 20 },
         { label: "First full run: gather and check every practice website", once: 15 },
         { label: "First AI sorting of about 100,000 dentist and vet websites", once: 20 },
         { label: "First AI double-check of about 55,000 flagged businesses", once: 360 },
         { label: "First AI research of about 3,000 owners and chains", once: 450 },
-        { label: "Buffer for failed runs and busy months (about 25%)", once: 481 }
+        { label: "AI coding help while building the rest (Claude Pro plan, 3 months)", once: 60 },
+        { label: "Buffer for failed runs and busy months (about 25%)", once: 436 }
       ],
       margin: 25,
-      goal: 3100,
+      goal: 2800,
+      build: {
+        time: "About 70 hours over 3 months, part-time. So far: about 17 hours over 5 days.",
+        tokens: "About 1 billion, mostly Claude re-reading the code as it works: about $200 at pay-as-you-go prices, covered by the $20-a-month plan above."
+      },
       goalNote: "for one year (rounded up)",
-      note: "Running costs only. Not included: people checking the results by hand, which this project needs most. Adding more kinds of business, such as home services, would raise the website and AI lines."
+      note: "Doesn't include anyone's time, including people checking the results by hand, which this project needs most. Adding more kinds of business, such as home services, would raise the website and AI lines."
     },
     method: {
       summary: "Claude built the tools that gather public records. Low-cost AI is planned only where no official ownership list exists.",
