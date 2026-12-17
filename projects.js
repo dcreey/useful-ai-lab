@@ -23,6 +23,8 @@
 //   links       [{ label, url }] — only public URLs. Leave empty if private.
 //   support     ways people can help: [{ label, url, text }]. url is optional.
 //               Shown under "How to support", after the sponsor link.
+//   needsFunding optional: what money would pay for, in a sentence. Marks the project
+//               "needs funding" on its card and puts this first under "How to support".
 //   sponsor     set to false to leave off the site-wide sponsor link
 //               (for projects someone else made, e.g. BananaBucks)
 //   log         [{ date, text }] — progress notes, newest first
@@ -53,6 +55,7 @@ window.PROJECTS = [
     platform: "iPhone (planned)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Reminders and records stay on the phone. Nothing to run." },
+    needsFunding: "An immigration lawyer to review every rule before the app is released.",
     method: {
       summary: "Planned: AI researches the rules from official sources, an immigration lawyer checks them, and no AI runs in the app.",
       steps: [
@@ -127,6 +130,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files and stored online for a small fee. Nothing else to run." },
+    needsFunding: "Running the monthly price update for the whole country, and serving the map and price files to visitors.",
     method: {
       summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
       steps: [
@@ -161,6 +165,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
+    needsFunding: "Serving the map to visitors, and a low-cost AI model to sort dentists and vets state by state.",
     method: {
       summary: "Claude built the tools that gather public records. Low-cost AI is planned only where no official ownership list exists.",
       steps: [
