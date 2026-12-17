@@ -50,7 +50,7 @@ The site is hosted on Cloudflare Pages' free plan: no traffic limit, and up to 5
 - **Deploys:** every push to `main` on GitHub publishes the site. Pull requests get their own preview address.
 - **Build:** `sh build.sh` copies only the site's files into `dist/` (so `.claude/`, `.github/` and the README aren't published). Add any new file the site serves to that list.
 - **Headers:** `_headers` sets the security headers.
-- **Settings:** Cloudflare dashboard → Workers & Pages → the project. Framework preset: None; build command: `sh build.sh`; output directory: `dist`.
+- **Settings:** Cloudflare dashboard → Workers & Pages → `useful-ai-lab`. Build command `sh build.sh`, deploy command `npx wrangler deploy`; `wrangler.jsonc` publishes `dist/` as static files (no Worker code).
 - **Security:** Bot Fight Mode, Browser Integrity Check and AI-crawler blocking are off for the whole domain, so no visitor (VPN, headless browser, AI crawler) is challenged.
 
 The site is two static files, so it can move to any other static host in minutes.
