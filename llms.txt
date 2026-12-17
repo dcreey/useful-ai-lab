@@ -12,7 +12,7 @@ Every tool is free first (low-cost only when it has to be), open for anyone to c
 - [AI Detection for Court Filings](https://github.com/dcreey/ai-detection-law): free tool that estimates how much of a U.S. court filing reads like AI wrote it, run on your own computer. For studying groups of filings, not for accusing anyone.
 - Medical Cost Map: what medical care costs on a map, in everyday words, from published hospital prices. Early version for a few states, not updated regularly: https://medical-costs.usefulailab.org. Needs funding: about $400 to finish the build and run all 50 states for a year, refreshed monthly.
 - Green Card Helper: an idea for a free, private app that reminds green card holders of the rules they must follow, such as reporting a move within 10 days, and explains each step in plain words.
-- Who Owns It?: a map of whether local businesses are independent, a chain, or owned by private equity, from public records. In progress; code not yet public. Needs funding: about $2,150 to finish the build and run all 50 states for a year, including AI checking, refreshed monthly.
+- Who Owns It?: a map of whether local businesses are independent, a chain, or owned by private equity, from public records. In progress, with an early version online for Illinois and Ohio; code not yet public: https://who-owns-it.usefulailab.org. Needs funding: about $2,150 to finish the build and run all 50 states for a year, including AI checking, refreshed monthly.
 
 ## Take part
 

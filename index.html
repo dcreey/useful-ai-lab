@@ -155,6 +155,8 @@
   .dlg { padding: 28px 30px 30px; }
   .dlg h2 { font-size: 30px; margin: 10px 0 8px; }
   .dlg .tagline { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
+  .dlg .live { display: inline-block; margin: -4px 0 22px; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: var(--card); font-weight: 600; text-decoration: none; }
+  .dlg .live:hover, .dlg .live:focus-visible { filter: brightness(1.1); }
   .dlg h4 { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 24px 0 8px; }
   .dlg dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 14.5px; }
   .dlg dt { color: var(--muted); }
@@ -418,6 +420,7 @@
       '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
       (needBadges(p) ? " " + needBadges(p) : "") +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
+      (safeUrl(p.live) ? '<a class="live" href="' + esc(p.live) + '" target="_blank" rel="noopener">See it live ↗</a>' : "") +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
         return '<span class="' + (i === idx ? "here" : "") + '">' + stageName(s) + "</span>";
       }).join("") + "</div>" +

@@ -20,6 +20,8 @@
 //               where AI is deliberately not used.
 //   next        the next milestone
 //   goals       future goals, in plain words: ["...", "..."]. Shown under "Future goals".
+//   live        optional URL of a working version people can use now. Shown as a
+//               "See it live" button at the top of the project.
 //   links       [{ label, url }] — only public URLs. Leave empty if private.
 //   support     ways people can help: [{ label, url, text }]. url is optional.
 //               Shown under "How to support", after the sponsor link.
@@ -137,6 +139,7 @@ window.PROJECTS = [
     statusNote: "Early version online: a few states, not updated regularly",
     updated: "2026-12-17",
     platform: "Website",
+    live: "https://medical-costs.usefulailab.org",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
     needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $400.",
@@ -180,9 +183,7 @@ window.PROJECTS = [
     support: [
       { label: "Pass it on", text: "Share it with someone facing a medical bill." }
     ],
-    links: [
-      { label: "Try the early version", url: "https://medical-costs.usefulailab.org" }
-    ],
+    links: [],
     log: [
       { date: "2026-12-17", text: "Early version for a few states, at medical-costs.usefulailab.org." },
       { date: "2026-10-19", text: "Reads hospital price files for one city (Chicago) and builds the first national data." }
@@ -197,6 +198,7 @@ window.PROJECTS = [
     status: "building",
     updated: "2026-10-08",
     platform: "Website",
+    live: "https://who-owns-it.usefulailab.org",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
     needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,150. Checking by people is also needed and isn't included.",
