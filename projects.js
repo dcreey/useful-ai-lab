@@ -138,7 +138,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "One year of running costs for all 50 states, with prices refreshed every month: about $500.",
+    needsFunding: "One year of running costs and AI help for all 50 states, with prices refreshed every month: about $900.",
     budget: {
       title: "Estimated cost, first year",
       items: [
@@ -146,11 +146,13 @@ window.PROJECTS = [
         { label: "Storing the site and its data", month: 3 },
         { label: "Refreshing the content network after each update", month: 8 },
         { label: "Serving visitors (about 50,000 visits a month)", month: 5 },
+        { label: "AI help writing the code (Claude Pro plan)", month: 20 },
         { label: "First full run for all 50 states", once: 20 },
-        { label: "Buffer for failed runs and busy months (about 25%)", once: 75 }
+        { label: "AI matching everyday words to billing codes (once, then kept)", once: 20 },
+        { label: "Buffer for failed runs and busy months (about 25%)", once: 139 }
       ],
       margin: 25,
-      goal: 500,
+      goal: 900,
       goalNote: "for one year (rounded up)",
       note: "Running costs only, not anyone's time. More visitors cost about $1 a month for every 10,000 more visits."
     },
@@ -193,23 +195,28 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
-    needsFunding: "One year of running costs for all 50 states, refreshed every month, including low-cost AI to sort dentists and vets: about $300.",
+    needsFunding: "One year of running costs for all 50 states, including AI to sort and double-check ownership: about $3,100. Checking by people is also needed and isn't included.",
     budget: {
       title: "Estimated cost, first year",
       items: [
-        { label: "Monthly update (a cloud computer for about 2 days)", month: 5 },
+        { label: "Monthly update, re-checking every practice website (a cloud computer for about 2 days)", month: 8 },
         { label: "Storing the site and its data", month: 1 },
         { label: "Refreshing the content network after each update", month: 1 },
         { label: "Serving visitors (about 50,000 visits a month)", month: 3 },
         { label: "Low-cost AI sorting new and changed dentist and vet websites", month: 2 },
-        { label: "First full run: gather and check every practice website", once: 10 },
+        { label: "AI double-checking new chain and private-equity flags", month: 35 },
+        { label: "AI researching newly found owners", month: 20 },
+        { label: "AI help writing the code (Claude Pro plan)", month: 20 },
+        { label: "First full run: gather and check every practice website", once: 15 },
         { label: "First AI sorting of about 100,000 dentist and vet websites", once: 20 },
-        { label: "Buffer for failed runs and busy months (about 25%)", once: 45 }
+        { label: "First AI double-check of about 55,000 flagged businesses", once: 360 },
+        { label: "First AI research of about 3,000 owners and chains", once: 450 },
+        { label: "Buffer for failed runs and busy months (about 25%)", once: 481 }
       ],
       margin: 25,
-      goal: 300,
+      goal: 3100,
       goalNote: "for one year (rounded up)",
-      note: "Running costs only, not anyone's time. Adding more kinds of business, such as home services, would raise the website and AI lines."
+      note: "Running costs only. Not included: people checking the results by hand, which this project needs most. Adding more kinds of business, such as home services, would raise the website and AI lines."
     },
     method: {
       summary: "Claude built the tools that gather public records. Low-cost AI is planned only where no official ownership list exists.",
