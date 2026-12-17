@@ -20,7 +20,7 @@
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --s-idea: #8a8578; --s-research: #7a5fa6; --s-prototype: #b06a1e;
     --s-building: #2a6aa8; --s-beta: #1f8a7a; --s-live: #2f6b3a; --s-paused: #9a9a9a;
-    --fund: #a4501c;
+    --fund: #a4501c; --dev: #2a6aa8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -28,7 +28,7 @@
       --line: #33322d; --accent: #7cc28a; --accent-soft: #22301f;
       --s-idea: #a8a397; --s-research: #b49ae0; --s-prototype: #e0a35a;
       --s-building: #7ab3ea; --s-beta: #5fcab8; --s-live: #7cc28a; --s-paused: #8a8a8a;
-      --fund: #eb9a63;
+      --fund: #eb9a63; --dev: #7ab3ea;
     }
   }
   * { box-sizing: border-box; }
@@ -120,6 +120,9 @@
     border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
   .fund-note { border-left: 2px solid var(--fund); padding: 2px 0 2px 10px; margin: 0 0 10px; font-size: 14.5px; }
   .fund-note b { color: var(--fund); }
+  .fund.dev { color: var(--dev); }
+  .fund-note.dev { border-color: var(--dev); }
+  .fund-note.dev b { color: var(--dev); }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 
   dialog {
@@ -224,6 +227,21 @@
   "use strict";
   var SITE = window.SITE || {};
   var PROJECTS = (window.PROJECTS || []).slice();
+  // Help a project is asking for. key: the field in projects.js; its text says what the help is for.
+  var NEEDS = [
+    { key: "needsFunding", id: "funding", label: "Needs funding", cls: "fund" },
+    { key: "needsDeveloper", id: "developer", label: "Needs a developer", cls: "fund dev" }
+  ];
+  function needBadges(p) {
+    return NEEDS.filter(function (n) { return p[n.key]; }).map(function (n) {
+      return '<span class="' + n.cls + '">' + n.label + "</span>";
+    }).join(" ");
+  }
+  function needNotes(p) {
+    return NEEDS.filter(function (n) { return p[n.key]; }).map(function (n) {
+      return '<p class="fund-note ' + n.cls.replace("fund", "").trim() + '"><b>' + n.label + ".</b> " + esc(p[n.key]) + "</p>";
+    }).join("");
+  }
   var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
   // What people see for each stage. The keys above stay as they are in projects.js.
   var STAGE_NAMES = { idea: "idea", research: "research", prototype: "trying out", building: "building", beta: "testing", live: "ready", paused: "paused" };
@@ -289,10 +307,10 @@
     return PROJECTS.some(function (p) { return p.status === s; });
   }));
   var controls = document.getElementById("controls");
-  var funding = count(function (p) { return p.needsFunding; });
-  if (funding) statuses.push("funding");
+  NEEDS.forEach(function (n) { if (count(function (p) { return p[n.key]; })) statuses.push(n.id); });
   controls.innerHTML = statuses.map(function (s) {
-    if (s === "funding") return '<button class="chip" data-status="funding" aria-pressed="false">Needs funding<span class="c">' + funding + "</span></button>";
+    var need = NEEDS.filter(function (n) { return n.id === s; })[0];
+    if (need) return '<button class="chip" data-status="' + need.id + '" aria-pressed="false">' + need.label + '<span class="c">' + count(function (p) { return p[need.key]; }) + "</span></button>";
     var n = s === "all" ? PROJECTS.length : count(function (p) { return p.status === s; });
     return '<button class="chip" data-status="' + s + '" aria-pressed="' + (s === state.status) + '">' +
       esc(s === "all" ? "All" : stageName(s)[0].toUpperCase() + stageName(s).slice(1)) + '<span class="c">' + n + "</span></button>";
@@ -310,7 +328,8 @@
   var grid = document.getElementById("grid");
   function render() {
     var list = PROJECTS.filter(function (p) {
-      if (state.status === "funding") { if (!p.needsFunding) return false; }
+      var need = NEEDS.filter(function (n) { return n.id === state.status; })[0];
+      if (need) { if (!p[need.key]) return false; }
       else if (state.status !== "all" && p.status !== state.status) return false;
       if (!state.q) return true;
       var m = p.method || {};
@@ -324,7 +343,7 @@
         (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
         (p.method && p.method.summary ? '<div class="method-line"><b>How AI helped</b>' + esc(p.method.summary) + "</div>" : "") + track(p) +
         '<div class="tags">' + tags(p) + "</div>" +
-        '<div class="row"><span class="meta">Updated ' + esc(fmtDate(p.updated)) + "</span>" + (p.needsFunding ? '<span class="fund">Needs funding</span>' : "") + "</div></button>";
+        '<div class="row"><span class="meta">Updated ' + esc(fmtDate(p.updated)) + "</span><span>" + needBadges(p) + "</span></div></button>";
     }).join("") : '<div class="empty">No projects match.</div>';
   }
   grid.addEventListener("click", function (e) {
@@ -350,7 +369,7 @@
     }
     return '<div class="dlg" style="--sc:' + color(p.status) + '">' +
       '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
-      (p.needsFunding ? ' <span class="fund">Needs funding</span>' : "") +
+      (needBadges(p) ? " " + needBadges(p) : "") +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
         return '<span class="' + (i === idx ? "here" : "") + '">' + stageName(s) + "</span>";
@@ -372,8 +391,7 @@
       (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
         return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       }).join(" · ") + "</p>" : "") +
-      (support.length || p.needsFunding ? "<h4>How to support</h4>" : "") +
-      (p.needsFunding ? '<p class="fund-note"><b>Needs funding.</b> ' + esc(p.needsFunding) + "</p>" : "") +
+      (support.length || needNotes(p) ? "<h4>How to support</h4>" : "") + needNotes(p) +
       (support.length ? '<ul class="support">' + support.map(function (s) {
         var label = s.url && safeUrl(s.url)
           ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>"

@@ -25,6 +25,8 @@
 //               Shown under "How to support", after the sponsor link.
 //   needsFunding optional: what money would pay for, in a sentence. Marks the project
 //               "needs funding" on its card and puts this first under "How to support".
+//   needsDeveloper optional: what a developer would take on, in a sentence. Marks the
+//               project "needs a developer" the same way.
 //   sponsor     set to false to leave off the site-wide sponsor link
 //               (for projects someone else made, e.g. BananaBucks)
 //   log         [{ date, text }] — progress notes, newest first
@@ -55,7 +57,7 @@ window.PROJECTS = [
     platform: "iPhone (planned)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Reminders and records stay on the phone. Nothing to run." },
-    needsFunding: "An immigration lawyer to review every rule before the app is released.",
+    needsDeveloper: "Someone to take this on and build it: research the rules, make the app, and find a lawyer to check it.",
     method: {
       summary: "Planned: AI researches the rules from official sources, an immigration lawyer checks them, and no AI runs in the app.",
       steps: [
@@ -72,6 +74,7 @@ window.PROJECTS = [
       "Start in English and Spanish, then add more languages.",
     ],
     support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Green%20Card%20Helper", text: "Tell us a little about yourself and what you'd build first." },
       { label: "Share what was confusing", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "If you have a green card, tell us which rules caught you out." },
       { label: "Pass it on", text: "Share it with immigration lawyers and legal aid groups who could review the rules." }
     ],
