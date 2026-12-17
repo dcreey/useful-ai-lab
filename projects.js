@@ -22,6 +22,8 @@
 //   goals       future goals, in plain words: ["...", "..."]. Shown under "Future goals".
 //   live        optional URL of a working version people can use now. Shown as a
 //               "See it live" button at the top of the project.
+//   app         optional URL where people can install it (e.g. the App Store). Shown as a
+//               "Get the app" button in the same place.
 //   links       [{ label, url }] — only public URLs. Leave empty if private.
 //   support     ways people can help: [{ label, url, text }]. url is optional.
 //               Shown under "How to support", after the sponsor link.
@@ -258,6 +260,7 @@ window.PROJECTS = [
     status: "live",
     updated: "2026-12-09",
     platform: "iPhone",
+    app: "https://apps.apple.com/us/app/el-pie/id6763797810",
     principles: ["free", "open-source", "on-device", "private"],
     cost: { tier: "free", note: "Works with no internet connection. Nothing to pay for." },
     method: {
@@ -281,7 +284,6 @@ window.PROJECTS = [
       { label: "Check the Spanish", url: "https://github.com/dcreey/el-pie/issues", text: "Native speakers especially: report a wrong word, idiom or grammar rule." }
     ],
     links: [
-      { label: "App Store", url: "https://apps.apple.com/us/app/el-pie/id6763797810" },
       { label: "Source on GitHub", url: "https://github.com/dcreey/el-pie" }
     ],
     log: [
@@ -303,6 +305,7 @@ window.PROJECTS = [
     status: "live",
     updated: "2026-12-16",
     platform: "iPhone",
+    app: "https://apps.apple.com/us/app/bananabucks/id6821101936",
     credit: "Riva Reed",
     principles: ["free", "open-source", "no-server", "private"],
     cost: { tier: "free", note: "iCloud for syncing and sharing, free exchange rates, Wikipedia and Apple's built-in translation." },
@@ -321,7 +324,6 @@ window.PROJECTS = [
       { label: "Report a problem", url: "https://github.com/dcreey/banana-bucks/issues" }
     ],
     links: [
-      { label: "App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936" },
       { label: "Source on GitHub", url: "https://github.com/dcreey/banana-bucks" }
     ],
     log: [

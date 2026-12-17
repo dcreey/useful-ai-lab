@@ -420,7 +420,8 @@
       '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
       (needBadges(p) ? " " + needBadges(p) : "") +
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
-      (safeUrl(p.live) ? '<a class="live" href="' + esc(p.live) + '" target="_blank" rel="noopener">See it live ↗</a>' : "") +
+      (safeUrl(p.live) ? '<a class="live" href="' + esc(p.live) + '" target="_blank" rel="noopener">See it live ↗</a> ' : "") +
+      (safeUrl(p.app) ? '<a class="live" href="' + esc(p.app) + '" target="_blank" rel="noopener">Get the app ↗</a>' : "") +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
         return '<span class="' + (i === idx ? "here" : "") + '">' + stageName(s) + "</span>";
       }).join("") + "</div>" +
