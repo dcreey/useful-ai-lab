@@ -24,6 +24,7 @@ DNS for usefulailab.org is on Cloudflare; the registrar is Porkbun. As set on 20
 | Records | `usefulailab.org` and `www`: Worker custom domains; `medical-costs`, `who-owns-it`: proxied CNAMEs to `ghs.googlehosted.com` | The maps are configured in their own repos (`docs/cdn.md`, "Live configuration"). |
 | Redirects | `www` → root (Redirect Rule, 301); Always Use HTTPS | — |
 | TLS | minimum 1.2; HSTS 6 months with includeSubDomains, no preload; SSL mode **Full**, not Full (strict) | HSTS: every subdomain must be HTTPS for 6 months. Full (strict) breaks the maps when Google's certificates can't renew behind the proxy. |
+| Tiered Cache | Smart Tiered Caching on | The maps re-check their page files every 60 seconds; without it every Cloudflare location does, which gets expensive at high traffic (the maps' `docs/cdn.md`). |
 | Bots | Bot Fight Mode off; AI Crawler and Agent policies all Allow; Bot Preference Sync off; AI Labyrinth off; Browser Integrity Check off; managed ruleset on | VPN users, headless browsers and AI tools would be challenged. The site invites AI tools (`robots.txt`, `llms.txt`). |
 | DNSSEC | on; DS record at **Porkbun** (key tag 2371, algorithm 13, digest type 2) | Before turning DNSSEC off or moving DNS off Cloudflare, delete the DS record at Porkbun first and wait a day, or the domain stops resolving. |
 | Email | null MX, `v=spf1 -all`, `_dmarc` `v=DMARC1; p=reject;` | The domain can't send or receive email. Replace all three before setting up email. |
