@@ -139,26 +139,26 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $450.",
+    needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $400.",
     budget: {
       title: "Estimated cost, first year",
       items: [
         { label: "Monthly price update (a cloud computer for about 2 days)", month: 7 },
         { label: "Storing the site and its data", month: 3 },
         { label: "Refreshing the content network after each update", month: 8 },
-        { label: "Serving visitors (about 50,000 visits a month)", month: 5 },
+        { label: "Serving visitors (about 50,000 visits a month, free content network)", month: 0 },
         { label: "First full run for all 50 states", once: 20 },
         { label: "AI matching everyday words to billing codes (once, then kept)", once: 20 },
         { label: "AI coding help while building the rest (Claude Pro plan, 2 months)", once: 40 }
       ],
       margin: 25,
-      goal: 450,
+      goal: 400,
       build: {
         time: "About 100 hours over 2 months, part-time. So far: about 50 hours over 10 days.",
         tokens: "About 2 billion, mostly Claude re-reading the code as it works: about $400 at pay-as-you-go prices, covered by the $20-a-month plan above."
       },
       goalNote: "for one year (rounded up)",
-      note: "Doesn't include anyone's time. More visitors cost about $1 a month for every 10,000 more visits."
+      note: "Doesn't include anyone's time. More visitors barely change the cost: the content network is free, and the refresh depends on how much data changes, not on visits."
     },
     method: {
       summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
@@ -199,14 +199,14 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
-    needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,200. Checking by people is also needed and isn't included.",
+    needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,150. Checking by people is also needed and isn't included.",
     budget: {
       title: "Estimated cost, first year",
       items: [
         { label: "Monthly update, re-checking every practice website (a cloud computer for about 2 days)", month: 8 },
         { label: "Storing the site and its data", month: 1 },
         { label: "Refreshing the content network after each update", month: 1 },
-        { label: "Serving visitors (about 50,000 visits a month)", month: 3 },
+        { label: "Serving visitors (about 50,000 visits a month, free content network)", month: 0 },
         { label: "Low-cost AI sorting new and changed dentist and vet websites", month: 2 },
         { label: "AI double-checking new chain and private-equity flags", month: 35 },
         { label: "AI researching newly found owners", month: 20 },
@@ -217,7 +217,7 @@ window.PROJECTS = [
         { label: "AI coding help while building the rest (Claude Pro plan, 3 months)", once: 60 }
       ],
       margin: 25,
-      goal: 2200,
+      goal: 2150,
       build: {
         time: "About 70 hours over 3 months, part-time. So far: about 17 hours over 5 days.",
         tokens: "About 1 billion, mostly Claude re-reading the code as it works: about $200 at pay-as-you-go prices, covered by the $20-a-month plan above."

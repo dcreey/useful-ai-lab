@@ -45,12 +45,12 @@ python3 -m http.server 8000
 
 ## Host for free
 
-The site is hosted on Netlify's free plan. It never bills: if the monthly allowance runs out, the site pauses until the next month. The site is about 11 KB per visit, so that is unlikely.
+The site is hosted on Cloudflare Pages' free plan: no traffic limit, and up to 500 deploys a month. It never bills.
 
-`netlify.toml` sets security headers and has no build step.
-
-- **Quickest:** sign in at app.netlify.com/drop and drag this folder onto the page.
-- **From the command line:** `npx netlify-cli deploy --prod --dir .` (asks you to sign in the first time).
-- **Custom domain:** in the Netlify site settings, Domain management → Add a domain, then point the domain's DNS at Netlify.
+- **Deploys:** every push to `main` on GitHub publishes the site. Pull requests get their own preview address.
+- **Build:** `sh build.sh` copies only the site's files into `dist/` (so `.claude/`, `.github/` and the README aren't published). Add any new file the site serves to that list.
+- **Headers:** `_headers` sets the security headers.
+- **Settings:** Cloudflare dashboard → Workers & Pages → the project. Framework preset: None; build command: `sh build.sh`; output directory: `dist`.
+- **Security:** Bot Fight Mode, Browser Integrity Check and AI-crawler blocking are off for the whole domain, so no visitor (VPN, headless browser, AI crawler) is challenged.
 
 The site is two static files, so it can move to any other static host in minutes.

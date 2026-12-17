@@ -270,10 +270,11 @@
     if (!p.needsFunding || !b || !(b.items || []).length) return "";
     var monthly = 0, year = 0;
     var rows = b.items.map(function (it) {
-      var y = it.month ? it.month * 12 : (it.once || 0);
-      if (it.month) monthly += it.month;
+      var perMonth = it.month != null;   // a monthly cost of $0 is still monthly, not one-time
+      var y = perMonth ? it.month * 12 : (it.once || 0);
+      if (perMonth) monthly += it.month;
       year += y;
-      return "<tr><td>" + esc(it.label) + '</td><td class="n">' + (it.month ? money(it.month) : "once") + '</td><td class="n">' + money(y) + "</td></tr>";
+      return "<tr><td>" + esc(it.label) + '</td><td class="n">' + (perMonth ? money(it.month) : "once") + '</td><td class="n">' + money(y) + "</td></tr>";
     }).join("");
     var total = year * (1 + (b.margin || 0) / 100);
     return '<details class="costs"><summary><span>' + esc(b.title || "Estimated cost") + "</span><b>" +
