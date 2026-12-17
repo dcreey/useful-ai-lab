@@ -263,7 +263,9 @@
     }).join("");
     return '<table class="budget"><caption>' + esc(b.title || "Estimated cost") + "</caption>" +
       '<tr><th>What it pays for</th><th class="n">Per month</th><th class="n">Year</th></tr>' + rows +
-      '<tr class="sum"><td>Estimated total</td><td class="n">' + money(monthly) + '</td><td class="n">' + money(year) + "</td></tr>" +
+      (b.margin ? '<tr class="sum"><td>Subtotal</td><td class="n">' + money(monthly) + '</td><td class="n">' + money(year) + "</td></tr>" +
+        "<tr><td>Margin for error (" + b.margin + '%)</td><td></td><td class="n">' + money(year * b.margin / 100) + "</td></tr>" : "") +
+      '<tr class="sum"><td>Estimated total</td><td class="n">' + (b.margin ? "" : money(monthly)) + '</td><td class="n">' + money(year * (1 + (b.margin || 0) / 100)) + "</td></tr>" +
       (b.goal ? '<tr class="goal"><td>Funding goal' + (b.goalNote ? " " + esc(b.goalNote) : "") + '</td><td></td><td class="n">' + money(b.goal) + "</td></tr>" : "") +
       "</table>" + (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "");
   }

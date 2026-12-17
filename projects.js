@@ -26,7 +26,8 @@
 //   needsFunding optional: what money would pay for, in a sentence. Marks the project
 //               "needs funding" on its card and puts this first under "How to support".
 //   budget      optional cost estimate, shown under "How to support" when the project needs funding:
-//               { title, items: [{ label, month } or { label, once }], goal, goalNote, note }
+//               { title, items: [{ label, month } or { label, once }], margin, goal, goalNote, note }
+//               margin = optional percent added on top of the subtotal, for error.
 //               month = dollars per month (shown for a year as well), once = a one-time amount.
 //   needsDeveloper optional: what a developer would take on, in a sentence. Marks the
 //               project "needs a developer" the same way.
@@ -137,7 +138,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "One year of running costs for all 50 states, with prices refreshed every month: about $400.",
+    needsFunding: "One year of running costs for all 50 states, with prices refreshed every month: about $500.",
     budget: {
       title: "Estimated cost, first year",
       items: [
@@ -148,7 +149,8 @@ window.PROJECTS = [
         { label: "First full run for all 50 states", once: 20 },
         { label: "Buffer for failed runs and busy months (about 25%)", once: 75 }
       ],
-      goal: 400,
+      margin: 25,
+      goal: 500,
       goalNote: "for one year (rounded up)",
       note: "Running costs only, not anyone's time. More visitors cost about $1 a month for every 10,000 more visits."
     },
@@ -191,7 +193,24 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
-    needsFunding: "Serving the map to visitors, and a low-cost AI model to sort dentists and vets state by state.",
+    needsFunding: "One year of running costs for all 50 states, refreshed every month, including low-cost AI to sort dentists and vets: about $300.",
+    budget: {
+      title: "Estimated cost, first year",
+      items: [
+        { label: "Monthly update (a cloud computer for about 2 days)", month: 5 },
+        { label: "Storing the site and its data", month: 1 },
+        { label: "Refreshing the content network after each update", month: 1 },
+        { label: "Serving visitors (about 50,000 visits a month)", month: 3 },
+        { label: "Low-cost AI sorting new and changed dentist and vet websites", month: 2 },
+        { label: "First full run: gather and check every practice website", once: 10 },
+        { label: "First AI sorting of about 100,000 dentist and vet websites", once: 20 },
+        { label: "Buffer for failed runs and busy months (about 25%)", once: 45 }
+      ],
+      margin: 25,
+      goal: 300,
+      goalNote: "for one year (rounded up)",
+      note: "Running costs only, not anyone's time. Adding more kinds of business, such as home services, would raise the website and AI lines."
+    },
     method: {
       summary: "Claude built the tools that gather public records. Low-cost AI is planned only where no official ownership list exists.",
       steps: [
