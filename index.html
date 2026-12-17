@@ -122,7 +122,18 @@
   .fund-note b { color: var(--fund); }
   .fund.dev { color: var(--dev); }
   .budget { width: 100%; border-collapse: collapse; font-size: 14px; margin: 4px 0 6px; }
-  .budget caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+  .costs { margin: 0 0 12px; }
+  .costs summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; cursor: pointer; list-style: none;
+    padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 14.5px; }
+  .costs summary::-webkit-details-marker { display: none; }
+  .costs summary b { color: var(--fund); }
+  .costs summary .more { margin-left: auto; color: var(--accent); font-size: 13.5px; }
+  .costs summary .more::after { content: " \25BE"; }
+  .costs[open] summary .more::after { content: " \25B4"; font-size: 13.5px; }
+  .costs[open] summary .more { font-size: 0; }
+  .costs[open] summary .more::before { content: "Hide the breakdown"; font-size: 13.5px; }
+  .costs summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .costs[open] .budget { margin-top: 8px; }
   .budget th, .budget td { padding: 5px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
   .budget th { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 0; }
   .budget .n { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
@@ -264,7 +275,10 @@
       year += y;
       return "<tr><td>" + esc(it.label) + '</td><td class="n">' + (it.month ? money(it.month) : "once") + '</td><td class="n">' + money(y) + "</td></tr>";
     }).join("");
-    return '<table class="budget"><caption>' + esc(b.title || "Estimated cost") + "</caption>" +
+    var total = year * (1 + (b.margin || 0) / 100);
+    return '<details class="costs"><summary><span>' + esc(b.title || "Estimated cost") + "</span><b>" +
+      money(b.goal || total) + '</b><span class="more">See the breakdown</span></summary>' +
+      '<table class="budget">' +
       '<tr><th>What it pays for</th><th class="n">Per month</th><th class="n">Year</th></tr>' + rows +
       (b.margin ? '<tr class="sum"><td>Subtotal</td><td class="n">' + money(monthly) + '</td><td class="n">' + money(year) + "</td></tr>" +
         "<tr><td>Margin for error (" + b.margin + '%)</td><td></td><td class="n">' + money(year * b.margin / 100) + "</td></tr>" : "") +
@@ -272,7 +286,7 @@
       (b.goal ? '<tr class="goal"><td>Funding goal' + (b.goalNote ? " " + esc(b.goalNote) : "") + '</td><td></td><td class="n">' + money(b.goal) + "</td></tr>" : "") +
       "</table>" +
       (b.build ? '<dl class="build"><dt>Time to build</dt><dd>' + esc(b.build.time) + "</dd><dt>AI tokens</dt><dd>" + esc(b.build.tokens) + "</dd></dl>" : "") +
-      (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "");
+      (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "") + "</details>";
   }
   var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
   // What people see for each stage. The keys above stay as they are in projects.js.
