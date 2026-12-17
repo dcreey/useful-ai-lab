@@ -157,7 +157,7 @@ window.PROJECTS = [
     updated: "2026-12-17",
     platform: "Website",
     live: "https://medical-costs.usefulailab.org",
-    principles: ["free", "no-server", "public-data"],
+    principles: ["free", "open-source", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
     needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $400.",
     budget: {
@@ -198,10 +198,13 @@ window.PROJECTS = [
       "Search in everyday words, in English and Spanish, and check with real people that it makes sense at a glance."
     ],
     support: [
-      { label: "Pass it on", text: "Share it with someone facing a medical bill." }
+      { label: "Pass it on", text: "Share it with someone facing a medical bill." },
+      { label: "Report a mistake", url: "https://github.com/dcreey/healthcare-map/issues/new?template=mistake.yml", text: "A wrong price, address or kind of place? Every hospital on the map has a link to report it." },
+      { label: "Help with the code or data", url: "https://github.com/dcreey/healthcare-map", text: "The pipeline and the website are open for anyone to check and improve." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/healthcare-map" }],
     log: [
+      { date: "2026-12-17", text: "The code is now open for anyone on GitHub." },
       { date: "2026-12-17", text: "Early version for a few states, at medical-costs.usefulailab.org." },
       { date: "2026-10-19", text: "Reads hospital price files for one city (Chicago) and builds the first national data." }
     ]
@@ -212,12 +215,12 @@ window.PROJECTS = [
     name: "Who Owns It?",
     tagline: "Is that business independent, a chain, or private-equity owned?",
     description:
-      "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Adding a new kind of business means adding a new source of records, not rebuilding the map. Starting with Illinois.",
+      "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Adding a new kind of business means adding a new source of records, not rebuilding the map. Starting with Illinois and Ohio.",
     status: "building",
-    updated: "2026-10-08",
+    updated: "2026-12-17",
     platform: "Website",
     live: "https://who-owns-it.usefulailab.org",
-    principles: ["free", "no-server", "public-data"],
+    principles: ["free", "open-source", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
     needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,150. Checking by people is also needed and isn't included.",
     budget: {
@@ -260,10 +263,13 @@ window.PROJECTS = [
       "Expand from Illinois to more states."
     ],
     support: [
-      { label: "Pass it on", text: "Share it with someone choosing a nursing home, dentist or vet." }
+      { label: "Pass it on", text: "Share it with someone choosing a nursing home, dentist or vet." },
+      { label: "Report a mistake", url: "https://github.com/dcreey/pe-tracker/issues/new?template=mistake.yml", text: "A wrong owner, or a business that has closed? Every business on the map has a link to report it." },
+      { label: "Help with the code or data", url: "https://github.com/dcreey/pe-tracker", text: "The ownership lists and rules are plain text files anyone can check and correct." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/pe-tracker" }],
     log: [
+      { date: "2026-12-17", text: "The code is now open for anyone on GitHub, and an early version is online for Illinois and Ohio." },
       { date: "2026-10-08", text: "Illinois first: gathering records, placing businesses on the map and sorting them, starting with nursing homes." }
     ]
   },
