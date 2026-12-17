@@ -139,7 +139,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $600.",
+    needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $450.",
     budget: {
       title: "Estimated cost, first year",
       items: [
@@ -149,11 +149,10 @@ window.PROJECTS = [
         { label: "Serving visitors (about 50,000 visits a month)", month: 5 },
         { label: "First full run for all 50 states", once: 20 },
         { label: "AI matching everyday words to billing codes (once, then kept)", once: 20 },
-        { label: "AI coding help while building the rest (Claude Pro plan, 2 months)", once: 40 },
-        { label: "Buffer for failed runs and busy months (about 25%)", once: 89 }
+        { label: "AI coding help while building the rest (Claude Pro plan, 2 months)", once: 40 }
       ],
       margin: 25,
-      goal: 600,
+      goal: 450,
       build: {
         time: "About 100 hours over 2 months, part-time. So far: about 50 hours over 10 days.",
         tokens: "About 2 billion, mostly Claude re-reading the code as it works: about $400 at pay-as-you-go prices, covered by the $20-a-month plan above."
@@ -200,7 +199,7 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "A simple website and data files stored online for a small fee. Nothing else to run." },
-    needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,800. Checking by people is also needed and isn't included.",
+    needsFunding: "Finishing the build and one year of running costs for all 50 states, including AI to sort and double-check ownership: about $2,200. Checking by people is also needed and isn't included.",
     budget: {
       title: "Estimated cost, first year",
       items: [
@@ -215,11 +214,10 @@ window.PROJECTS = [
         { label: "First AI sorting of about 100,000 dentist and vet websites", once: 20 },
         { label: "First AI double-check of about 55,000 flagged businesses", once: 360 },
         { label: "First AI research of about 3,000 owners and chains", once: 450 },
-        { label: "AI coding help while building the rest (Claude Pro plan, 3 months)", once: 60 },
-        { label: "Buffer for failed runs and busy months (about 25%)", once: 436 }
+        { label: "AI coding help while building the rest (Claude Pro plan, 3 months)", once: 60 }
       ],
       margin: 25,
-      goal: 2800,
+      goal: 2200,
       build: {
         time: "About 70 hours over 3 months, part-time. So far: about 17 hours over 5 days.",
         tokens: "About 1 billion, mostly Claude re-reading the code as it works: about $200 at pay-as-you-go prices, covered by the $20-a-month plan above."
