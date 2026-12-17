@@ -12,6 +12,8 @@
 //   statusNote  optional few words shown next to the stage, e.g. "Waiting for App Store review"
 //   updated     YYYY-MM-DD of the last real progress
 //   platform    e.g. "iPhone", "Web", "Data"
+//   areas       which project areas it belongs to, by key from window.AREAS below: ["healthcare"].
+//               The site's filter chips are these areas. A project can be in more than one.
 //   principles  any of: free, open-source, no-server, on-device, private, public-data
 //   cost        { tier: "free" | "low", note: "what it costs to run, and why" }
 //   credit      optional: who made it, when that's someone else. Shown as "By Riva Reed"
@@ -54,9 +56,20 @@ window.SITE = {
   sponsorUrl: "https://github.com/sponsors/dcreey"
 };
 
+// Project areas: the filter chips on the site. key: label. Add one here before using it in a project.
+window.AREAS = {
+  healthcare: "Healthcare",
+  immigration: "Immigration",
+  privacy: "Privacy",
+  legal: "Law and courts",
+  learning: "Learning",
+  money: "Money"
+};
+
 window.PROJECTS = [
   {
     slug: "green-card-helper",
+    areas: ["immigration"],
     name: "Green Card Helper",
     tagline: "Reminders and plain-language help for green card holders to stay on the right side of the rules.",
     description:
@@ -94,6 +107,7 @@ window.PROJECTS = [
   },
   {
     slug: "exnay",
+    areas: ["privacy"],
     name: "Exnay: Opt Out Kit",
     tagline: "Get your personal data out of data brokers, from your phone.",
     description:
@@ -133,6 +147,7 @@ window.PROJECTS = [
   },
   {
     slug: "medical-cost-map",
+    areas: ["healthcare"],
     name: "Medical Cost Map",
     tagline: "See what medical care costs on a map, in everyday words.",
     description:
@@ -193,6 +208,7 @@ window.PROJECTS = [
   },
   {
     slug: "pe-tracker",
+    areas: ["healthcare"],
     name: "Who Owns It?",
     tagline: "Is that business independent, a chain, or private-equity owned?",
     description:
@@ -253,6 +269,7 @@ window.PROJECTS = [
   },
   {
     slug: "el-pie",
+    areas: ["learning"],
     name: "El Pie",
     tagline: "Learn Spanish the way it's spoken in Mexico and Colombia: dictionary, translator, drills and courses, all on your phone.",
     description:
@@ -298,6 +315,7 @@ window.PROJECTS = [
   },
   {
     slug: "bananabucks",
+    areas: ["money"],
     name: "BananaBucks",
     tagline: "A trip budget you share with friends, in any currency.",
     description:
@@ -334,6 +352,7 @@ window.PROJECTS = [
   },
   {
     slug: "ai-court-filings",
+    areas: ["legal"],
     name: "AI Detection for Court Filings",
     tagline: "Count how many court filings read like AI wrote them, on your own computer.",
     description:

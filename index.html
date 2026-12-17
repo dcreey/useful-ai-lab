@@ -299,7 +299,9 @@
     "free": "free", "open-source": "open for anyone", "no-server": "no servers",
     "on-device": "runs on your device", "private": "private", "public-data": "public data"
   };
-  var state = { status: "all", q: "" };
+  var AREAS = window.AREAS || {};
+  function areaNames(p) { return (p.areas || []).map(function (a) { return AREAS[a] || a; }); }
+  var state = { filter: "all", q: "" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -351,23 +353,27 @@
     [PROJECTS.length, "projects"], [active, "in progress"], [shipped, "ready to use"], [free + " / " + PROJECTS.length, "free to use"]
   ].map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
 
-  // Controls
-  var statuses = ["all"].concat(STAGES.concat(["paused"]).filter(function (s) {
-    return PROJECTS.some(function (p) { return p.status === s; });
-  }));
+  // Controls: one chip per project area (window.AREAS, most projects first), then the help projects need.
+  var areas = Object.keys(AREAS).filter(function (a) {
+    return PROJECTS.some(function (p) { return (p.areas || []).indexOf(a) >= 0; });
+  }).sort(function (a, b) {
+    var inA = function (p) { return (p.areas || []).indexOf(a) >= 0; }, inB = function (p) { return (p.areas || []).indexOf(b) >= 0; };
+    return count(inB) - count(inA) || AREAS[a].localeCompare(AREAS[b]);
+  });
+  function chip(id, label, n) {
+    return '<button class="chip" data-filter="' + esc(id) + '" aria-pressed="' + (id === state.filter) + '">' + esc(label) + '<span class="c">' + n + "</span></button>";
+  }
   var controls = document.getElementById("controls");
-  NEEDS.forEach(function (n) { if (count(function (p) { return p[n.key]; })) statuses.push(n.id); });
-  controls.innerHTML = statuses.map(function (s) {
-    var need = NEEDS.filter(function (n) { return n.id === s; })[0];
-    if (need) return '<button class="chip" data-status="' + need.id + '" aria-pressed="false">' + need.label + '<span class="c">' + count(function (p) { return p[need.key]; }) + "</span></button>";
-    var n = s === "all" ? PROJECTS.length : count(function (p) { return p.status === s; });
-    return '<button class="chip" data-status="' + s + '" aria-pressed="' + (s === state.status) + '">' +
-      esc(s === "all" ? "All" : stageName(s)[0].toUpperCase() + stageName(s).slice(1)) + '<span class="c">' + n + "</span></button>";
-  }).join("") + '<input class="search" id="q" type="search" placeholder="Search projects" aria-label="Search projects">';
+  controls.innerHTML = chip("all", "All", PROJECTS.length) +
+    areas.map(function (a) { return chip(a, AREAS[a], count(function (p) { return (p.areas || []).indexOf(a) >= 0; })); }).join("") +
+    NEEDS.filter(function (n) { return count(function (p) { return p[n.key]; }); }).map(function (n) {
+      return chip(n.id, n.label, count(function (p) { return p[n.key]; }));
+    }).join("") +
+    '<input class="search" id="q" type="search" placeholder="Search projects" aria-label="Search projects">';
   controls.addEventListener("click", function (e) {
     var b = e.target.closest(".chip");
     if (!b) return;
-    state.status = b.dataset.status;
+    state.filter = b.dataset.filter;
     controls.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b); });
     render();
   });
@@ -377,17 +383,17 @@
   var grid = document.getElementById("grid");
   function render() {
     var list = PROJECTS.filter(function (p) {
-      var need = NEEDS.filter(function (n) { return n.id === state.status; })[0];
+      var need = NEEDS.filter(function (n) { return n.id === state.filter; })[0];
       if (need) { if (!p[need.key]) return false; }
-      else if (state.status !== "all" && p.status !== state.status) return false;
+      else if (state.filter !== "all" && (p.areas || []).indexOf(state.filter) < 0) return false;
       if (!state.q) return true;
       var m = p.method || {};
-      return [p.name, p.tagline, p.description, p.platform, (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
+      return [p.name, p.tagline, p.description, p.platform, areaNames(p).join(" "), (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
     });
     grid.innerHTML = list.length ? list.map(function (p) {
       return '<button class="card" data-slug="' + esc(p.slug) + '">' +
         '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
-        '<span class="meta">' + esc(p.platform) + "</span></div>" +
+        '<span class="meta">' + esc(areaNames(p).concat(p.platform ? [p.platform] : []).join(" · ")) + "</span></div>" +
         "<h3>" + esc(p.name) + "</h3><p>" + esc(p.tagline) + "</p>" +
         (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
         (p.method && p.method.summary ? '<div class="method-line"><b>How AI helped</b>' + esc(p.method.summary) + "</div>" : "") + track(p) +
