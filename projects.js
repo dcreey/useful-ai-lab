@@ -43,6 +43,41 @@ window.SITE = {
 
 window.PROJECTS = [
   {
+    slug: "green-card-helper",
+    name: "Green Card Helper",
+    tagline: "Reminders and plain-language help for green card holders to stay on the right side of the rules.",
+    description:
+      "Green card holders have rules most people only learn by accident: report a new address to the government within 10 days of moving, renew the card on time, file to remove conditions before a 2-year card runs out, and watch how long they spend abroad. This free app would remind people at the right moment, explain each step in plain words, and link to the official forms. Everything stays on the phone: no account, no server, nothing sent anywhere. It explains the rules but is not legal advice, and points to free legal help when a situation is complicated.",
+    status: "idea",
+    updated: "2026-12-16",
+    platform: "iPhone (planned)",
+    principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
+    cost: { tier: "free", note: "Reminders and records stay on the phone. Nothing to run." },
+    method: {
+      summary: "Planned: AI researches the rules from official sources, an immigration lawyer checks them, and no AI runs in the app.",
+      steps: [
+        "Claude researches each rule from official sources (US Citizenship and Immigration Services, the law itself, the State Department) and links every rule to its source.",
+        "An immigration lawyer reviews the rules before the app is released.",
+        "The app only explains and reminds. It never files anything for you or decides your case."
+      ]
+    },
+    next: "",
+    goals: [
+      "Research every rule, pinned to its official source: address changes, card renewal, 2-year cards, travel, citizenship timing, Selective Service.",
+      "Build a first version around the 10-day address-change reminder.",
+      "Count days spent abroad and in the US, and show the earliest date to apply for citizenship.",
+      "Start in English and Spanish, then add more languages.",
+    ],
+    support: [
+      { label: "Share what was confusing", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "If you have a green card, tell us which rules caught you out." },
+      { label: "Pass it on", text: "Share it with immigration lawyers and legal aid groups who could review the rules." }
+    ],
+    links: [],
+    log: [
+      { date: "2026-12-16", text: "Idea added." }
+    ]
+  },
+  {
     slug: "exnay",
     name: "Exnay: Opt Out Kit",
     tagline: "Get your personal data out of data brokers, from your phone.",
