@@ -25,6 +25,9 @@
 //               Shown under "How to support", after the sponsor link.
 //   needsFunding optional: what money would pay for, in a sentence. Marks the project
 //               "needs funding" on its card and puts this first under "How to support".
+//   budget      optional cost estimate, shown under "How to support" when the project needs funding:
+//               { title, items: [{ label, month } or { label, once }], goal, goalNote, note }
+//               month = dollars per month (shown for a year as well), once = a one-time amount.
 //   needsDeveloper optional: what a developer would take on, in a sentence. Marks the
 //               project "needs a developer" the same way.
 //   sponsor     set to false to leave off the site-wide sponsor link
@@ -134,7 +137,21 @@ window.PROJECTS = [
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
     cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "Covering all 50 states with a fresh update every month: about $15–40 a month to run the update and serve the site, more as visitors grow.",
+    needsFunding: "One year of running costs for all 50 states, with prices refreshed every month: about $400.",
+    budget: {
+      title: "Estimated cost, first year",
+      items: [
+        { label: "Monthly price update (a cloud computer for about 2 days)", month: 7 },
+        { label: "Storing the site and its data", month: 3 },
+        { label: "Refreshing the content network after each update", month: 8 },
+        { label: "Serving visitors (about 50,000 visits a month)", month: 5 },
+        { label: "First full run for all 50 states", once: 20 },
+        { label: "Buffer for failed runs and busy months (about 25%)", once: 75 }
+      ],
+      goal: 400,
+      goalNote: "for one year (rounded up)",
+      note: "Running costs only, not anyone's time. More visitors cost about $1 a month for every 10,000 more visits."
+    },
     method: {
       summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
       steps: [

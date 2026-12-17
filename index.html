@@ -121,6 +121,14 @@
   .fund-note { border-left: 2px solid var(--fund); padding: 2px 0 2px 10px; margin: 0 0 10px; font-size: 14.5px; }
   .fund-note b { color: var(--fund); }
   .fund.dev { color: var(--dev); }
+  .budget { width: 100%; border-collapse: collapse; font-size: 14px; margin: 4px 0 6px; }
+  .budget caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+  .budget th, .budget td { padding: 5px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .budget th { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 0; }
+  .budget .n { text-align: right; white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
+  .budget tr.sum td { font-weight: 600; }
+  .budget tr.goal td { font-weight: 700; color: var(--fund); border-top: 2px solid var(--fund); }
+  .budget-note { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
   .fund-note.dev { border-color: var(--dev); }
   .fund-note.dev b { color: var(--dev); }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
@@ -241,6 +249,23 @@
     return NEEDS.filter(function (n) { return p[n.key]; }).map(function (n) {
       return '<p class="fund-note ' + n.cls.replace("fund", "").trim() + '"><b>' + n.label + ".</b> " + esc(p[n.key]) + "</p>";
     }).join("");
+  }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function budgetHtml(p) {
+    var b = p.budget;
+    if (!p.needsFunding || !b || !(b.items || []).length) return "";
+    var monthly = 0, year = 0;
+    var rows = b.items.map(function (it) {
+      var y = it.month ? it.month * 12 : (it.once || 0);
+      if (it.month) monthly += it.month;
+      year += y;
+      return "<tr><td>" + esc(it.label) + '</td><td class="n">' + (it.month ? money(it.month) : "once") + '</td><td class="n">' + money(y) + "</td></tr>";
+    }).join("");
+    return '<table class="budget"><caption>' + esc(b.title || "Estimated cost") + "</caption>" +
+      '<tr><th>What it pays for</th><th class="n">Per month</th><th class="n">Year</th></tr>' + rows +
+      '<tr class="sum"><td>Estimated total</td><td class="n">' + money(monthly) + '</td><td class="n">' + money(year) + "</td></tr>" +
+      (b.goal ? '<tr class="goal"><td>Funding goal' + (b.goalNote ? " " + esc(b.goalNote) : "") + '</td><td></td><td class="n">' + money(b.goal) + "</td></tr>" : "") +
+      "</table>" + (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "");
   }
   var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
   // What people see for each stage. The keys above stay as they are in projects.js.
@@ -391,7 +416,7 @@
       (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
         return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
       }).join(" · ") + "</p>" : "") +
-      (support.length || needNotes(p) ? "<h4>How to support</h4>" : "") + needNotes(p) +
+      (support.length || needNotes(p) ? "<h4>How to support</h4>" : "") + needNotes(p) + budgetHtml(p) +
       (support.length ? '<ul class="support">' + support.map(function (s) {
         var label = s.url && safeUrl(s.url)
           ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>"
