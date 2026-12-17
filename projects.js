@@ -124,13 +124,14 @@ window.PROJECTS = [
     name: "Medical Cost Map",
     tagline: "See what medical care costs on a map, in everyday words.",
     description:
-      "A free website that shows what care costs, from region to city down to a single hospital. Search for \"having a baby\" or \"mammogram\" and see prices at a glance. Built only from public data: the prices hospitals and insurers are required to publish, plus public Medicare data. The goal is that anyone, of any income or background, understands it immediately.",
+      "A free website that shows what care costs, from region to city down to a single hospital. Search for \"having a baby\" or \"mammogram\" and see prices at a glance. Built only from public data: the prices hospitals and insurers are required to publish, plus public Medicare data. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
     status: "building",
-    updated: "2026-10-19",
+    statusNote: "Early version online: a few states, not updated regularly",
+    updated: "2026-12-17",
     platform: "Website",
     principles: ["free", "no-server", "public-data"],
-    cost: { tier: "low", note: "Hospital price files are turned into simple data files and stored online for a small fee. Nothing else to run." },
-    needsFunding: "Running the monthly price update for the whole country, and serving the map and price files to visitors.",
+    cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
+    needsFunding: "Covering all 50 states with a fresh update every month: about $15–40 a month to run the update and serve the site, more as visitors grow.",
     method: {
       summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
       steps: [
@@ -142,15 +143,20 @@ window.PROJECTS = [
     },
     next: "",
     goals: [
-      "Launch for the Chicago area with 5–10 common services, such as having a baby, a mammogram, an MRI and a colonoscopy, in English and Spanish.",
-      "Show it to 10–15 people and check they understand it at a glance before going further.",
-      "Grow state by state toward the whole country, with prices refreshed every month."
+      "Cover all 50 states.",
+      "Refresh every price once a month, so it stays current.",
+      "Show how long patients wait for common procedures, next to the price.",
+      "Add more signals of quality, so price sits beside how good the care is.",
+      "Search in everyday words, in English and Spanish, and check with real people that it makes sense at a glance."
     ],
     support: [
       { label: "Pass it on", text: "Share it with someone facing a medical bill." }
     ],
-    links: [],
+    links: [
+      { label: "Try the early version", url: "https://medical-costs.usefulailab.org" }
+    ],
     log: [
+      { date: "2026-12-17", text: "Early version for a few states, at medical-costs.usefulailab.org." },
       { date: "2026-10-19", text: "Reads hospital price files for one city (Chicago) and builds the first national data." }
     ]
   },

@@ -10,7 +10,7 @@ Every tool is free first (low-cost only when it has to be), open for anyone to c
 - [El Pie](https://github.com/dcreey/el-pie): free Spanish app for the Spanish of Mexico and Colombia: dictionary, translator that checks your Spanish, verb drills, and courses on the subjunctive and por vs para. [App Store](https://apps.apple.com/us/app/el-pie/id6763797810)
 - [BananaBucks](https://github.com/dcreey/banana-bucks): free trip budget you share with friends, in any currency. By Riva Reed. [App Store](https://apps.apple.com/us/app/bananabucks/id6821101936)
 - [AI Detection for Court Filings](https://github.com/dcreey/ai-detection-law): free tool that estimates how much of a U.S. court filing reads like AI wrote it, run on your own computer. For studying groups of filings, not for accusing anyone.
-- Medical Cost Map: what medical care costs on a map, in everyday words, from published hospital prices. In progress; code not yet public.
+- Medical Cost Map: what medical care costs on a map, in everyday words, from published hospital prices. Early version for a few states, not updated regularly: https://medical-costs.usefulailab.org. Needs funding to cover all 50 states monthly.
 - Green Card Helper: an idea for a free, private app that reminds green card holders of the rules they must follow, such as reporting a move within 10 days, and explains each step in plain words.
 - Who Owns It?: a map of whether local businesses are independent, a chain, or owned by private equity, from public records. In progress; code not yet public.
 
