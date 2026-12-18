@@ -79,7 +79,7 @@
   .card {
     background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px;
     display: flex; flex-direction: column; gap: 12px; cursor: pointer; text-align: left;
-    font: inherit; color: inherit; transition: border-color .15s, transform .15s;
+    font: inherit; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
   }
   .card:hover, .card:focus-visible { border-color: var(--muted); transform: translateY(-1px); outline: none; }
   .card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -143,11 +143,6 @@
   .fund-note.dev b { color: var(--dev); }
   .empty { color: var(--muted); padding: 40px 0; text-align: center; }
 
-  dialog {
-    width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 64px); border: 1px solid var(--line);
-    border-radius: 14px; padding: 0; background: var(--card); color: var(--ink);
-  }
-  dialog::backdrop { background: rgba(20, 20, 18, .45); }
   .dlg { padding: 28px 30px 30px; }
   .dlg h2 { font-size: 30px; margin: 10px 0 8px; }
   .dlg .tagline { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
@@ -162,11 +157,11 @@
   .log { list-style: none; padding: 0; margin: 0; }
   .log li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14.5px; }
   .log time { font: 12px var(--mono); color: var(--muted); padding-top: 2px; }
-  #page { padding-top: 8px; padding-bottom: 48px; }
+  /* A project's own page, built by build-pages.js. */
+  #page { max-width: 760px; padding-top: 8px; padding-bottom: 48px; }
+  #page h1 { font: 500 30px/1.2 var(--serif); margin: 10px 0 8px; max-width: none; }
   #page .dlg { padding: 0; }
   #page .back { display: inline-block; padding: 14px 0 6px; color: var(--accent); text-decoration: none; font-size: 15px; }
-  body.paged main { display: none; }
-  .close { position: sticky; top: 0; float: right; margin: 12px 12px 0 0; border: 0; background: none; color: var(--muted); font-size: 26px; cursor: pointer; line-height: 1; }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
   .flinks a + a { margin-left: 20px; }
@@ -221,99 +216,26 @@
     </div>
   </section>
 </main>
-<article id="page" class="wrap" hidden aria-labelledby="dTitle"></article>
 
 <footer>
   <div class="wrap">
     <span>This site has no cookies, no tracking and no ads.</span>
-    <span class="flinks"><a href="terms.html">Terms of use</a> <a id="sourceLink" href="#" hidden>Source code</a></span>
+    <span class="flinks"><a href="/terms">Terms of use</a> <a id="sourceLink" href="#" hidden>Source code</a></span>
   </div>
 </footer>
 
-<dialog id="detail" aria-labelledby="dTitle"></dialog>
-
-<script src="projects.js"></script>
+<script src="/projects.js"></script>
+<script src="/render.js"></script>
 <script>
 (function () {
   "use strict";
   var SITE = window.SITE || {};
   var PROJECTS = (window.PROJECTS || []).slice();
-  // Help a project is asking for. key: the field in projects.js; its text says what the help is for.
-  var NEEDS = [
-    { key: "needsFunding", id: "funding", label: "Needs funding", cls: "fund" },
-    { key: "needsDeveloper", id: "developer", label: "Needs a developer", cls: "fund dev" }
-  ];
-  function needBadges(p) {
-    return NEEDS.filter(function (n) { return p[n.key]; }).map(function (n) {
-      return '<span class="' + n.cls + '">' + n.label + "</span>";
-    }).join(" ");
-  }
-  function needNotes(p) {
-    return NEEDS.filter(function (n) { return p[n.key]; }).map(function (n) {
-      return '<p class="fund-note ' + n.cls.replace("fund", "").trim() + '"><b>' + n.label + ".</b> " + esc(p[n.key]) + "</p>";
-    }).join("");
-  }
-  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
-  function budgetHtml(p) {
-    var b = p.budget;
-    if (!p.needsFunding || !b || !(b.items || []).length) return "";
-    var monthly = 0, year = 0;
-    var rows = b.items.map(function (it) {
-      var perMonth = it.month != null;   // a monthly cost of $0 is still monthly, not one-time
-      var y = perMonth ? it.month * 12 : (it.once || 0);
-      if (perMonth) monthly += it.month;
-      year += y;
-      return "<tr><td>" + esc(it.label) + '</td><td class="n">' + (perMonth ? money(it.month) : "once") + '</td><td class="n">' + money(y) + "</td></tr>";
-    }).join("");
-    var total = year * (1 + (b.margin || 0) / 100);
-    return '<details class="costs"><summary><span>' + esc(b.title || "Estimated cost") + "</span><b>" +
-      money(b.goal || total) + '</b><span class="more">See the breakdown</span></summary>' +
-      '<table class="budget">' +
-      '<tr><th>What it pays for</th><th class="n">Per month</th><th class="n">Year</th></tr>' + rows +
-      (b.margin ? '<tr class="sum"><td>Subtotal</td><td class="n">' + money(monthly) + '</td><td class="n">' + money(year) + "</td></tr>" +
-        "<tr><td>Margin for error (" + b.margin + '%)</td><td></td><td class="n">' + money(year * b.margin / 100) + "</td></tr>" : "") +
-      '<tr class="sum"><td>Estimated total</td><td class="n">' + (b.margin ? "" : money(monthly)) + '</td><td class="n">' + money(year * (1 + (b.margin || 0) / 100)) + "</td></tr>" +
-      (b.goal ? '<tr class="goal"><td>Funding goal' + (b.goalNote ? " " + esc(b.goalNote) : "") + '</td><td></td><td class="n">' + money(b.goal) + "</td></tr>" : "") +
-      "</table>" +
-      (b.build ? '<dl class="build"><dt>Time to build</dt><dd>' + esc(b.build.time) + "</dd><dt>AI tokens</dt><dd>" + esc(b.build.tokens) + "</dd></dl>" : "") +
-      (b.note ? '<p class="budget-note">' + esc(b.note) + "</p>" : "") + "</details>";
-  }
-  var STAGES = ["idea", "research", "prototype", "building", "beta", "live"];
-  // What people see for each stage. The keys above stay as they are in projects.js.
-  var STAGE_NAMES = { idea: "idea", research: "research", prototype: "trying out", building: "building", beta: "testing", live: "ready", paused: "paused" };
-  function stageName(s) { return STAGE_NAMES[s] || s; }
-  var LABELS = {
-    "free": "free", "open-source": "open for anyone", "no-server": "no servers",
-    "on-device": "runs on your device", "private": "private", "public-data": "public data"
-  };
+  var R = window.Render;
+  var NEEDS = R.NEEDS, esc = R.esc, safeUrl = R.safeUrl, color = R.color, stageName = R.stageName;
   var AREAS = window.AREAS || {};
-  function areaNames(p) { return (p.areas || []).map(function (a) { return AREAS[a] || a; }); }
+  function areaNames(p) { return R.areaNames(p, AREAS); }
   var state = { filter: "all", q: "" };
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function safeUrl(u) { return /^(https?:|mailto:)/i.test(u || "") ? u : ""; }
-  function color(s) { return "var(--s-" + s + ")"; }
-  function fmtDate(d) {
-    if (!d) return "";
-    var t = new Date(d + "T00:00:00");
-    return isNaN(t) ? d : t.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
-  }
-  function stageIndex(s) { return STAGES.indexOf(s); }
-  function track(p) {
-    var idx = stageIndex(p.status);
-    return '<div class="track" style="--sc:' + color(p.status) + '" aria-hidden="true">' +
-      STAGES.map(function (_, i) { return '<i class="' + (idx >= 0 && i <= idx ? "on" : "") + '"></i>'; }).join("") +
-      "</div>";
-  }
-  function tags(p) {
-    var out = (p.principles || []).map(function (k) { return '<span class="tag">' + esc(LABELS[k] || k) + "</span>"; });
-    if (p.cost && p.cost.tier === "low") out.push('<span class="tag low">low cost</span>');
-    return out.join("");
-  }
 
   // Site config
   if (SITE.title) { document.getElementById("siteTitle").textContent = SITE.title; document.title = SITE.title; }
@@ -326,8 +248,8 @@
 
   // Sort: most advanced stage first, then most recently updated
   PROJECTS.sort(function (a, b) {
-    var pa = a.status === "paused" ? -1 : stageIndex(a.status);
-    var pb = b.status === "paused" ? -1 : stageIndex(b.status);
+    var pa = a.status === "paused" ? -1 : R.stageIndex(a.status);
+    var pb = b.status === "paused" ? -1 : R.stageIndex(b.status);
     return pb - pa || String(b.updated).localeCompare(String(a.updated));
   });
 
@@ -378,135 +300,24 @@
       return [p.name, p.tagline, p.description, p.platform, areaNames(p).join(" "), (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
     });
     grid.innerHTML = list.length ? list.map(function (p) {
-      return '<button class="card" data-slug="' + esc(p.slug) + '">' +
+      return '<a class="card" href="/projects/' + encodeURIComponent(p.slug) + '">' +
         '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
         '<span class="meta">' + esc(areaNames(p).concat(p.platform ? [p.platform] : []).join(" · ")) + "</span></div>" +
         "<h3>" + esc(p.name) + "</h3><p>" + esc(p.tagline) + "</p>" +
         (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
-        (p.method && p.method.summary ? '<div class="method-line"><b>How AI helped</b>' + esc(p.method.summary) + "</div>" : "") + track(p) +
-        '<div class="tags">' + tags(p) + "</div>" +
-        '<div class="row"><span class="meta">Updated ' + esc(fmtDate(p.updated)) + "</span><span>" + needBadges(p) + "</span></div></button>";
+        (p.method && p.method.summary ? '<div class="method-line"><b>How AI helped</b>' + esc(p.method.summary) + "</div>" : "") + R.track(p) +
+        '<div class="tags">' + R.tags(p) + "</div>" +
+        '<div class="row"><span class="meta">Updated ' + esc(R.fmtDate(p.updated)) + "</span><span>" + R.needBadges(p) + "</span></div></a>";
     }).join("") : '<div class="empty">No projects match.</div>';
   }
-  grid.addEventListener("click", function (e) {
-    var c = e.target.closest(".card");
-    if (c) location.hash = c.dataset.slug;
-  });
   render();
 
-  // Project detail, addressable by #slug.
-  // Wide screens: a dialog over the list. Phones: its own page, so Back works like any page.
-  var dlg = document.getElementById("detail");
-  var page = document.getElementById("page");
-  var phone = window.matchMedia("(max-width: 640px)");
-  var fromList = false;   // opened from the list in this visit, so Back returns there
-  var listScroll = null; // where the list was scrolled; null if a project was opened straight from a link
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  function detailHtml(p) {
-    var idx = stageIndex(p.status);
-    var links = (p.links || []).filter(function (l) { return safeUrl(l.url); });
-    var support = (p.support || []).slice();
-    if (SITE.sponsorUrl && safeUrl(SITE.sponsorUrl) && p.sponsor !== false) {
-      support.unshift({ label: "Sponsor on GitHub", url: SITE.sponsorUrl, text: "Monthly or one-time, through GitHub. It pays for the time and the running costs." });
-    }
-    return '<div class="dlg" style="--sc:' + color(p.status) + '">' +
-      '<span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
-      (needBadges(p) ? " " + needBadges(p) : "") +
-      '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.tagline) + "</p>" +
-      (safeUrl(p.live) ? '<a class="live" href="' + esc(p.live) + '" target="_blank" rel="noopener">See it live ↗</a> ' : "") +
-      (safeUrl(p.app) ? '<a class="live" href="' + esc(p.app) + '" target="_blank" rel="noopener">Get the app ↗</a>' : "") +
-      track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
-        return '<span class="' + (i === idx ? "here" : "") + '">' + stageName(s) + "</span>";
-      }).join("") + "</div>" +
-      "<h4>About</h4><p>" + esc(p.description) + "</p>" +
-      (p.method ? '<h4>How AI was used</h4><div class="method">' +
-        (p.method.summary ? "<p>" + esc(p.method.summary) + "</p>" : "") +
-        ((p.method.steps || []).length ? "<ol>" + p.method.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>" : "") +
-        "</div>" : "") +
-      "<h4>Details</h4><dl>" +
-        "<dt>Works on</dt><dd>" + esc(p.platform) + "</dd>" +
-        (p.credit ? "<dt>Made by</dt><dd>" + esc(p.credit) + "</dd>" : "") +
-        (p.cost ? "<dt>Cost to run</dt><dd>" + esc(p.cost.tier === "low" ? "Low" : "Free") + (p.cost.note ? " — " + esc(p.cost.note) : "") + "</dd>" : "") +
-        (p.next ? "<dt>Next</dt><dd>" + esc(p.next) + "</dd>" : "") +
-        "<dt>Updated</dt><dd>" + esc(fmtDate(p.updated)) + "</dd>" +
-      "</dl>" +
-      '<div class="tags" style="margin-top:16px">' + tags(p) + "</div>" +
-      ((p.goals || []).length ? '<h4>Future goals</h4><ul class="goals">' + p.goals.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul>" : "") +
-      (links.length ? "<h4>Links</h4><p>" + links.map(function (l) {
-        return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
-      }).join(" · ") + "</p>" : "") +
-      (support.length || needNotes(p) ? "<h4>How to support</h4>" : "") + needNotes(p) + budgetHtml(p) +
-      (support.length ? '<ul class="support">' + support.map(function (s) {
-        var label = s.url && safeUrl(s.url)
-          ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>"
-          : "<b>" + esc(s.label) + "</b>";
-        return "<li>" + label + (s.text ? " <span>— " + esc(s.text) + "</span>" : "") + "</li>";
-      }).join("") + "</ul>" : "") +
-      ((p.log || []).length ? '<h4>Progress</h4><ul class="log">' + p.log.map(function (e) {
-        return '<li><time datetime="' + esc(e.date) + '">' + esc(fmtDate(e.date)) + "</time><span>" + esc(e.text) + "</span></li>";
-      }).join("") + "</ul>" : "") +
-      "</div>";
-  }
-  function current() {
-    var slug = decodeURIComponent(location.hash.slice(1));
-    return PROJECTS.filter(function (x) { return x.slug === slug; })[0];
-  }
-  function showPage(p) {
-    if (dlg.open) dlg.close();
-    dlg.innerHTML = "";
-    if (!document.body.classList.contains("paged")) listScroll = fromList ? window.scrollY : null;
-    page.innerHTML = '<a class="back" href="#projects">&larr; All projects</a>' + detailHtml(p);
-    document.body.classList.add("paged");
-    page.hidden = false;
-    window.scrollTo(0, 0);
-    document.title = p.name + " · " + (SITE.title || "Useful AI Lab");
-  }
-  function hidePage() {
-    if (!document.body.classList.contains("paged")) return;
-    document.body.classList.remove("paged");
-    page.hidden = true;
-    page.innerHTML = "";
-    var target = location.hash && location.hash !== "#projects" && document.getElementById(location.hash.slice(1));
-    if (target) target.scrollIntoView();
-    else if (listScroll === null) document.getElementById("projects").scrollIntoView();
-    else window.scrollTo(0, listScroll);
-  }
-  function showDialog(p) {
-    hidePage();
-    dlg.innerHTML = '<button class="close" aria-label="Close">&times;</button>' + detailHtml(p);
-    dlg.scrollTop = 0;
-    if (!dlg.open) dlg.showModal();
-  }
-  function route() {
-    if (location.hash === "#principles") { location.replace("/principles"); return; }
-    var p = current();
-    if (!p) {
-      fromList = false;
-      if (dlg.open) dlg.close();
-      hidePage();
-      document.title = SITE.title || "Useful AI Lab";
-      return;
-    }
-    if (phone.matches) showPage(p); else showDialog(p);
-  }
-  // Leave a project: go back if we came from the list, otherwise replace it with the list.
-  function leave() {
-    if (!current()) return;
-    if (fromList) history.back();
-    else { history.replaceState(null, "", location.pathname + location.search + "#projects"); route(); }
-  }
-  grid.addEventListener("click", function (e) { if (e.target.closest(".card")) fromList = true; }, true);
-  dlg.addEventListener("click", function (e) {
-    if (e.target === dlg || e.target.closest(".close")) dlg.close();
-  });
-  // The close event arrives a moment later; ignore it when the dialog closed to show the page.
-  dlg.addEventListener("close", function () { if (!document.body.classList.contains("paged")) leave(); });
-  page.addEventListener("click", function (e) {
-    if (e.target.closest(".back")) { e.preventDefault(); leave(); }
-  });
-  phone.addEventListener("change", function () { if (current()) route(); });
-  window.addEventListener("hashchange", route);
-  route();
+  // Old links: #slug opened a project here; each project now has its own page.
+  (function () {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h === "principles") location.replace("/principles");
+    else if (PROJECTS.some(function (p) { return p.slug === h; })) location.replace("/projects/" + encodeURIComponent(h));
+  })();
 })();
 </script>
 </body>

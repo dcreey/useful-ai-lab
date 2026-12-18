@@ -1,10 +1,12 @@
 # Useful AI Lab (usefulailab.org)
 
-Static site: `index.html`, `terms.html`, `projects.js` (all project data; field list at the top), `llms.txt`, `robots.txt`, `sitemap.xml`. No framework, no backend.
+Static site: `index.html`, `principles.html`, `low-cost.html`, `terms.html`, `projects.js` (all project data; field list at the top), `render.js` (draws a project; shared by the homepage and the build), `llms.txt`, `robots.txt`. No framework, no backend.
+
+`build-pages.js` runs during `build.sh` and writes one page per project (`/projects/<slug>`, plain HTML with the homepage's styles copied in, since the Content-Security-Policy allows only inline styles) and `sitemap.xml`. Edit projects only in `projects.js`. Old `/#<slug>` links redirect to the project's page.
 
 ## Publishing
 
-- Hosted on Cloudflare Workers (free plan), project `useful-ai-lab`, connected to this GitHub repo. **Every push to `main` publishes the site within about 2 minutes.** Preview locally first (`sh build.sh`, then serve `dist/`). Other branches get preview addresses and don't touch the live site.
+- Hosted on Cloudflare Workers (free plan), project `useful-ai-lab`, connected to this GitHub repo. **Every push to `main` publishes the site within about 2 minutes.** Preview locally first (`sh build.sh`, then serve `dist/` with a server that maps `/projects/x` to `projects/x.html`, as Cloudflare does). Other branches get preview addresses and don't touch the live site.
 - `build.sh` copies an allow-list of files into `dist/`, and `wrangler.jsonc` publishes `dist/`. A new file the site serves must be added to `build.sh`, or it won't be published. Never publish repo files (`.claude/`, `.github/`, `CLAUDE.md`, README).
 - `_headers` sets the security headers. The Content-Security-Policy allows no outside resources: scripts and styles inline or from this site, images only `data:`. Anything loaded from elsewhere (fonts, scripts, images, analytics) fails until the policy allows it, and the site promises no tracking. Never allow `static.cloudflareinsights.com`: Cloudflare injects its analytics on the free plan, and this policy is what blocks it.
 - `/terms.html` redirects to `/terms` (Cloudflare's default HTML handling). Both work.
