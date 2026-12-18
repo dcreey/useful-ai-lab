@@ -70,6 +70,30 @@ function translatePage(html, L) {
   return html.replace(/ data-t(?=[\s>])/g, "");
 }
 
+// The language dropdown at the top of every page. It works without the script, which only closes it
+// on a click elsewhere or Escape.
+const MENU_STYLE = `<style>
+  .hright { display: flex; align-items: center; }
+  header.top nav { display: flex; align-items: center; }
+  .hlangs { position: relative; margin-left: 16px; flex: none; }
+  .hlangs summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font: 12px var(--mono); white-space: nowrap; }
+  .hlangs summary::-webkit-details-marker { display: none; }
+  .hlangs summary::before { content: ""; width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; box-sizing: border-box; background: linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat, linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; }
+  .hlangs summary::after { content: "\\25BE"; }
+  .hlangs summary:hover, .hlangs[open] summary { color: var(--ink); }
+  .hlangs .hmenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 150px; padding: 6px; background: var(--card, var(--paper)); border: 1px solid var(--line); border-radius: 9px; box-shadow: 0 10px 28px rgba(0,0,0,.22); }
+  .hlangs .hmenu a { display: flex; justify-content: space-between; margin: 0; padding: 9px 10px; border-radius: 6px; color: var(--ink); font: 15px var(--sans); text-decoration: none; }
+  .hlangs .hmenu a:hover { background: var(--line); }
+  .hlangs .hmenu a[aria-current] { font-weight: 600; }
+  .hlangs .hmenu a[aria-current]::after { content: "\\2713"; color: var(--accent); }
+  @media (max-width: 640px) { .hlangs { margin-left: 14px; } .hright .back { display: none; } header.top .mark { white-space: nowrap; } }
+</style>`;
+const MENU_SCRIPT = `<script>(function () {
+  var d = document.querySelector(".hlangs"); if (!d) return;
+  document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+})();</script>`;
+
 // Canonical address, the same page in every language, and the language switches.
 function addLanguages(html, L, path) {
   const alts = LANGS.map((o) => `<link rel="alternate" hreflang="${o.code}" href="${urlFor(o, path)}">`).join("\n") +
@@ -80,7 +104,10 @@ function addLanguages(html, L, path) {
   const note = L.code === "en" ? "" :
     `<span>${esc(lookup(L, "Translated from English with AI."))} <a href="${esc((SITE.sourceUrl || "") + "/issues/new?title=" + encodeURIComponent("Translation mistake (" + L.code + "): " + path))}">${esc(lookup(L, "Report a translation mistake"))}</a></span>`;
   html = html.replace("<!--langs-->", `<div class="wrap langs">${LANGS.map((o) => link(o, o.name)).join(" ")}${note ? " " + note : ""}</div>`);
-  html = html.replace("<!--langs-header-->", `<span class="hlangs">${LANGS.map((o) => link(o, o.short)).join("")}</span>`);
+  html = html.replace("<!--langs-header-->",
+    `<details class="hlangs"><summary aria-label="${esc(lookup(L, "Language"))}: ${L.name}"><span aria-hidden="true">${L.short}</span></summary>` +
+    `<div class="hmenu">${LANGS.map((o) => link(o, o.name)).join("")}</div></details>`);
+  html = html.replace("</head>", `${MENU_STYLE}\n</head>`).replace("</body>", `${MENU_SCRIPT}\n</body>`);
   const notice = L.code === "en" ? "" :
     `<p class="notice">${esc(lookup(L, "This is a translation, for convenience. If it differs from the English version, the English version applies."))} <a href="/terms">${esc(lookup(L, "Read the English version"))}</a></p>`;
   return html.replace("<!--translation-notice-->", notice);
@@ -162,7 +189,7 @@ ${style}
 <footer>
   <div class="wrap">
     <span data-t>This site has no cookies, no tracking and no ads.</span>
-    <span class="flinks"><a href="/terms" data-t>Terms of use</a> ${link("sourceLink", SITE.sourceUrl, "Source code")}</span>
+    <span class="flinks">${link("suggestLink2", SITE.suggestUrl, "Suggest an idea")} <a href="/terms" data-t>Terms of use</a> ${link("sourceLink", SITE.sourceUrl, "Source code")}</span>
   </div>
   <!--langs-->
 </footer>

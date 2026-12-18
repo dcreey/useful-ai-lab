@@ -164,19 +164,16 @@
   #page .back { display: inline-block; padding: 14px 0 6px; color: var(--accent); text-decoration: none; font-size: 15px; }
 
   footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
-  .flinks a + a { margin-left: 20px; }
+  .flinks { display: flex; flex-wrap: wrap; gap: 6px 20px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
   footer .langs { margin-top: 16px; justify-content: flex-start; gap: 8px 18px; }
-  .langs a, .hlangs a { color: var(--muted); }
-  .langs a[aria-current], .hlangs a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
-  .hlangs { margin-left: 20px; font: 12px var(--mono); }
-  .hlangs a { margin-left: 6px; font: inherit; text-decoration: none; }
+  .langs a { color: var(--muted); }
+  .langs a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
 
   @media (max-width: 640px) {
     .wrap { padding: 0 18px; }
-    nav a:not(#suggestLink):not(#principlesLink) { display: none; }
-    .hlangs { display: none; }
-    nav a { margin-left: 14px; font-size: 13px; white-space: nowrap; }
+    nav > a:not(#principlesLink) { display: none; }
+    nav > a { margin-left: 14px; font-size: 13px; white-space: nowrap; }
     .mark { white-space: nowrap; font-size: 16px; }
     .hero { padding-top: 28px; padding-bottom: 24px; }
     h1 { margin: 10px 0 14px; }
@@ -227,7 +224,7 @@
 <footer>
   <div class="wrap">
     <span data-t>This site has no cookies, no tracking and no ads.</span>
-    <span class="flinks"><a href="/terms" data-t>Terms of use</a> <a id="sourceLink" href="#" hidden data-t>Source code</a></span>
+    <span class="flinks"><a id="suggestLink2" href="#" hidden data-t>Suggest an idea</a> <a href="/terms" data-t>Terms of use</a> <a id="sourceLink" href="#" hidden data-t>Source code</a></span>
   </div>
   <!--langs-->
 </footer>
@@ -248,7 +245,7 @@
   // Site config
   if (SITE.title) { document.getElementById("siteTitle").textContent = SITE.title; document.title = SITE.title; }
   if (SITE.mission) document.getElementById("mission").textContent = t(SITE.mission);
-  [["suggestLink", SITE.suggestUrl], ["addLink", SITE.addProjectUrl], ["addLink2", SITE.addProjectUrl], ["sourceLink", SITE.sourceUrl]].forEach(function (pair) {
+  [["suggestLink", SITE.suggestUrl], ["suggestLink2", SITE.suggestUrl], ["addLink", SITE.addProjectUrl], ["addLink2", SITE.addProjectUrl], ["sourceLink", SITE.sourceUrl]].forEach(function (pair) {
     var u = safeUrl(pair[1]);
     if (u) { var a = document.getElementById(pair[0]); a.href = u; a.hidden = false; }
     if (u && pair[0] === "addLink2") document.getElementById("addLine").hidden = false;
