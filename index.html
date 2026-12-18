@@ -174,9 +174,15 @@
 
   @media (max-width: 640px) {
     .wrap { padding: 0 18px; }
-    nav a:not(#suggestLink) { display: none; }
-    .hero { padding-top: 48px; padding-bottom: 32px; }
-    .stats { gap: 24px; }
+    nav a:not(#suggestLink):not(#principlesLink) { display: none; }
+    nav a { margin-left: 14px; font-size: 13px; white-space: nowrap; }
+    .mark { white-space: nowrap; font-size: 16px; }
+    .hero { padding-top: 28px; padding-bottom: 24px; }
+    h1 { margin: 10px 0 14px; }
+    .lede { font-size: 16.5px; }
+    .stats { gap: 18px; margin-top: 24px; }
+    .stat b { font-size: 26px; }
+    .stat span { font-size: 10.5px; letter-spacing: .03em; }
     .search { margin-left: 0; width: 100%; }
     .grid { grid-template-columns: 1fr; }
     .dlg { padding: 22px 20px 24px; }
@@ -190,7 +196,7 @@
     <a class="mark" href="#"><span class="dot"></span><span id="siteTitle">Useful AI Lab</span></a>
     <nav>
       <a href="#projects">Projects</a>
-      <a href="/principles">Principles</a>
+      <a id="principlesLink" href="/principles">Principles</a>
       <a id="suggestLink" href="#" hidden>Suggest an idea</a>
       <a id="addLink" href="#" hidden>Add your project</a>
     </nav>
