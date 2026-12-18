@@ -127,7 +127,7 @@
   .costs summary .more::after { content: " \25BE"; }
   .costs[open] summary .more::after { content: " \25B4"; font-size: 13.5px; }
   .costs[open] summary .more { font-size: 0; }
-  .costs[open] summary .more::before { content: "Hide the breakdown"; font-size: 13.5px; }
+  .costs[open] summary .more::before { content: attr(data-hide); font-size: 13.5px; }
   .costs summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .costs[open] .budget { margin-top: 8px; }
   .budget th, .budget td { padding: 5px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -166,10 +166,16 @@
   footer { border-top: 1px solid var(--line); padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
   .flinks a + a { margin-left: 20px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+  footer .langs { margin-top: 16px; justify-content: flex-start; gap: 8px 18px; }
+  .langs a, .hlangs a { color: var(--muted); }
+  .langs a[aria-current], .hlangs a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .hlangs { margin-left: 20px; font: 12px var(--mono); }
+  .hlangs a { margin-left: 6px; font: inherit; text-decoration: none; }
 
   @media (max-width: 640px) {
     .wrap { padding: 0 18px; }
     nav a:not(#suggestLink):not(#principlesLink) { display: none; }
+    .hlangs { display: none; }
     nav a { margin-left: 14px; font-size: 13px; white-space: nowrap; }
     .mark { white-space: nowrap; font-size: 16px; }
     .hero { padding-top: 28px; padding-bottom: 24px; }
@@ -190,17 +196,18 @@
   <div class="wrap">
     <a class="mark" href="#"><span class="dot"></span><span id="siteTitle">Useful AI Lab</span></a>
     <nav>
-      <a href="#projects">Projects</a>
-      <a id="principlesLink" href="/principles">Principles</a>
-      <a id="suggestLink" href="#" hidden>Suggest an idea</a>
-      <a id="addLink" href="#" hidden>Add your project</a>
+      <a href="#projects" data-t>Projects</a>
+      <a id="principlesLink" href="/principles" data-t>Principles</a>
+      <a id="suggestLink" href="#" hidden data-t>Suggest an idea</a>
+      <a id="addLink" href="#" hidden data-t>Add your project</a>
+      <!--langs-header-->
     </nav>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
-    <div class="eyebrow">Free tools, made in the open</div>
+    <div class="eyebrow" data-t>Free tools, made in the open</div>
     <h1 id="mission">Making AI useful for as many people as possible.</h1>
     <p class="lede">AI can now do much of the research, building and checking that used to take a team of engineers months: reading hospitals' price lists, keeping track of hundreds of data brokers, studying thousands of court filings. That puts problems within reach that no one was being paid to solve.</p>
     <p class="lede">Every tool here starts with a real problem and is open source, so anyone can check it. There are no fees, no ads and no tracking, so nothing pulls a tool toward getting worse over time. We avoid running servers wherever we can, so there's no company to pay and little to trust. <a href="/principles">Our principles</a></p>
@@ -219,9 +226,10 @@
 
 <footer>
   <div class="wrap">
-    <span>This site has no cookies, no tracking and no ads.</span>
-    <span class="flinks"><a href="/terms">Terms of use</a> <a id="sourceLink" href="#" hidden>Source code</a></span>
+    <span data-t>This site has no cookies, no tracking and no ads.</span>
+    <span class="flinks"><a href="/terms" data-t>Terms of use</a> <a id="sourceLink" href="#" hidden data-t>Source code</a></span>
   </div>
+  <!--langs-->
 </footer>
 
 <script src="/projects.js"></script>
@@ -232,14 +240,14 @@
   var SITE = window.SITE || {};
   var PROJECTS = (window.PROJECTS || []).slice();
   var R = window.Render;
-  var NEEDS = R.NEEDS, esc = R.esc, safeUrl = R.safeUrl, color = R.color, stageName = R.stageName;
+  var NEEDS = R.NEEDS, esc = R.esc, safeUrl = R.safeUrl, t = R.t;
+  var BASE = R.lang().base;   // "" in English, "/es" etc. in a translation
   var AREAS = window.AREAS || {};
-  function areaNames(p) { return R.areaNames(p, AREAS); }
   var state = { filter: "all", q: "" };
 
   // Site config
   if (SITE.title) { document.getElementById("siteTitle").textContent = SITE.title; document.title = SITE.title; }
-  if (SITE.mission) document.getElementById("mission").textContent = SITE.mission;
+  if (SITE.mission) document.getElementById("mission").textContent = t(SITE.mission);
   [["suggestLink", SITE.suggestUrl], ["addLink", SITE.addProjectUrl], ["addLink2", SITE.addProjectUrl], ["sourceLink", SITE.sourceUrl]].forEach(function (pair) {
     var u = safeUrl(pair[1]);
     if (u) { var a = document.getElementById(pair[0]); a.href = u; a.hidden = false; }
@@ -260,25 +268,25 @@
   var free = count(function (p) { return (p.principles || []).indexOf("free") >= 0; });
   document.getElementById("stats").innerHTML = [
     [PROJECTS.length, "projects"], [active, "in progress"], [shipped, "ready to use"], [free + " / " + PROJECTS.length, "free to use"]
-  ].map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div>"; }).join("");
+  ].map(function (s) { return '<div class="stat"><b>' + esc(s[0]) + "</b><span>" + esc(t(s[1])) + "</span></div>"; }).join("");
 
   // Controls: one chip per project area (window.AREAS, most projects first), then the help projects need.
   var areas = Object.keys(AREAS).filter(function (a) {
     return PROJECTS.some(function (p) { return (p.areas || []).indexOf(a) >= 0; });
   }).sort(function (a, b) {
     var inA = function (p) { return (p.areas || []).indexOf(a) >= 0; }, inB = function (p) { return (p.areas || []).indexOf(b) >= 0; };
-    return count(inB) - count(inA) || AREAS[a].localeCompare(AREAS[b]);
+    return count(inB) - count(inA) || t(AREAS[a]).localeCompare(t(AREAS[b]));
   });
   function chip(id, label, n) {
     return '<button class="chip" data-filter="' + esc(id) + '" aria-pressed="' + (id === state.filter) + '">' + esc(label) + '<span class="c">' + n + "</span></button>";
   }
   var controls = document.getElementById("controls");
-  controls.innerHTML = chip("all", "All", PROJECTS.length) +
-    areas.map(function (a) { return chip(a, AREAS[a], count(function (p) { return (p.areas || []).indexOf(a) >= 0; })); }).join("") +
+  controls.innerHTML = chip("all", t("All"), PROJECTS.length) +
+    areas.map(function (a) { return chip(a, t(AREAS[a]), count(function (p) { return (p.areas || []).indexOf(a) >= 0; })); }).join("") +
     NEEDS.filter(function (n) { return count(function (p) { return p[n.key]; }); }).map(function (n) {
-      return chip(n.id, n.label, count(function (p) { return p[n.key]; }));
+      return chip(n.id, t(n.label), count(function (p) { return p[n.key]; }));
     }).join("") +
-    '<input class="search" id="q" type="search" placeholder="Search projects" aria-label="Search projects">';
+    '<input class="search" id="q" type="search" placeholder="' + esc(t("Search projects")) + '" aria-label="' + esc(t("Search projects")) + '">';
   controls.addEventListener("click", function (e) {
     var b = e.target.closest(".chip");
     if (!b) return;
@@ -295,28 +303,17 @@
       var need = NEEDS.filter(function (n) { return n.id === state.filter; })[0];
       if (need) { if (!p[need.key]) return false; }
       else if (state.filter !== "all" && (p.areas || []).indexOf(state.filter) < 0) return false;
-      if (!state.q) return true;
-      var m = p.method || {};
-      return [p.name, p.tagline, p.description, p.platform, areaNames(p).join(" "), (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")].join(" ").toLowerCase().indexOf(state.q) >= 0;
+      return !state.q || R.searchText(p, AREAS).indexOf(state.q) >= 0;
     });
-    grid.innerHTML = list.length ? list.map(function (p) {
-      return '<a class="card" href="/projects/' + encodeURIComponent(p.slug) + '">' +
-        '<div class="row"><span class="pill" style="color:' + color(p.status) + '">' + esc(stageName(p.status)) + (p.statusNote ? ' <span class="note">· ' + esc(p.statusNote) + "</span>" : "") + "</span>" +
-        '<span class="meta">' + esc(areaNames(p).concat(p.platform ? [p.platform] : []).join(" · ")) + "</span></div>" +
-        "<h3>" + esc(p.name) + "</h3><p>" + esc(p.tagline) + "</p>" +
-        (p.credit ? '<div class="meta">By ' + esc(p.credit) + "</div>" : "") +
-        (p.method && p.method.summary ? '<div class="method-line"><b>How AI helped</b>' + esc(p.method.summary) + "</div>" : "") + R.track(p) +
-        '<div class="tags">' + R.tags(p) + "</div>" +
-        '<div class="row"><span class="meta">Updated ' + esc(R.fmtDate(p.updated)) + "</span><span>" + R.needBadges(p) + "</span></div></a>";
-    }).join("") : '<div class="empty">No projects match.</div>';
+    grid.innerHTML = list.length ? list.map(function (p) { return R.cardHtml(p, AREAS); }).join("") : '<div class="empty">' + esc(t("No projects match.")) + "</div>";
   }
   render();
 
   // Old links: #slug opened a project here; each project now has its own page.
   (function () {
     var h = decodeURIComponent(location.hash.slice(1));
-    if (h === "principles") location.replace("/principles");
-    else if (PROJECTS.some(function (p) { return p.slug === h; })) location.replace("/projects/" + encodeURIComponent(h));
+    if (h === "principles") location.replace(BASE + "/principles");
+    else if (PROJECTS.some(function (p) { return p.slug === h; })) location.replace(BASE + "/projects/" + encodeURIComponent(h));
   })();
 })();
 </script>

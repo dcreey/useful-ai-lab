@@ -2,7 +2,7 @@
 
 > Free tools that make AI useful for as many people as possible. AI can now do much of the research, building and checking that used to take a team of engineers months, which puts problems within reach that no one was being paid to solve. Every project says how AI was used to make it, what people checked, and where AI was kept out.
 
-Every tool is open source, free and ad-free, runs on your own device wherever possible, and keeps your information with you. The [principles](https://usefulailab.org/principles) say what each of these means. Each project has its own page, linked below. The full, current data for every project, with its stage, how AI was used, future goals and how to support it, is in [projects.js](https://usefulailab.org/projects.js).
+Every tool is open source, free and ad-free, runs on your own device wherever possible, and keeps your information with you. The [principles](https://usefulailab.org/principles) say what each of these means. The site is also in Spanish (https://usefulailab.org/es/), French (https://usefulailab.org/fr/) and German (https://usefulailab.org/de/), translated from English with AI; the English pages are the reference. Each project has its own page, linked below. The full, current data for every project, with its stage, how AI was used, future goals and how to support it, is in [projects.js](https://usefulailab.org/projects.js).
 
 ## Projects
 

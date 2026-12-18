@@ -4,6 +4,8 @@ Static site: `index.html`, `principles.html`, `low-cost.html`, `terms.html`, `pr
 
 `build-pages.js` runs during `build.sh` and writes one page per project (`/projects/<slug>`, plain HTML with the homepage's styles copied in, since the Content-Security-Policy allows only inline styles) and `sitemap.xml`. Edit projects only in `projects.js`. Old `/#<slug>` links redirect to the project's page.
 
+Translations: the build also writes every page in Spanish, French and German (`/es/`, `/fr/`, `/de/`), from `i18n/<lang>.json`, which maps each English text (whitespace collapsed, inner HTML kept) to its translation. A missing entry falls back to English, so changing English text leaves that piece in English until it is translated again; the build prints how many are missing. After an English edit, run `node build-pages.js --missing <lang>` for each language, add the translations (same tags, ids and links as the English), and rebuild until it reports 0. Mark nav or footer text with `data-t` to have it translated; names of projects and people are never translated.
+
 ## Publishing
 
 - Hosted on Cloudflare Workers (free plan), project `useful-ai-lab`, connected to this GitHub repo. **Every push to `main` publishes the site within about 2 minutes.** Preview locally first (`sh build.sh`, then serve `dist/` with a server that maps `/projects/x` to `projects/x.html`, as Cloudflare does). Other branches get preview addresses and don't touch the live site.

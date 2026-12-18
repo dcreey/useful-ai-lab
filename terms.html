@@ -35,6 +35,10 @@
   ul { padding-left: 20px; }
   li { margin: 4px 0; }
   .lede { font-size: 18px; color: var(--muted); }
+  .langs { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .langs a { color: var(--muted); }
+  .langs a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .notice { border-left: 2px solid var(--accent); padding-left: 12px; color: var(--muted); }
   footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
   @media (max-width: 640px) { .wrap { padding: 0 18px; } h1 { font-size: 32px; } main { padding-top: 32px; } }
 </style>
@@ -43,13 +47,14 @@
 <header class="top">
   <div class="wrap">
     <a class="mark" href="/"><span class="dot"></span><span>Useful AI Lab</span></a>
-    <a class="back" href="/">&larr; Back to projects</a>
+    <a class="back" href="/" data-t>&larr; Back to projects</a>
   </div>
 </header>
 
 <main class="wrap">
   <h1>Terms of use</h1>
   <p class="updated">Last updated 17 December 2026</p>
+<!--translation-notice-->
 
   <p class="lede">The short version: everything here is free, offered as is, and meant to help. Use it wisely, check what matters to you, and don't use it to hurt anyone.</p>
 
@@ -105,7 +110,8 @@
 </main>
 
 <footer>
-  <div class="wrap">This site has no cookies, no tracking and no ads.</div>
+  <div class="wrap" data-t>This site has no cookies, no tracking and no ads.</div>
+  <!--langs-->
 </footer>
 </body>
 </html>
