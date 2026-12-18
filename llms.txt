@@ -21,4 +21,5 @@ Every tool is open source, free and ad-free, runs on your own device wherever po
 - [Sponsor the work](https://github.com/sponsors/dcreey)
 - [Source code for this site](https://github.com/dcreey/useful-ai-lab)
 - [Principles](https://usefulailab.org/principles)
+- [How we keep costs low](https://usefulailab.org/low-cost)
 - [Terms of use](https://usefulailab.org/terms.html)
