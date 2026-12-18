@@ -113,6 +113,38 @@ function addLanguages(html, L, path) {
   return html.replace("<!--translation-notice-->", notice);
 }
 
+// Link previews (what a chat app shows when someone sends a link). The images are made by
+// make-previews.js, which needs Chrome, so they're kept in the repo under previews/ rather than
+// made here. previews/manifest.json records the text each image shows; an image whose text no
+// longer matches the page isn't used (the site's own image is used instead) until it's remade.
+const LOCALES = { en: "en_US", es: "es_LA", fr: "fr_FR", de: "de_DE" };
+const manifest = fs.existsSync("previews/manifest.json") ? JSON.parse(fs.readFileSync("previews/manifest.json", "utf8")) : {};
+const previewSpecs = [];
+const stale = new Set();
+function preview(L, key, heading, text) {
+  const file = `${L.code}/${key}.png`;
+  const spec = { file, lang: L.code, heading: norm(heading), text: norm(text) };
+  previewSpecs.push(spec);
+  const ok = (f, sp) => manifest[f] && manifest[f].heading === sp.heading && manifest[f].text === sp.text && fs.existsSync("previews/" + f);
+  if (ok(file, spec)) return { url: `${ORIGIN}/previews/${file}`, alt: spec.heading };
+  stale.add(file);
+  const site = previewSpecs.find((x) => x.file === `${L.code}/site.png`);
+  return site && ok(site.file, site) ? { url: `${ORIGIN}/previews/${site.file}`, alt: site.heading } : null;
+}
+function addShareTags(html, L, path, img) {
+  const unent = (x) => x.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const pageTitle = unent((html.match(/<title>([\s\S]*?)<\/title>/) || [, title])[1]);
+  const desc = unent((html.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1]);
+  html = html.replace(/<meta (property="og:|name="twitter:)[^>]*>\n?/g, "");
+  const tags = [
+    ["property", "og:type", "website"], ["property", "og:site_name", title], ["property", "og:title", pageTitle],
+    ["property", "og:description", desc], ["property", "og:url", urlFor(L, path)], ["property", "og:locale", LOCALES[L.code]]
+  ].concat(LANGS.filter((o) => o.code !== L.code).map((o) => ["property", "og:locale:alternate", LOCALES[o.code]]))
+    .concat(img ? [["property", "og:image", img.url], ["property", "og:image:width", "1200"], ["property", "og:image:height", "630"],
+      ["property", "og:image:alt", img.alt], ["name", "twitter:card", "summary_large_image"]] : [["name", "twitter:card", "summary"]]);
+  return html.replace("</head>", tags.map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join("\n") + "\n</head>");
+}
+
 function write(file, html) {
   fs.mkdirSync(file.replace(/\/[^/]+$/, ""), { recursive: true });
   fs.writeFileSync(file, html);
@@ -136,10 +168,11 @@ for (const lang of LANGS) {
   }
 
   // Site pages.
+  const sitePreview = preview(L, "site", lookup(L, SITE.mission || "Making AI useful for as many people as possible."), lookup(L, "Free tools, made in the open"));
   for (const [file, path] of PAGES) {
     let html = translatePage(fs.readFileSync(file, "utf8"), L);
     if (file === "index.html" && L.code !== "en") html = html.replace('<script src="/render.js"></script>', `<script src="/i18n/${L.code}.js"></script>\n<script src="/render.js"></script>`);
-    write(`${dir}/${file}`, addLanguages(html, L, path));
+    write(`${dir}/${file}`, addShareTags(addLanguages(html, L, path), L, path, sitePreview));
     sitemap.push(urlFor(L, path));
   }
 
@@ -158,12 +191,6 @@ for (const lang of LANGS) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--title-->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(title)}">
-<meta property="og:title" content="${esc(p.name)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${urlFor(L, path)}">
-<meta name="twitter:card" content="summary">
 ${icon}
 ${style}
 </head>
@@ -199,7 +226,8 @@ ${style}
     html = translatePage(html, L);   // before the project goes in: its text is translated by render.js
     html = html.replace("<!--title-->", `<title>${esc(p.name)} · ${esc(title)}</title>\n<meta name="description" content="${esc(desc)}">`);
     const detail = R.detailHtml(p, SITE).replace(/<h2 id="dTitle">([\s\S]*?)<\/h2>/, '<h1 id="dTitle">$1</h1>');
-    write(`${dir}${path}.html`, addLanguages(html.replace("<!--detail-->", detail), L, path));
+    const img = preview(L, p.slug, p.name, desc);
+    write(`${dir}${path}.html`, addShareTags(addLanguages(html.replace("<!--detail-->", detail), L, path), L, path, img));
     sitemap.push(urlFor(L, path));
   }
 }
@@ -210,11 +238,14 @@ ${sitemap.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}
 </urlset>
 `);
 
-if (wantMissing) {
+if (process.argv.indexOf("--preview-specs") >= 0) {
+  process.stdout.write(JSON.stringify(previewSpecs, null, 1) + "\n");
+} else if (wantMissing) {
   const out = {};
   for (const k of [...(missing[wantMissing] || [])]) out[k] = "";
   process.stdout.write(JSON.stringify(out, null, 1) + "\n");
 } else {
   const counts = LANGS.slice(1).map((l) => `${l.code}: ${(missing[l.code] || new Set()).size} untranslated`).join(", ");
   console.log(`Built ${PAGES.length + PROJECTS.length} pages in ${LANGS.length} languages and the sitemap (${counts}).`);
+  if (stale.size) console.log(`${stale.size} link preview images are missing or out of date; the site's image is used for those. Run node make-previews.js to remake them.`);
 }

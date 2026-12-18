@@ -1,0 +1,130 @@
+{
+ "de/ai-court-filings.png": {
+  "heading": "AI Detection for Court Filings",
+  "text": "Zählen Sie auf Ihrem eigenen Computer, wie viele Gerichtsschriftsätze wirken, als hätte eine KI sie geschrieben."
+ },
+ "de/bananabucks.png": {
+  "heading": "BananaBucks",
+  "text": "Ein Reisebudget, das Sie mit Freunden teilen, in jeder Währung."
+ },
+ "de/el-pie.png": {
+  "heading": "El Pie",
+  "text": "Lernen Sie Spanisch, wie es in Mexiko und Kolumbien gesprochen wird: Wörterbuch, Übersetzer, Übungen und Kurse, alles auf Ihrem Telefon."
+ },
+ "de/exnay.png": {
+  "heading": "Exnay: Opt Out Kit",
+  "text": "Holen Sie Ihre persönlichen Daten bei Datenhändlern heraus, direkt vom Telefon."
+ },
+ "de/green-card-helper.png": {
+  "heading": "Green Card Helper",
+  "text": "Erinnerungen und Hilfe in einfacher Sprache, damit Green-Card-Inhaber die Regeln einhalten."
+ },
+ "de/medical-cost-map.png": {
+  "heading": "Medical Cost Map",
+  "text": "Medizinische Versorgung vergleichen: wohin, was es kosten sollte und ob sich die Versicherung lohnt."
+ },
+ "de/pe-tracker.png": {
+  "heading": "Who Owns It?",
+  "text": "Ist das Geschäft unabhängig, Teil einer Kette oder im Besitz von Private Equity?"
+ },
+ "de/site.png": {
+  "heading": "KI für möglichst viele Menschen nützlich machen.",
+  "text": "Kostenlose Werkzeuge, offen entwickelt"
+ },
+ "en/ai-court-filings.png": {
+  "heading": "AI Detection for Court Filings",
+  "text": "Count how many court filings read like AI wrote them, on your own computer."
+ },
+ "en/bananabucks.png": {
+  "heading": "BananaBucks",
+  "text": "A trip budget you share with friends, in any currency."
+ },
+ "en/el-pie.png": {
+  "heading": "El Pie",
+  "text": "Learn Spanish the way it's spoken in Mexico and Colombia: dictionary, translator, drills and courses, all on your phone."
+ },
+ "en/exnay.png": {
+  "heading": "Exnay: Opt Out Kit",
+  "text": "Get your personal data out of data brokers, from your phone."
+ },
+ "en/green-card-helper.png": {
+  "heading": "Green Card Helper",
+  "text": "Reminders and plain-language help for green card holders to stay on the right side of the rules."
+ },
+ "en/medical-cost-map.png": {
+  "heading": "Medical Cost Map",
+  "text": "Shop for medical care: where to go, what it should cost, and whether to use your insurance."
+ },
+ "en/pe-tracker.png": {
+  "heading": "Who Owns It?",
+  "text": "Is that business independent, a chain, or private-equity owned?"
+ },
+ "en/site.png": {
+  "heading": "Making AI useful for as many people as possible.",
+  "text": "Free tools, made in the open"
+ },
+ "es/ai-court-filings.png": {
+  "heading": "AI Detection for Court Filings",
+  "text": "Cuente cuántos escritos judiciales parecen escritos por IA, en su propia computadora."
+ },
+ "es/bananabucks.png": {
+  "heading": "BananaBucks",
+  "text": "Un presupuesto de viaje que comparte con sus amigos, en cualquier moneda."
+ },
+ "es/el-pie.png": {
+  "heading": "El Pie",
+  "text": "Aprenda español como se habla en México y Colombia: diccionario, traductor, ejercicios y cursos, todo en su teléfono."
+ },
+ "es/exnay.png": {
+  "heading": "Exnay: Opt Out Kit",
+  "text": "Saque sus datos personales de los corredores de datos, desde su teléfono."
+ },
+ "es/green-card-helper.png": {
+  "heading": "Green Card Helper",
+  "text": "Recordatorios y ayuda en lenguaje sencillo para que los residentes permanentes cumplan las reglas."
+ },
+ "es/medical-cost-map.png": {
+  "heading": "Medical Cost Map",
+  "text": "Compare atención médica: adónde ir, cuánto debería costar y si le conviene usar su seguro."
+ },
+ "es/pe-tracker.png": {
+  "heading": "Who Owns It?",
+  "text": "¿Ese negocio es independiente, de una cadena o propiedad de un fondo de capital privado?"
+ },
+ "es/site.png": {
+  "heading": "Hacer que la IA sea útil para la mayor cantidad de personas posible.",
+  "text": "Herramientas gratuitas, hechas a la vista de todos"
+ },
+ "fr/ai-court-filings.png": {
+  "heading": "AI Detection for Court Filings",
+  "text": "Comptez combien d'actes de procédure semblent écrits par une IA, sur votre propre ordinateur."
+ },
+ "fr/bananabucks.png": {
+  "heading": "BananaBucks",
+  "text": "Un budget de voyage partagé entre amis, dans n'importe quelle devise."
+ },
+ "fr/el-pie.png": {
+  "heading": "El Pie",
+  "text": "Apprenez l'espagnol tel qu'on le parle au Mexique et en Colombie : dictionnaire, traducteur, exercices et cours, le tout sur votre téléphone."
+ },
+ "fr/exnay.png": {
+  "heading": "Exnay: Opt Out Kit",
+  "text": "Retirez vos données personnelles des courtiers en données, depuis votre téléphone."
+ },
+ "fr/green-card-helper.png": {
+  "heading": "Green Card Helper",
+  "text": "Des rappels et une aide en langage simple pour que les titulaires d'une carte verte restent en règle."
+ },
+ "fr/medical-cost-map.png": {
+  "heading": "Medical Cost Map",
+  "text": "Comparez les soins médicaux : où aller, combien ça devrait coûter, et s'il vaut mieux utiliser votre assurance."
+ },
+ "fr/pe-tracker.png": {
+  "heading": "Who Owns It?",
+  "text": "Ce commerce est-il indépendant, membre d'une chaîne ou détenu par un fonds d'investissement ?"
+ },
+ "fr/site.png": {
+  "heading": "Rendre l'IA utile au plus grand nombre.",
+  "text": "Des outils gratuits, faits au grand jour"
+ }
+}

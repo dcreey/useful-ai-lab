@@ -6,6 +6,8 @@ Static site: `index.html`, `principles.html`, `low-cost.html`, `terms.html`, `pr
 
 Translations: the build also writes every page in Spanish, French and German (`/es/`, `/fr/`, `/de/`), from `i18n/<lang>.json`, which maps each English text (whitespace collapsed, inner HTML kept) to its translation. A missing entry falls back to English, so changing English text leaves that piece in English until it is translated again; the build prints how many are missing. After an English edit, run `node build-pages.js --missing <lang>` for each language, add the translations (same tags, ids and links as the English), and rebuild until it reports 0. Mark nav or footer text with `data-t` to have it translated; names of projects and people are never translated.
 
+Link previews: every page has share tags and a 1200x630 preview image (`previews/<lang>/<slug>.png`, `site.png` for the other pages; the maps use the English project images). The images are made by `node make-previews.js`, which needs Google Chrome, so they're committed rather than built on Cloudflare. After changing a project's name or tagline, or the mission (or their translations), run it and commit `previews/`. Until then the build warns and that page uses the site image.
+
 ## Publishing
 
 - Hosted on Cloudflare Workers (free plan), project `useful-ai-lab`, connected to this GitHub repo. **Every push to `main` publishes the site within about 2 minutes.** Preview locally first (`sh build.sh`, then serve `dist/` with a server that maps `/projects/x` to `projects/x.html`, as Cloudflare does). Other branches get preview addresses and don't touch the live site.
