@@ -5,4 +5,4 @@
 set -e
 rm -rf dist
 mkdir dist
-cp index.html terms.html projects.js llms.txt robots.txt sitemap.xml _headers dist/
+cp index.html terms.html principles.html projects.js llms.txt robots.txt sitemap.xml _headers dist/

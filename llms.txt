@@ -2,7 +2,7 @@
 
 > Free tools that make AI useful for as many people as possible. AI can now do much of the research, building and checking that used to take a team of engineers months, which puts problems within reach that no one was being paid to solve. Every project says how AI was used to make it, what people checked, and where AI was kept out.
 
-Every tool is free first (low-cost only when it has to be), open for anyone to check, private by default, and made to work without a company to pay or to trust. The full, current list of projects, with their stage, how AI was used, future goals and how to support them, is in [projects.js](https://usefulailab.org/projects.js).
+Every tool is open source, free and ad-free, runs on your own device wherever possible, and keeps your information with you. The [principles](https://usefulailab.org/principles) say what each of these means. The full, current list of projects, with their stage, how AI was used, future goals and how to support them, is in [projects.js](https://usefulailab.org/projects.js).
 
 ## Projects
 
@@ -20,4 +20,5 @@ Every tool is free first (low-cost only when it has to be), open for anyone to c
 - [Add a project you built](https://github.com/dcreey/useful-ai-lab/issues/new?template=project.yml)
 - [Sponsor the work](https://github.com/sponsors/dcreey)
 - [Source code for this site](https://github.com/dcreey/useful-ai-lab)
+- [Principles](https://usefulailab.org/principles)
 - [Terms of use](https://usefulailab.org/terms.html)

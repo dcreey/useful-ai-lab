@@ -61,10 +61,6 @@
   h2 { font: 500 26px var(--serif); margin: 0 0 6px; }
   .sub { color: var(--muted); margin: 0 0 28px; }
 
-  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; }
-  .principle .n { font: 12px var(--mono); color: var(--accent); }
-  .principle h3 { font: 600 16px var(--sans); margin: 6px 0 4px; }
-  .principle p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
   .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px; }
   .chip {
@@ -194,7 +190,7 @@
     <a class="mark" href="#"><span class="dot"></span><span id="siteTitle">Useful AI Lab</span></a>
     <nav>
       <a href="#projects">Projects</a>
-      <a href="#principles">Principles</a>
+      <a href="/principles">Principles</a>
       <a id="suggestLink" href="#" hidden>Suggest an idea</a>
       <a id="addLink" href="#" hidden>Add your project</a>
     </nav>
@@ -206,24 +202,9 @@
     <div class="eyebrow">Free tools, made in the open</div>
     <h1 id="mission">Making AI useful for as many people as possible.</h1>
     <p class="lede">AI can now do much of the research, building and checking that used to take a team of engineers months: reading hospitals' price lists, keeping track of hundreds of data brokers, studying thousands of court filings. That puts problems within reach that no one was being paid to solve.</p>
-    <p class="lede">Every tool here is free first, low-cost only when it has to be, open for anyone to check, and made to work without a company to pay or to trust.</p>
+    <p class="lede">Every tool here starts with a real problem and is open source, so anyone can check it. There are no fees, no ads and no tracking, so nothing pulls a tool toward getting worse over time. We avoid running servers wherever we can, so there's no company to pay and little to trust. <a href="/principles">Our principles</a></p>
     <div class="stats" id="stats"></div>
   </div>
-
-  <section id="principles">
-    <div class="wrap">
-      <h2>Principles</h2>
-      <p class="sub">Every project here is held to the same rules.</p>
-      <div class="principles">
-        <div class="principle"><div class="n">01</div><h3>Free first</h3><p>If it can be free to use and free to keep running, it is. When something has to cost money, it's kept low and we say so.</p></div>
-        <div class="principle"><div class="n">02</div><h3>Open for anyone</h3><p>The code, data and findings are published so anyone can check them, reuse them or build on them.</p></div>
-        <div class="principle"><div class="n">03</div><h3>Nothing to shut down</h3><p>Tools run on your own phone or computer, not on our servers. Nothing stops working because a bill went unpaid.</p></div>
-        <div class="principle"><div class="n">04</div><h3>Private by default</h3><p>No accounts, no tracking, no ads. Your information stays with you.</p></div>
-        <div class="principle"><div class="n">05</div><h3>Built for everyone</h3><p>Plain language, public data, and tools that make sense to people of any income or background.</p></div>
-        <div class="principle"><div class="n">06</div><h3>Show how AI was used</h3><p>Every project says how AI was used to make it, what people checked, and where AI was kept out, so others can do the same.</p></div>
-      </div>
-    </div>
-  </section>
 
   <section id="projects">
     <div class="wrap">
@@ -491,6 +472,7 @@
     if (!dlg.open) dlg.showModal();
   }
   function route() {
+    if (location.hash === "#principles") { location.replace("/principles"); return; }
     var p = current();
     if (!p) {
       fromList = false;
