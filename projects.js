@@ -149,9 +149,9 @@ window.PROJECTS = [
     slug: "medical-cost-map",
     areas: ["healthcare"],
     name: "Medical Cost Map",
-    tagline: "See what medical care costs on a map, in everyday words.",
+    tagline: "Shop for medical care: where to go, what it should cost, and whether to use your insurance.",
     description:
-      "A free website that shows what care costs, from region to city down to a single hospital. Search for \"having a baby\" or \"mammogram\" and see prices at a glance. Built only from public data: the prices hospitals and insurers are required to publish, plus public Medicare data. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
+      "A free website for shopping for medical care before you go. Search for a procedure, like \"having a baby\" or \"mammogram\", and compare hospitals near you on a map: what insurers typically pay, the cash price if you pay without insurance, and your own plan's rate when the hospital lists it. It also shows whether your plan usually beats the cash price, so you can decide whether to use your insurance or pay cash, especially before you've met your deductible. Built only from public data: the prices hospitals and insurers are required to publish, plus public Medicare data. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
     status: "building",
     statusNote: "Early version online: a few states, not updated regularly",
     updated: "2026-12-17",
@@ -198,7 +198,7 @@ window.PROJECTS = [
       "Search in everyday words, in English and Spanish, and check with real people that it makes sense at a glance."
     ],
     support: [
-      { label: "Pass it on", text: "Share it with someone facing a medical bill." },
+      { label: "Pass it on", text: "Share it with someone planning a procedure or facing a medical bill." },
       { label: "Report a mistake", url: "https://github.com/dcreey/healthcare-map/issues/new?template=mistake.yml", text: "A wrong price, address or kind of place? Every hospital on the map has a link to report it." },
       { label: "Help with the code or data", url: "https://github.com/dcreey/healthcare-map", text: "The pipeline and the website are open for anyone to check and improve." }
     ],
