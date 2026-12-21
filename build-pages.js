@@ -64,7 +64,7 @@ function translatePage(html, L) {
       return part.replace(/<(title|h1|h2|h3|h4|p|li)(\s[^>]*)?>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) =>
         /data-t/.test(attrs || "") ? m : `<${tag}${attrs || ""}>${lookup(L, inner)}</${tag}>`);
     }).join("");
-    html = html.replace(/href="\/(#projects|principles|low-cost|terms|projects\/[a-z0-9-]+)?"/g, (m, p) => `href="/${L.code}/${p || ""}"`);
+    html = html.replace(/href="\/(#projects|(?:principles|low-cost|terms|projects\/[a-z0-9-]+)(?:#[a-z-]+)?)?"/g, (m, p) => `href="/${L.code}/${p || ""}"`);
     html = html.replace('<html lang="en">', `<html lang="${L.code}">`);
   }
   return html.replace(/ data-t(?=[\s>])/g, "");
@@ -216,7 +216,7 @@ ${style}
 <footer>
   <div class="wrap">
     <span data-t>This site has no cookies, no tracking and no ads.</span>
-    <span class="flinks">${link("suggestLink2", SITE.suggestUrl, "Suggest an idea")} <a href="/terms" data-t>Terms of use</a> ${link("sourceLink", SITE.sourceUrl, "Source code")}</span>
+    <span class="flinks">${link("suggestLink2", SITE.suggestUrl, "Suggest an idea")} <a href="/terms" data-t>Terms of use</a> <a href="/terms#contact" data-t>Contact</a> ${link("sourceLink", SITE.sourceUrl, "Source code")}</span>
   </div>
   <!--langs-->
 </footer>

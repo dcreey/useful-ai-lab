@@ -6,6 +6,8 @@
 set -e
 rm -rf dist
 mkdir dist
+mkdir dist/.well-known
+cp .well-known/security.txt dist/.well-known/
 cp index.html terms.html principles.html low-cost.html projects.js render.js llms.txt robots.txt _headers dist/
 # Link-preview images (made by make-previews.js, kept in the repo); not the manifest.
 mkdir dist/previews
