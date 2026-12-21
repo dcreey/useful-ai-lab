@@ -270,5 +270,7 @@ if (process.argv.indexOf("--preview-specs") >= 0) {
 } else {
   const counts = LANGS.slice(1).map((l) => `${l.code}: ${(missing[l.code] || new Set()).size} untranslated`).join(", ");
   console.log(`Built ${PAGES.length + PROJECTS.length} pages in ${LANGS.length} languages and the sitemap (${counts}).`);
+  const noAudit = PROJECTS.filter((p) => p.status !== "idea" && !R.auditPrompt(p)).map((p) => p.name);
+  if (noAudit.length) console.log(`No "Check it with AI" section (it needs a public GitHub repo in links): ${noAudit.join(", ")}.`);
   if (stale.size) console.log(`${stale.size} link preview images are missing or out of date; the site's image is used for those. Run node make-previews.js to remake them.`);
 }
