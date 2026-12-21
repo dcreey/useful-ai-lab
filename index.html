@@ -82,14 +82,15 @@
     font: inherit; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s;
   }
   .card:hover, .card:focus-visible { border-color: var(--muted); transform: translateY(-1px); outline: none; }
-  .card .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .card .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+  .card > .row:first-child { flex-direction: column; align-items: flex-start; gap: 4px; }
   .card h3 { font: 500 21px/1.2 var(--serif); margin: 0; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .meta { font: 12px var(--mono); color: var(--muted); }
 
-  .pill { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; display: inline-flex; align-items: center; gap: 6px; }
+  .pill { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; display: inline-block; }
   .pill .note { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12.5px; }
-  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
 
   .track { display: flex; gap: 4px; }
   .track i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
