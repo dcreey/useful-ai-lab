@@ -127,7 +127,7 @@ window.PROJECTS = [
         "Weekly snapshots are kept in the open, so every change to a card's terms is dated and can be traced."
       ]
     },
-    next: "Finish the list of cards available now, then publish the code and the data.",
+    next: "Finish the list of cards available now and start the weekly check.",
     goals: [
       "Cover the US credit cards available now, with every fact linked to the issuer's page.",
       "Check every card page each week and keep a dated record of what changed.",
@@ -140,8 +140,9 @@ window.PROJECTS = [
       { label: "Share what you track", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us which card credits or perks you lose track of." },
       { label: "Pass it on", text: "Share it with people who keep spreadsheets of their card credits." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/credit-card-archive" }],
     log: [
+      { date: "2026-12-21", text: "Public GitHub repository created." },
       { date: "2026-12-21", text: "Early test: all 25 card issuer pages tried could be read without logging in, and the full details came out for 9 of the 14 cards with statement credits." },
       { date: "2026-12-21", text: "Idea added." }
     ]
