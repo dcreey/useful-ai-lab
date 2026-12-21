@@ -7,6 +7,10 @@
   "heading": "BananaBucks",
   "text": "Ein Reisebudget, das Sie mit Freunden teilen, in jeder Währung."
  },
+ "de/card-benefits.png": {
+  "heading": "Card Benefits",
+  "text": "Sehen Sie, was Ihre Kreditkarten wirklich bieten und wann sich jedes Guthaben erneuert, direkt von den Seiten der Herausgeber."
+ },
  "de/el-pie.png": {
   "heading": "El Pie",
   "text": "Lernen Sie Spanisch, wie es in Mexiko und Kolumbien gesprochen wird: Wörterbuch, Übersetzer, Übungen und Kurse, alles auf Ihrem Telefon."
@@ -38,6 +42,10 @@
  "en/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "A trip budget you share with friends, in any currency."
+ },
+ "en/card-benefits.png": {
+  "heading": "Card Benefits",
+  "text": "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages."
  },
  "en/el-pie.png": {
   "heading": "El Pie",
@@ -71,6 +79,10 @@
   "heading": "BananaBucks",
   "text": "Un presupuesto de viaje que comparte con sus amigos, en cualquier moneda."
  },
+ "es/card-benefits.png": {
+  "heading": "Card Benefits",
+  "text": "Vea lo que sus tarjetas de crédito le dan de verdad, y cuándo se renueva cada crédito, según las propias páginas de los emisores."
+ },
  "es/el-pie.png": {
   "heading": "El Pie",
   "text": "Aprenda español como se habla en México y Colombia: diccionario, traductor, ejercicios y cursos, todo en su teléfono."
@@ -102,6 +114,10 @@
  "fr/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "Un budget de voyage partagé entre amis, dans n'importe quelle devise."
+ },
+ "fr/card-benefits.png": {
+  "heading": "Card Benefits",
+  "text": "Voyez ce que vos cartes de crédit vous offrent vraiment, et quand chaque crédit se renouvelle, d'après les pages des émetteurs eux-mêmes."
  },
  "fr/el-pie.png": {
   "heading": "El Pie",

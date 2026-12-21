@@ -106,6 +106,46 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "card-benefits",
+    areas: ["money"],
+    name: "Card Benefits",
+    tagline: "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages.",
+    description:
+      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. This would be a free, open dataset of US credit card terms, read from each issuer's own public pages, with every fact linked to its source: fees, reward rates, perks, and each statement credit's amount, when it resets, whether you have to activate it and when it ends. A free page with no login and no tracking would let you pick the cards you have and see your credits by reset date, or hand the data to your own AI assistant to ask questions. A \"help me pick a card\" mode would help with shopping. There are no affiliate links. Card pages would be checked every week and the changes kept, so there's a dated record of how card terms change over time. It is not financial advice.",
+    status: "idea",
+    statusNote: "Early test working",
+    updated: "2026-12-21",
+    platform: "Web (planned)",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "A weekly job reads the card pages and saves small text files; the page is static files. Nothing to run." },
+    method: {
+      summary: "AI reads the issuers' public card pages and records the terms; every fact links to the page it came from, so it can be checked.",
+      steps: [
+        "Claude wrote the tools that fetch each issuer's public card page and keep only the short parts about fees, rewards and credits, about 6 KB per card.",
+        "Claude records the terms from those saved parts. Anything a page doesn't say is marked as missing instead of guessed.",
+        "Rule: every number is copied from an issuer's page, never made up, and links to that page so anyone can check it.",
+        "Weekly snapshots are kept in the open, so every change to a card's terms is dated and can be traced."
+      ]
+    },
+    next: "Finish the list of cards available now, then publish the code and the data.",
+    goals: [
+      "Cover the US credit cards available now, with every fact linked to the issuer's page.",
+      "Check every card page each week and keep a dated record of what changed.",
+      "Fill in older history from Internet Archive copies of card pages.",
+      "Show your credits by reset date for the cards you pick, with no login.",
+      "Add an \"Ask your AI\" button and a \"help me pick a card\" mode."
+    ],
+    support: [
+      { label: "Share what you track", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us which card credits or perks you lose track of." },
+      { label: "Pass it on", text: "Share it with people who keep spreadsheets of their card credits." }
+    ],
+    links: [],
+    log: [
+      { date: "2026-12-21", text: "Early test: all 25 card issuer pages tried could be read without logging in, and the full details came out for 9 of the 14 cards with statement credits." },
+      { date: "2026-12-21", text: "Idea added." }
+    ]
+  },
+  {
     slug: "exnay",
     areas: ["privacy"],
     name: "Exnay: Opt Out Kit",
