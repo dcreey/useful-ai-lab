@@ -111,7 +111,7 @@ window.PROJECTS = [
     name: "Card Benefits",
     tagline: "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages.",
     description:
-      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. This would be a free, open dataset of US credit card terms, read from each issuer's own public pages, with every fact linked to its source: fees, reward rates, perks, and each statement credit's amount, when it resets, whether you have to activate it and when it ends. A free page with no login and no tracking would let you pick the cards you have and see your credits by reset date, or hand the data to your own AI assistant to ask questions. A \"help me pick a card\" mode would help with shopping. There are no affiliate links. Card pages would be checked every week and the changes kept, so there's a dated record of how card terms change over time. It is not financial advice.",
+      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. This would be a free, open dataset of US credit card terms, read from each issuer's own public pages, with every fact linked to its source: fees, reward rates, perks, and each statement credit's amount, when it resets, whether you have to activate it and when it ends. A free page with no login and no tracking would let you pick the cards you have and see your credits by reset date, or hand the data to your own AI assistant to ask questions. A \"help me pick a card\" mode would help with shopping. There are no affiliate links. Card pages would be checked every week and every version kept, building a public archive of card benefits over time that anyone can use for analysis and comparison. It is not financial advice.",
     status: "idea",
     statusNote: "Early test working",
     updated: "2026-12-21",
@@ -132,6 +132,7 @@ window.PROJECTS = [
       "Cover the US credit cards available now, with every fact linked to the issuer's page.",
       "Check every card page each week and keep a dated record of what changed.",
       "Fill in older history from Internet Archive copies of card pages.",
+      "Publish the whole archive as open data, so anyone can compare cards and study how benefits change, from researchers and journalists to people choosing a card.",
       "Show your credits by reset date for the cards you pick, with no login.",
       "Add an \"Ask your AI\" button and a \"help me pick a card\" mode."
     ],
