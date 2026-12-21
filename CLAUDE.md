@@ -37,3 +37,5 @@ DNS for usefulailab.org is on Cloudflare; the registrar is Porkbun. As set on 20
 | `google-site-verification` TXT | keep | The maps' Cloud Run domain mappings depend on it. |
 
 Netlify is no longer used (site deleted 2026-12-17).
+
+"Check it with AI": each project page with a GitHub repo in `links`, and the principles page, has buttons that open Claude, ChatGPT, Grok and Perplexity with a prompt asking them to audit the code against the page's claims, plus a Copy button. The prompt is built in `render.js` (`auditPrompt`, from `principles`, `live`, `method.summary` and the repo links) and translated like other text. The link formats were tested in December 2026 (Gemini and Copilot ignore prompts in links); if a service stops filling in the prompt, change or drop it in `AI_CHATS`.

@@ -74,6 +74,14 @@ function translatePage(html, L) {
 // on a click elsewhere or Escape.
 const MENU_STYLE = `<style>
   .hright { display: flex; align-items: center; }
+  .audit p { margin: 0 0 10px; }
+  .audit-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .audit-buttons a, .audit-buttons button { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card, var(--paper)); color: var(--ink); font: 14px var(--sans); text-decoration: none; cursor: pointer; }
+  .audit-buttons a:hover, .audit-buttons button:hover { border-color: var(--accent); }
+  .audit details { margin: 4px 0 10px; font-size: 14px; }
+  .audit summary { cursor: pointer; color: var(--accent); }
+  .audit pre { white-space: pre-wrap; font: 13px/1.5 var(--mono); background: var(--card, var(--paper)); border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 8px 0 0; }
+  .audit-note { font-size: 13px; color: var(--muted); }
   header.top nav { display: flex; align-items: center; }
   .hlangs { position: relative; margin-left: 16px; flex: none; }
   .hlangs summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 5px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); font: 12px var(--mono); white-space: nowrap; }
@@ -89,6 +97,13 @@ const MENU_STYLE = `<style>
   @media (max-width: 640px) { .hlangs { margin-left: 14px; } .hright .back { display: none; } header.top .mark { white-space: nowrap; } }
 </style>`;
 const MENU_SCRIPT = `<script>(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".copy-prompt"); if (!b) return;
+    var pre = b.closest(".audit").querySelector("pre"), label = b.textContent;
+    var done = function () { b.textContent = b.getAttribute("data-done"); setTimeout(function () { b.textContent = label; }, 2000); };
+    var show = function () { pre.parentNode.open = true; var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(done, show); else show();
+  });
   var d = document.querySelector(".hlangs"); if (!d) return;
   document.addEventListener("click", function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
@@ -172,6 +187,14 @@ for (const lang of LANGS) {
   for (const [file, path] of PAGES) {
     let html = translatePage(fs.readFileSync(file, "utf8"), L);
     if (file === "index.html" && L.code !== "en") html = html.replace('<script src="/render.js"></script>', `<script src="/i18n/${L.code}.js"></script>\n<script src="/render.js"></script>`);
+    if (file === "principles.html") {
+      R.setLang(L.code, L.locale, L.base, L.dict, (s) => lookup(L, s));
+      const repos = [SITE.sourceUrl].concat(...PROJECTS.map((p) => (p.links || []).map((l) => l.url)))
+        .filter((u, i, a) => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(u || "") && a.indexOf(u) === i);
+      const prompt = [R.fill("Please audit Useful AI Lab (usefulailab.org) and its projects against the principles it publishes at {url}", { url: urlFor(L, "/principles") }),
+        R.t("Its code:") + " " + repos.join(" "), "", R.auditQuestions()].join("\n");
+      html = html.replace("<!--audit-->", R.auditHtml(prompt, R.t("Hold us to these. Ask an AI to read the code of this site and every project, and check each principle."), "h2"));
+    }
     write(`${dir}/${file}`, addShareTags(addLanguages(html, L, path), L, path, sitePreview));
     sitemap.push(urlFor(L, path));
   }
