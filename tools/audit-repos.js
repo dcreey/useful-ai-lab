@@ -247,7 +247,8 @@ async function audit(r) {
     const { workflows } = await gh(`/repos/${OWNER}/${r.repo}/actions/workflows?per_page=100`);
     // One request for the repo's recent runs on main (GitHub allows 60 an hour without a token), grouped by workflow
     const { workflow_runs: all } = await gh(`/repos/${OWNER}/${r.repo}/actions/runs?branch=main&per_page=100`);
-    for (const w of workflows.filter((w) => w.state === "active" && w.path.startsWith(".github/workflows/"))) {
+    // The Audit workflow's own result is this report, so it isn't checked here (it would fail forever once anything fails)
+    for (const w of workflows.filter((w) => w.state === "active" && w.path.startsWith(".github/workflows/") && !(r.repo === SITE_REPO && w.path.endsWith("/audit.yml")))) {
       const runs = all.filter((x) => x.workflow_id === w.id);
       // A workflow that only runs when started by hand (turned off for now) gets a warning, not a failure
       const src = has(w.path) ? read(w.path) : "";
