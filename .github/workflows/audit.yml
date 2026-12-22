@@ -1,0 +1,35 @@
+name: 'Audit'
+
+# Checks every Useful AI Lab repository against docs/lab-rules.md (node tools/audit-repos.js), every Monday and when the
+# rules or the checker change. A failure emails the owner; the run's summary lists every finding with its rule number.
+# Warnings (a pinned tool has a newer release) don't fail it.
+on:
+  schedule:
+    - cron: '41 7 * * 1'
+  push:
+    branches: ['main']
+    paths: ['docs/lab-rules.md', 'tools/audit-repos.js', 'projects.js', '.github/workflows/audit.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: 'audit'
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: 'Every repo against the lab rules'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 15
+    permissions:
+      contents: 'read'
+      actions: 'read'
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 'Audit (clones each public repo; reads workflow runs with this run''s read-only token)'
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        run: 'node tools/audit-repos.js --dir "$RUNNER_TEMP/lab-audit"'

@@ -40,3 +40,15 @@ DNS for usefulailab.org is on Cloudflare; the registrar is Porkbun. As set on 20
 Netlify is no longer used (site deleted 2026-12-17).
 
 "Check it with AI": each project page with a GitHub repo in `links`, and the principles page, has buttons that open Claude, ChatGPT, Grok and Perplexity with a prompt asking them to audit the code against the page's claims, plus a Copy button. The prompt is built in `render.js` (`auditPrompt`, from `principles`, `live`, `method.summary` and the repo links) and translated like other text. The link formats were tested in December 2026 (Gemini and Copilot ignore prompts in links); if a service stops filling in the prompt, change or drop it in `AI_CHATS`.
+
+<!-- lab-rules:start -->
+## Useful AI Lab rules
+
+This repository is part of the Useful AI Lab (usefulailab.org). The full rules, and the script that checks them, are in the lab's site repo: `docs/lab-rules.md` and `tools/audit-repos.js` in github.com/dcreey/useful-ai-lab. In short:
+
+- No running cost: no paid servers or paid/metered APIs, AI included. No tracking, ads or third-party scripts.
+- No secrets in the repo, ever. No private tooling blocks (such as `rtk-instructions`) in committed files.
+- Pin everything: actions by commit SHA with the version as a comment, containers by digest, dependencies in a lock file or `==`, tools a workflow installs by version, downloaded binaries by sha256.
+- Workflows: top-level `permissions:`, `persist-credentials: false` on checkout, values reach `run:` scripts through `env:`. Keep the Security workflow, CI and Dependabot green.
+- Commit freely; push to main only when the owner says so (main is live).
+<!-- lab-rules:end -->
