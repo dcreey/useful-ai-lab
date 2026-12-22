@@ -7,6 +7,7 @@
 // English text itself (inner HTML for page blocks, whitespace collapsed), so when the English
 // changes, its old translation stops matching and that piece shows in English until it's
 // translated again. `node build-pages.js --missing es` prints what still needs translating.
+// `node build-pages.js --strict` (the CI workflow) fails when any text is untranslated, a project lacks "Check it with AI", or a preview is stale.
 "use strict";
 const fs = require("fs");
 const vm = require("vm");
@@ -273,4 +274,10 @@ if (process.argv.indexOf("--preview-specs") >= 0) {
   const noAudit = PROJECTS.filter((p) => p.status !== "idea" && !R.auditPrompt(p)).map((p) => p.name);
   if (noAudit.length) console.log(`No "Check it with AI" section (it needs a public GitHub repo in links): ${noAudit.join(", ")}.`);
   if (stale.size) console.log(`${stale.size} link preview images are missing or out of date; the site's image is used for those. Run node make-previews.js to remake them.`);
+  // --strict (CI): the same problems fail the run, so a push that leaves text untranslated or a preview stale gets flagged.
+  const untranslated = LANGS.slice(1).some((l) => (missing[l.code] || new Set()).size);
+  if (process.argv.indexOf("--strict") >= 0 && (untranslated || noAudit.length || stale.size)) {
+    console.error("Failing (--strict): fix what is listed above. CLAUDE.md says how.");
+    process.exitCode = 1;
+  }
 }

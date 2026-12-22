@@ -1,0 +1,30 @@
+name: 'CI'
+
+# On every push and pull request: the scripts parse, and the site builds with nothing left over: every text translated,
+# every project past the idea stage has "Check it with AI", and every link preview is current (build-pages.js --strict).
+# Cloudflare builds and publishes the site itself on a push to main; this only flags what CLAUDE.md asks to fix.
+on:
+  push:
+    branches: ['main']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: 'read'
+
+concurrency:
+  group: 'ci-${{ github.ref }}'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: 'Scripts parse, site builds clean'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 5
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
+        with:
+          persist-credentials: false
+      - run: 'for f in *.js; do node --check "$f"; done'
+      - run: 'sh build.sh'
+      - run: 'node build-pages.js --strict'
