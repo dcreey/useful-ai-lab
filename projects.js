@@ -115,7 +115,8 @@ window.PROJECTS = [
     status: "idea",
     statusNote: "Early test working",
     updated: "2026-12-21",
-    platform: "Web (planned)",
+    platform: "Website",
+    live: "https://wallet.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "A weekly job reads the card pages and saves small text files; the page is static files. Nothing to run." },
     method: {
