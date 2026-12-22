@@ -77,6 +77,17 @@ async function latest(kind, name) {
   return latestCache[key];
 }
 
+// The newest version tag (v1.2.3) of the shared Security workflow in this repo
+let sharedTag;
+function sharedLatest() {
+  if (!sharedTag) sharedTag = gh(`/repos/${OWNER}/${SITE_REPO}/tags?per_page=100`).then((tags) => {
+    const v = tags.filter((t) => /^v\d+\.\d+\.\d+$/.test(t.name))
+      .sort((a, b) => b.name.slice(1).split(".").map(Number).reduce((d, n, i) => d || n - a.name.slice(1).split(".").map(Number)[i], 0));
+    return v.length ? { name: v[0].name, sha: v[0].commit.sha } : null;
+  }).catch(() => null);
+  return sharedTag;
+}
+
 // --- checks on one clone ---------------------------------------------------------------------------------------------
 async function audit(r) {
   const out = [];
@@ -122,6 +133,14 @@ async function audit(r) {
   // 8, 9, 10: workflows and Dependabot
   const wfs = files.filter((f) => /^\.github\/workflows\/[^/]+\.ya?ml$/.test(f));
   if (!has(".github/workflows/security.yml")) fail(8, "no .github/workflows/security.yml");
+  else if (r.repo !== SITE_REPO) {
+    const m = /dcreey\/useful-ai-lab\/\.github\/workflows\/lab-security\.yml@([0-9a-f]{40})/.exec(read(".github/workflows/security.yml"));
+    if (!m) fail(8, "security.yml doesn't call the shared dcreey/useful-ai-lab/.github/workflows/lab-security.yml");
+    else {
+      const tag = await sharedLatest();
+      if (tag && tag.sha !== m[1]) warn(8, `security.yml pins the shared checks at ${m[1].slice(0, 7)}; the newest is ${tag.name} (${tag.sha.slice(0, 7)}): merge Dependabot's update`);
+    }
+  }
   if (!wfs.some((f) => !f.endsWith("/security.yml"))) fail(9, "no CI workflow besides security.yml");
   const dep = has(".github/dependabot.yml") ? read(".github/dependabot.yml") : "";
   if (!dep) fail(10, "no .github/dependabot.yml");
