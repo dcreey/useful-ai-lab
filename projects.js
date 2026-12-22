@@ -111,39 +111,41 @@ window.PROJECTS = [
     name: "Card Benefits",
     tagline: "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages.",
     description:
-      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. This would be a free, open dataset of US credit card terms, read from each issuer's own public pages, with every fact linked to its source: fees, reward rates, perks, and each statement credit's amount, when it resets, whether you have to activate it and when it ends. A free page with no login and no tracking would let you pick the cards you have and see your credits by reset date, or hand the data to your own AI assistant to ask questions. A \"help me pick a card\" mode would help with shopping. There are no affiliate links. Card pages would be checked every week and every version kept, building a public archive of card benefits over time that anyone can use for analysis and comparison. Why not just ask an AI chatbot? It may not be able to read every issuer's page, reading them all for every question costs far more, and what it recommends can be shaped by ads and marketing. One checked, open record is the same for everyone. It is not financial advice.",
-    status: "idea",
-    statusNote: "Early test working",
-    updated: "2026-12-21",
+      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. Card Wallet is a free website and open dataset of US credit card terms, read from each issuer's own public pages, with every card linked to its source. Pick the cards you have to see every credit and perk: how much it's worth, when it resets and whether you have to activate it. Or compare every card for how you spend before you get a new one. One button hands your cards and your question to your own AI assistant. There's no login, no tracking and no affiliate links, and your picks stay in your browser. Every card page is checked each day, and the history of annual fees goes back to 2018 from Internet Archive copies, building a public archive of card benefits that anyone can use for analysis and comparison. Why not just ask an AI chatbot? It may not be able to read every issuer's page, reading them all for every question costs far more, and what it recommends can be shaped by ads and marketing. One checked, open record is the same for everyone. It is not financial advice.",
+    status: "live",
+    statusNote: "Most card details not yet checked by a person",
+    updated: "2026-12-22",
     platform: "Website",
     live: "https://wallet.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "A weekly job reads the card pages and saves small text files; the page is static files. Nothing to run." },
+    cost: { tier: "free", note: "The site is static files on Cloudflare's free plan, and a free daily GitHub job checks the card pages. Having Claude read changed pages costs about 5 cents a card and is optional." },
     method: {
-      summary: "AI reads the issuers' public card pages and records the terms; every fact links to the page it came from, so it can be checked.",
+      summary: "Claude reads the issuers' public card pages and records the terms; a person checks them, and every card links to its source.",
       steps: [
-        "Claude wrote the tools that fetch each issuer's public card page and keep only the short parts about fees, rewards and credits, about 6 KB per card.",
-        "Claude records the terms from those saved parts. Anything a page doesn't say is marked as missing instead of guessed.",
-        "Rule: every number is copied from an issuer's page, never made up, and links to that page so anyone can check it.",
-        "Weekly snapshots are kept in the open, so every change to a card's terms is dated and can be traced."
+        "Claude wrote the site and the daily job: it reads each issuer's list of cards, fetches every card's page and keeps only the sentences about benefits.",
+        "Claude records the fees, rewards and credits from those sentences. Anything a page doesn't say is marked as missing instead of guessed.",
+        "New readings are marked unchecked until a person compares them with the card's page. So far people have checked 67 of 291 cards.",
+        "When a card's page changes, the card is flagged so its details are read and checked again. A failed check never overwrites the last good copy.",
+        "The issuers' own wording is never published, only the facts, a link to each page, and the date its wording last changed.",
+        "No AI runs on the site. The \"Ask your AI\" button hands your cards to the assistant you choose."
       ]
     },
-    next: "Finish the list of cards available now and start the weekly check.",
+    next: "Have a person check the details Claude read for the other 224 cards.",
     goals: [
-      "Cover the US credit cards available now, with every fact linked to the issuer's page.",
-      "Check every card page each week and keep a dated record of what changed.",
-      "Fill in older history from Internet Archive copies of card pages.",
-      "Publish the whole archive as open data, so anyone can compare cards and study how benefits change, from researchers and journalists to people choosing a card.",
-      "Show your credits by reset date for the cards you pick, with no login.",
-      "Add an \"Ask your AI\" button and a \"help me pick a card\" mode."
+      "Have a person check every card's details against its page.",
+      "Extend the history beyond annual fees to rewards and credits.",
+      "Read the details of every card the issuers list, not only those read so far.",
+      "Publish the whole archive as open data, so anyone can compare cards and study how benefits change, from researchers and journalists to people choosing a card."
     ],
     support: [
+      { label: "Check a card", url: "https://github.com/dcreey/credit-card-archive/issues", text: "If a card's details don't match its page, open an issue. Most cards are still waiting for a person to check them." },
       { label: "Share what you track", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us which card credits or perks you lose track of." },
       { label: "Pass it on", text: "Share it with people who keep spreadsheets of their card credits." }
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/credit-card-archive" }],
     log: [
-      { date: "2026-12-21", text: "Public GitHub repository created." },
+      { date: "2026-12-22", text: "Ready: 320 cards listed, details for 291, and annual-fee history back to 2018 for 289." },
+      { date: "2026-12-21", text: "Live at wallet.usefulailab.org, with every card page checked daily." },
       { date: "2026-12-21", text: "Early test: all 25 card issuer pages tried could be read without logging in, and the full details came out for 9 of the 14 cards with statement credits." },
       { date: "2026-12-21", text: "Idea added." }
     ]
