@@ -106,6 +106,88 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "bill-checker",
+    areas: ["healthcare", "money"],
+    name: "Bill Checker",
+    tagline: "Check a medical bill for mistakes and overcharges before you pay it.",
+    description:
+      "Medical bills are full of codes most people can't read, and mistakes are common: the same charge listed twice, a service you never got, a price far above what the hospital publishes. This free app would read a photo of your bill or your insurer's explanation of benefits on your phone, explain each line in plain words, and flag what looks wrong. Where Medical Cost Map has prices for that hospital, it would compare each charge to what insurers typically pay and the hospital's own cash price. Then it would help you ask for an itemized bill or write a dispute letter. Other bill apps exist, but they're closed and charge for the letters; this one would be free and open, and your bill would never leave your phone.",
+    status: "idea",
+    updated: "2026-12-22",
+    platform: "iPhone (planned)",
+    principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
+    cost: { tier: "free", note: "Reading the bill happens on the phone, and prices come from Medical Cost Map's public data files. Nothing to run." },
+    needsDeveloper: "Someone to take this on and build it: reading bills on the phone, explaining billing codes, and comparing charges with Medical Cost Map's prices.",
+    method: {
+      summary: "Planned: AI helps build the app and write the plain-language explanations of billing codes; no AI service sees your bill.",
+      steps: [
+        "Claude helps write the code and the plain-language explanation of each common billing code, linked to its official source.",
+        "Text is read from the photo on the phone itself. The bill is never uploaded.",
+        "Prices to compare against come from Medical Cost Map, which is built from the prices hospitals are required to publish.",
+        "A medical billing advocate reviews the checks and the letter templates before release.",
+        "The app flags what looks wrong and explains why. It never contacts the hospital or insurer for you."
+      ]
+    },
+    next: "",
+    goals: [
+      "Read an itemized bill or explanation of benefits from a photo, on the phone.",
+      "Explain every line in plain words and flag duplicate charges and math errors.",
+      "Compare each charge with Medical Cost Map's prices for that hospital, where it has them.",
+      "Write a request for an itemized bill and a dispute letter, ready to send.",
+      "Start in English and Spanish."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Bill%20Checker", text: "Tell us a little about yourself and what you'd build first." },
+      { label: "Share a billing mistake", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us what went wrong on a bill you got (leave out personal details), so the app checks for it." },
+      { label: "Pass it on", text: "Share it with medical billing advocates and patient groups who could review the checks." }
+    ],
+    links: [],
+    log: [
+      { date: "2026-12-22", text: "Idea added." }
+    ]
+  },
+  {
+    slug: "who-owns-my-building",
+    areas: ["money"],
+    name: "Who Owns My Building?",
+    tagline: "Find the real owner behind your landlord's company, and how their buildings are kept.",
+    description:
+      "Many rental buildings are owned through companies with names like \"123 Main Street LLC\", so tenants can't tell who their landlord really is or what else they own. This free website would trace a building's owner through public property and business records, group the buildings that share the same owners or addresses, and show complaints and code violations where cities publish them. New York City already has this in JustFix's Who Owns What; this would bring it to other cities, one at a time. It would build on the same approach as Who Owns It?, the lab's map of who owns local businesses, and use public records only.",
+    status: "idea",
+    updated: "2026-12-22",
+    platform: "Website (planned)",
+    principles: ["free", "open-source", "no-server", "public-data"],
+    cost: { tier: "free", note: "Public records turned into data files and served as a simple website. Nothing to run." },
+    needsDeveloper: "Someone to take this on and build it: pick a first city, gather its property and business records, and link owners together.",
+    method: {
+      summary: "Planned: code links owners through public records, AI helps write it, and people check every link before it's shown.",
+      steps: [
+        "Claude helps write the code that reads each city's property records and the state's business records.",
+        "Buildings are linked to the same owner only through shared names, addresses or officers in those records, and each link shows the record it came from.",
+        "People check how owners are linked before a city goes live.",
+        "It shows what the records say. It never guesses who owns a company when the records don't say."
+      ]
+    },
+    next: "",
+    goals: [
+      "Pick a first city with open property, business and code-violation records.",
+      "Search by address and see the owner, the company chain behind it, and the other buildings they own.",
+      "Show code violations and complaints for each building where the city publishes them.",
+      "Add more cities, one at a time."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Who%20Owns%20My%20Building%3F", text: "Tell us a little about yourself and which city you'd start with." },
+      { label: "Suggest a city", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us where renters most need this, and where the records are public." },
+      { label: "Pass it on", text: "Share it with tenant unions and housing groups who could say what they'd use." }
+    ],
+    links: [
+      { label: "Who Owns What (New York City, by JustFix)", url: "https://whoownswhat.justfix.org" }
+    ],
+    log: [
+      { date: "2026-12-22", text: "Idea added." }
+    ]
+  },
+  {
     slug: "card-benefits",
     areas: ["money"],
     name: "Card Benefits",

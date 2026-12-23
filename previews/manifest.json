@@ -7,6 +7,10 @@
   "heading": "BananaBucks",
   "text": "Ein Reisebudget, das Sie mit Freunden teilen, in jeder Währung."
  },
+ "de/bill-checker.png": {
+  "heading": "Bill Checker",
+  "text": "Prüfen Sie eine Arztrechnung auf Fehler und überhöhte Beträge, bevor Sie sie bezahlen."
+ },
  "de/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "Sehen Sie, was Ihre Kreditkarten wirklich bieten und wann sich jedes Guthaben erneuert, direkt von den Seiten der Herausgeber."
@@ -35,6 +39,10 @@
   "heading": "KI für möglichst viele Menschen nützlich machen.",
   "text": "Kostenlose Werkzeuge, offen entwickelt"
  },
+ "de/who-owns-my-building.png": {
+  "heading": "Who Owns My Building?",
+  "text": "Finden Sie den wahren Eigentümer hinter der Firma Ihres Vermieters, und wie seine Gebäude gepflegt werden."
+ },
  "en/ai-court-filings.png": {
   "heading": "AI Detection for Court Filings",
   "text": "Count how many court filings read like AI wrote them, on your own computer."
@@ -42,6 +50,10 @@
  "en/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "A trip budget you share with friends, in any currency."
+ },
+ "en/bill-checker.png": {
+  "heading": "Bill Checker",
+  "text": "Check a medical bill for mistakes and overcharges before you pay it."
  },
  "en/card-benefits.png": {
   "heading": "Card Benefits",
@@ -71,6 +83,10 @@
   "heading": "Making AI useful for as many people as possible.",
   "text": "Free tools, made in the open"
  },
+ "en/who-owns-my-building.png": {
+  "heading": "Who Owns My Building?",
+  "text": "Find the real owner behind your landlord's company, and how their buildings are kept."
+ },
  "es/ai-court-filings.png": {
   "heading": "AI Detection for Court Filings",
   "text": "Cuente cuántos escritos judiciales parecen escritos por IA, en su propia computadora."
@@ -78,6 +94,10 @@
  "es/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "Un presupuesto de viaje que comparte con sus amigos, en cualquier moneda."
+ },
+ "es/bill-checker.png": {
+  "heading": "Bill Checker",
+  "text": "Revisa una factura médica en busca de errores y cobros excesivos antes de pagarla."
  },
  "es/card-benefits.png": {
   "heading": "Card Benefits",
@@ -107,6 +127,10 @@
   "heading": "Hacer que la IA sea útil para la mayor cantidad de personas posible.",
   "text": "Herramientas gratuitas, hechas a la vista de todos"
  },
+ "es/who-owns-my-building.png": {
+  "heading": "Who Owns My Building?",
+  "text": "Encuentra al verdadero dueño detrás de la empresa de tu casero, y cómo mantiene sus edificios."
+ },
  "fr/ai-court-filings.png": {
   "heading": "AI Detection for Court Filings",
   "text": "Comptez combien d'actes de procédure semblent écrits par une IA, sur votre propre ordinateur."
@@ -114,6 +138,10 @@
  "fr/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "Un budget de voyage partagé entre amis, dans n'importe quelle devise."
+ },
+ "fr/bill-checker.png": {
+  "heading": "Bill Checker",
+  "text": "Vérifiez une facture médicale pour repérer erreurs et surfacturations avant de la payer."
  },
  "fr/card-benefits.png": {
   "heading": "Card Benefits",
@@ -142,5 +170,9 @@
  "fr/site.png": {
   "heading": "Rendre l'IA utile au plus grand nombre.",
   "text": "Des outils gratuits, faits au grand jour"
+ },
+ "fr/who-owns-my-building.png": {
+  "heading": "Who Owns My Building?",
+  "text": "Trouvez le vrai propriétaire derrière la société de votre bailleur, et l'état de ses immeubles."
  }
 }
