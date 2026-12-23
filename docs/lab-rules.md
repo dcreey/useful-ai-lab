@@ -41,28 +41,37 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 ## Working in a repository
 
 18. **Agents commit; only the owner decides when to push to main.** A push to main is live: it publishes the site or the data, or ships what users get. Exnay's main takes pull requests only.
-19. **Every repo has an agent file** (`CLAUDE.md`, or `AGENTS.md` where that's the convention) with the block below, copied exactly. The audit checks it matches this file; change the block here, then copy it to every repo.
+19. **Every repo has an agent file** (`CLAUDE.md`, or `AGENTS.md` where that's the convention) with the short block below, copied exactly. It names only the rules never to break and points here, so it rarely changes: the rules themselves live in this file alone, and a repo's agent reads them here. Don't copy rules into a repo's agent file; write only what is particular to that project. The audit checks the block matches this file.
 20. **Change one project's facts in one place.** Budgets, status and links live in `projects.js` (and each repo's `docs/costs.md`); the repo's README and the site page follow it.
 
 ## Sites and apps
 
 21. **Every search, filter, selection and other user action is kept in the URL's query parameters**, so reload, back/forward and a shared link bring back the same view. This covers a site's pages and an app's web pages and deep links. Read the parameters on load, and update them as the person acts: `history.replaceState` while they type or drag (one history entry per view, not per keystroke), `history.pushState` when they move to a new view, such as opening a record. Leave defaults out, so links stay short. **Anything personal never goes in the URL:** what a person types about themselves (income, usage, copays, names, addresses, health details). URLs end up in browser history, server logs and shared links, so that stays in memory or on the device.
-22. **Where it makes sense, every search result, record or page view has buttons to hand its data to the person's AI**, so they can take everything relevant on screen to the AI chat they choose. A "Copy for AI" button copies the view's data with its sources, dates, caveats and a suggested question, capped in size. "Ask Claude / ChatGPT / Grok / Perplexity" links open that chat with a prompt, using the link formats in the site's `render.js` (`AI_CHATS`). A big view is summarized or capped, not copied whole. The site itself sends nothing anywhere. **Personal inputs are included only when the person chooses**, and never go in a link or URL (rule 21).
-23. **Every site keeps its `sitemap.xml`, `llms.txt` and `robots.txt` up to date and consistent**, with each other and with the other lab sites, so search engines and AI tools find every page and describe it the same way. Update them in the same change as the pages, data files or the site's description. `robots.txt` allows everyone, AI crawlers included, and points to the sitemap. `llms.txt` follows usefulailab.org's own: what the site is, its main pages, its data files and their sources, the lab's principles, and a link back to usefulailab.org. `sitemap.xml` lists every public page, with `lastmod`. Where a site is built, its build writes or checks them.
+22. **Where it makes sense, every search result, record or page view has buttons to hand its data to the person's AI**, so they can take everything relevant on screen to the AI chat they choose. A "Copy for AI" button copies the view's data with its sources, dates, caveats and a suggested question, capped in size. "Ask Claude / ChatGPT / Grok / Perplexity" links open that chat with a prompt, using the link formats in the shared kit's `kit/ai-copy.js` (`AI_CHATS`, the same as the site's `render.js`). A big view is summarized or capped, not copied whole. The site itself sends nothing anywhere. **Personal inputs are included only when the person chooses**, and never go in a link or URL (rule 21).
+23. **Every site keeps its `sitemap.xml`, `llms.txt` and `robots.txt` up to date and consistent**, with each other and with the other lab sites, so search engines and AI tools find every page and describe it the same way. Update them in the same change as the pages, data files or the site's description. `robots.txt` allows everyone, AI crawlers included, and points to the sitemap. `llms.txt` follows usefulailab.org's own: what the site is, its main pages, its data files and their sources, the lab's principles, and a link back to usefulailab.org. `sitemap.xml` lists every public page, with `lastmod`. Where a site is built, its build writes or checks them. `kit/robots.txt` and `kit/llms.txt` in this repo are the templates.
+24. **Every page fits a 375px-wide phone with no sideways scrolling.** Wide tables scroll inside their own box (`overflow-x: auto`), long words and links wrap, and form controls (selects, inputs, buttons) never grow past their container (`max-width: 100%`). Every page has `<meta name="viewport" content="width=device-width, initial-scale=1">`. The shared phone check enforces it: `.github/workflows/lab-site-checks.yml`, which each site's CI calls pinned to a commit here (like rule 8), opens every page as a 375x812 phone with every `<details>` open and names what sticks out. Run it locally with `node tools/phone-check.mjs <built folder> [page paths]` (Google Chrome; no paths means every page in the sitemap).
+
+## Shared code (the kit)
+
+Code every site needs lives once, in this repo's `kit/`, rather than being rewritten in each repo:
+
+- `kit/ai-copy.js`: rule 22. The "Copy for AI" text (capped at 20,000 characters, tables cut to fit, personal lines left out unless the person chooses), the Ask Claude / ChatGPT / Grok / Perplexity links (the data rides in the link only when it isn't personal and every link stays under 6,000 characters; otherwise a short prompt, and the page copies the data first), and the row of buttons with "See what's copied".
+- `kit/url-state.js`: rule 21. Reads a view from the query parameters and writes it back, leaving defaults out, with `replaceState` while typing and `pushState` for a new view.
+- `kit/robots.txt`, `kit/llms.txt`: rule 23, the templates to fill in.
+
+A site's Content-Security-Policy allows no scripts from elsewhere, so a repo keeps its own copy: `node tools/vendor-kit.mjs <commit sha> <folder>` (run from a clone of this repo, or with `--from <clone>`) copies the kit's scripts from that commit, checks each against the kit's `SHA256SUMS` at that commit, and writes the commit and sha256 into a header line. `node tools/vendor-kit.mjs --check <folder>` checks the copies weren't edited. Never edit a vendored copy; change the kit here, then vendor again. **New sites use the kit from the start. Existing sites switch to it the next time their Copy for AI or URL handling changes.**
 
 ## The block for each repo's agent file
 
 <!-- lab-rules:start -->
 ## Useful AI Lab rules
 
-This repository is part of the Useful AI Lab (usefulailab.org). The full rules, and the script that checks them, are in the lab's site repo: `docs/lab-rules.md` and `tools/audit-repos.js` in github.com/dcreey/useful-ai-lab. In short:
+This repository is part of the Useful AI Lab (usefulailab.org). The full rules are docs/lab-rules.md in github.com/dcreey/useful-ai-lab; read them before changing this repo. The ones never to break:
 
-- No running cost: no paid servers or paid/metered APIs, AI included. No tracking, ads or third-party scripts.
-- No secrets in the repo, ever. No private tooling blocks (such as `rtk-instructions`) in committed files.
-- Pin everything: actions by commit SHA with the version as a comment, containers by digest, dependencies in a lock file or `==`, tools a workflow installs by version, downloaded binaries by sha256.
-- Workflows: top-level `permissions:`, `persist-credentials: false` on checkout, values reach `run:` scripts through `env:`. Keep the Security workflow, CI and Dependabot green.
-- Every search, filter, selection and other user action is kept in the URL's query parameters (a site's pages, and an app's web pages and deep links), so reload, back/forward and shared links restore it. Never anything personal (income, usage, copays, names, addresses, health details).
-- Where it makes sense, every search result, record or page view has a "Copy for AI" button and Ask Claude / ChatGPT / Grok / Perplexity links, so a person can take what's on screen to their own AI. The site sends nothing itself; personal inputs only by the person's choice, never in a link.
-- Every site keeps `sitemap.xml`, `llms.txt` and `robots.txt` current and consistent with the other lab sites, and updates them in the same change as its pages, data files or description. robots.txt allows everyone, AI crawlers included.
+- No running cost: no paid servers, no paid or metered APIs (AI included).
+- No tracking, ads or third-party scripts.
+- No secrets in the repo, ever.
+- Pin everything: actions by commit SHA, dependencies in a lock file, tools by version.
+- Nothing personal in a URL or link.
 - Commit freely; push to main only when the owner says so (main is live).
 <!-- lab-rules:end -->
