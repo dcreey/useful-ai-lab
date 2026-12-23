@@ -81,7 +81,6 @@ window.PROJECTS = [
     platform: "iPhone (planned)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Reminders and records stay on the phone. Nothing to run." },
-    needsDeveloper: "Someone to take this on and build it: research the rules, make the app, and find a lawyer to check it.",
     method: {
       summary: "Planned: AI researches the rules from official sources, an immigration lawyer checks them, and no AI runs in the app.",
       steps: [
@@ -119,7 +118,6 @@ window.PROJECTS = [
     platform: "iPhone (planned)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Reading the bill happens on the phone, and prices come from Medical Cost Map's public data files. Nothing to run." },
-    needsDeveloper: "Someone to take this on and build it: reading bills on the phone, explaining billing codes, and comparing charges with Medical Cost Map's prices.",
     method: {
       summary: "Planned: AI helps build the app and write the plain-language explanations of billing codes; no AI service sees your bill.",
       steps: [
@@ -161,7 +159,6 @@ window.PROJECTS = [
     live: "https://drug-prices.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "Public price lists turned into data files and refreshed by a free scheduled job. What you type stays in your browser." },
-    needsDeveloper: "Someone to take this on and build it: turn the public drug price lists into simple data files and build the comparison.",
     method: {
       summary: "Planned: code turns public price lists into data files, AI helps write it, and a pharmacist checks the comparisons.",
       steps: [
@@ -201,7 +198,6 @@ window.PROJECTS = [
     platform: "iPhone (planned)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "The rules come from PolicyEngine's open-source model. Your answers stay on the phone. Nothing to run." },
-    needsDeveloper: "Someone to take this on and build it: run PolicyEngine's rules on the phone, design a short set of questions, and link each benefit to how to apply.",
     method: {
       summary: "Planned: PolicyEngine's open-source rules decide eligibility, AI helps build the app, and no AI decides what you qualify for.",
       steps: [
@@ -243,7 +239,6 @@ window.PROJECTS = [
     live: "https://power-plans.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "A free scheduled job refreshes the plan data from public sources. Your usage stays in your browser." },
-    needsDeveloper: "Someone to take this on and build it: collect each plan's real terms, keep them up to date, and price them against a household's usage.",
     method: {
       summary: "Planned: code collects plans from official sources, AI helps write it, and people check how prices are worked out.",
       steps: [
@@ -300,7 +295,6 @@ window.PROJECTS = [
       goalNote: "for one year (rounded up)",
       note: "Doesn't include anyone's time. Sized from the working versions for Philadelphia, Cleveland and Chicago (408 MB of data for 337,000 buildings), scaled to the 50 largest cities: about 4.5 GB, refreshed monthly. More visitors barely change the cost: the content network is free."
     },
-    needsDeveloper: "Someone to take this on and build it: pick a first city, gather its property and business records, and link owners together.",
     method: {
       summary: "Planned: code links owners through public records, AI helps write it, and people check every link before it's shown.",
       steps: [
