@@ -43,6 +43,10 @@
   "heading": "Who Owns It?",
   "text": "Ist das Geschäft unabhängig, Teil einer Kette oder im Besitz von Private Equity?"
  },
+ "de/power-plan-check.png": {
+  "heading": "Power Plan Check",
+  "text": "Sehen Sie, was ein Stromtarif Sie wirklich kostet, je nachdem, wie viel Strom Sie tatsächlich verbrauchen."
+ },
  "de/site.png": {
   "heading": "KI für möglichst viele Menschen nützlich machen.",
   "text": "Kostenlose Werkzeuge, offen entwickelt"
@@ -94,6 +98,10 @@
  "en/pe-tracker.png": {
   "heading": "Who Owns It?",
   "text": "Is that business independent, a chain, or private-equity owned?"
+ },
+ "en/power-plan-check.png": {
+  "heading": "Power Plan Check",
+  "text": "See what an electricity plan will really cost you, based on how much power you actually use."
  },
  "en/site.png": {
   "heading": "Making AI useful for as many people as possible.",
@@ -147,6 +155,10 @@
   "heading": "Who Owns It?",
   "text": "¿Ese negocio es independiente, de una cadena o propiedad de un fondo de capital privado?"
  },
+ "es/power-plan-check.png": {
+  "heading": "Power Plan Check",
+  "text": "Mira cuánto te costará realmente un plan de electricidad, según cuánta energía usas de verdad."
+ },
  "es/site.png": {
   "heading": "Hacer que la IA sea útil para la mayor cantidad de personas posible.",
   "text": "Herramientas gratuitas, hechas a la vista de todos"
@@ -198,6 +210,10 @@
  "fr/pe-tracker.png": {
   "heading": "Who Owns It?",
   "text": "Ce commerce est-il indépendant, membre d'une chaîne ou détenu par un fonds d'investissement ?"
+ },
+ "fr/power-plan-check.png": {
+  "heading": "Power Plan Check",
+  "text": "Découvrez ce que vous coûtera vraiment une offre d'électricité, selon votre consommation réelle."
  },
  "fr/site.png": {
   "heading": "Rendre l'IA utile au plus grand nombre.",

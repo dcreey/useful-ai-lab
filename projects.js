@@ -227,6 +227,46 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "power-plan-check",
+    areas: ["money"],
+    name: "Power Plan Check",
+    tagline: "See what an electricity plan will really cost you, based on how much power you actually use.",
+    description:
+      "In states where you can pick who sells you electricity, the offers are built to look cheaper than they are. In Texas, many of the plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; in a month just under that, the same plan can cost three times as much per kWh. In most other states, people who switch away from their utility's standard rate pay more than they would have, on average: hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website would keep an up-to-date, open database of every plan's real terms, from each plan's official facts label in Texas and from the states' own comparison sites and utilities' standard rates elsewhere. You enter your monthly usage, and it works out what each plan would cost you over a year. Like Card Benefits, it would also hand the data to the AI chat of your choice, so you can ask questions about your own situation.",
+    status: "idea",
+    updated: "2026-12-22",
+    platform: "Website (planned)",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "A free scheduled job refreshes the plan data from public sources. Your usage stays in your browser." },
+    needsDeveloper: "Someone to take this on and build it: collect each plan's real terms, keep them up to date, and price them against a household's usage.",
+    method: {
+      summary: "Planned: code collects plans from official sources, AI helps write it, and people check how prices are worked out.",
+      steps: [
+        "Claude helps write the code that collects plans from official sources: Texas's Power to Choose list and each plan's facts label, and other states' comparison sites and utilities' standard rates.",
+        "Each plan's terms are stored as data (monthly fees, rates, bill credits and when they apply, delivery charges), with a link to the document they came from.",
+        "People check the terms read from a sample of facts labels every time the data is refreshed.",
+        "Your usage never leaves your browser unless you choose to send it to an AI chat yourself."
+      ]
+    },
+    next: "",
+    goals: [
+      "Texas first: every plan on Power to Choose, priced from its facts label, refreshed every week.",
+      "Work out a year's cost from your own monthly usage, which Texans can download free from Smart Meter Texas.",
+      "Add every utility's standard rate in the other states with choice, and flag offers that cost more.",
+      "Add other states' offers, starting with Massachusetts and Pennsylvania.",
+      "Hand the data to an AI chat of your choice to ask about your own situation."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Power%20Plan%20Check", text: "Tell us a little about yourself and what you'd build first." },
+      { label: "Share a plan that surprised you", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about an electricity bill that was higher than the plan promised." },
+      { label: "Pass it on", text: "Share it with consumer advocates and utility consumer offices who could check how prices are worked out." }
+    ],
+    links: [],
+    log: [
+      { date: "2026-12-22", text: "Idea added." }
+    ]
+  },
+  {
     slug: "who-owns-my-building",
     areas: ["money"],
     name: "Who Owns My Building?",
