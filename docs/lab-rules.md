@@ -10,7 +10,7 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 
 1. **No running cost.** No servers we pay for, no paid or metered APIs (AI models included) called by the app or on a schedule. Free, on-device or Apple-provided services only, and free public data. A one-off paid task needs the owner's approval each time. Where a project does cost money (the maps), its budget is in `docs/costs.md` and matches the site.
 2. **No tracking.** No analytics, ads or third-party scripts. A site's Content-Security-Policy allows nothing from elsewhere, and never `static.cloudflareinsights.com`.
-3. **Open source.** MIT license, public repository, linked from its project page on usefulailab.org.
+3. **Open source.** MIT license, public repository, linked from its project page on usefulailab.org. Exception: a project that builds on copyleft open-source work (such as PolicyEngine, AGPL-3.0) may use that license (GPL-3.0 or AGPL-3.0) when building on it makes the result meaningfully better. The README must say which license, why, and credit the work it builds on, and the project still keeps every other rule here, above all privacy and no running cost.
 4. **The README says what it costs and links back** to the project's page (`https://usefulailab.org/projects/<slug>`), so a reader can find the plain-words description and the "Check it with AI" prompt.
 
 ## Secrets and private files

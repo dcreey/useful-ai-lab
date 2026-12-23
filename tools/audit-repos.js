@@ -103,8 +103,15 @@ async function audit(r) {
   const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
 
   // 3, 4: license, README
-  if (!has("LICENSE") || !/^MIT License/.test(read("LICENSE"))) fail(3, "LICENSE is missing or not MIT");
   const readme = has("README.md") ? read("README.md") : "";
+  const license = has("LICENSE") ? read("LICENSE") : "";
+  if (!license) fail(3, "no LICENSE");
+  else if (!/^MIT License/.test(license)) {
+    // Rule 3's exception: GPL-3.0 or AGPL-3.0 when building on copyleft work, explained in the README.
+    const copyleft = /GNU (AFFERO )?GENERAL PUBLIC LICENSE\s+Version 3/.test(license);
+    if (!copyleft) fail(3, "LICENSE is not MIT (or GPL-3.0/AGPL-3.0 under rule 3's exception)");
+    else if (!/\b(A?GPL)(-3\.0|v3)?\b/.test(readme)) fail(3, "copyleft LICENSE, but the README doesn't say which license and why");
+  }
   if (!readme) fail(4, "no README.md");
   else {
     if (r.slug && !readme.includes(`usefulailab.org/projects/${r.slug}`)) fail(4, `README doesn't link to https://usefulailab.org/projects/${r.slug}`);
