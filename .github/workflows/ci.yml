@@ -2,6 +2,7 @@ name: 'CI'
 
 # On every push and pull request: the scripts parse, and the site builds with nothing left over: every text translated,
 # every project past the idea stage has "Check it with AI", and every link preview is current (build-pages.js --strict).
+# Every page fits a 375px phone (lab rule 24, the shared lab-site-checks.yml).
 # Cloudflare builds and publishes the site itself on a push to main; this only flags what CLAUDE.md asks to fix.
 on:
   push:
@@ -25,6 +26,19 @@ jobs:
       - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
         with:
           persist-credentials: false
-      - run: 'git ls-files -z ''*.js'' | xargs -0 -n1 node --check'
+      - run: 'git ls-files -z ''*.js'' ''*.mjs'' | xargs -0 -n1 node --check'
       - run: 'sh build.sh'
       - run: 'node build-pages.js --strict'
+      - name: 'The shared kit and tools pass their tests'
+        run: 'node --test tests/*.test.js'
+      - name: 'lab-site-checks.yml carries the current tools/phone-check.mjs'
+        run: 'node tools/sync-phone-check.mjs --check'
+
+  phone:
+    name: 'Every page fits a phone'
+    permissions:
+      contents: 'read'
+    uses: './.github/workflows/lab-site-checks.yml'  # zizmor: ignore[self-repository] the shared check, run on this repo's own pages
+    with:
+      build: 'sh build.sh'
+      folder: 'dist'
