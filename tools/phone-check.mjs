@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Lab rule 24: every page fits a 375px-wide phone with no sideways scrolling.
 // Serves a built site folder on 127.0.0.1 (/x is served from x, x.html or x/index.html, as Cloudflare does), opens each
-// page in headless Google Chrome at 375x812 as a phone, opens every <details>, waits for it to render, and fails if the
+// page in headless Google Chrome at 375x812 as a phone, waits until the page is still, opens every <details>, waits again, and fails if the
 // page is wider than the screen, naming the widest elements that stick out. Content inside a box that scrolls or clips
 // on its own (a wide table in an overflow-x: auto wrapper) is fine and isn't named.
 // Usage: node tools/phone-check.mjs <folder> [page paths...]   (no paths: every page in <folder>/sitemap.xml)
@@ -92,8 +92,17 @@ const event = (sessionId, method, ms = 20000) => new Promise((ok) => {
 });
 
 // Runs in the page: open every <details>, let it render, then measure.
+// A page that fetches its data and draws it afterwards gets until the page has been still for half a second (at most 8).
 const MEASURE = `(async () => {
+  const quiet = () => new Promise((r) => {
+    let t = setTimeout(done, 500); const stop = setTimeout(done, 8000);
+    const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(done, 500); });
+    mo.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    function done() { mo.disconnect(); clearTimeout(t); clearTimeout(stop); r(); }
+  });
+  await quiet();
   document.querySelectorAll("details").forEach((d) => { d.open = true; });
+  await quiet();
   if (document.fonts) await document.fonts.ready;
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   await new Promise((r) => setTimeout(r, 300));

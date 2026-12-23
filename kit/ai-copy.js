@@ -180,6 +180,8 @@
     };
     var root = el("div", "ai-copy");
     var row = el("div", "ai-row");
+    // The least styling that keeps it on a phone screen (rule 24); a site's own CSS can add to it.
+    row.style.display = "flex"; row.style.flexWrap = "wrap"; row.style.alignItems = "center"; row.style.gap = "0.5em";
     var btn = el("button", "ai-btn", S.copy);
     btn.type = "button";
     var status = el("span", "ai-status");
@@ -196,6 +198,7 @@
     var det = el("details", "ai-see");
     var sum = el("summary");
     var pre = el("pre");
+    pre.style.whiteSpace = "pre-wrap"; pre.style.overflowWrap = "anywhere"; pre.style.maxWidth = "100%";
     det.append(sum, pre);
     var text = "", personal = false, timer = null;
     var say = function (msg, ms) {
