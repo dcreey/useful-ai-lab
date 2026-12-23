@@ -135,6 +135,7 @@
       '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(t(p.tagline)) + "</p>" +
       (safeUrl(p.live) ? '<a class="live" href="' + esc(p.live) + '" target="_blank" rel="noopener">' + esc(t("See it live")) + " ↗</a> " : "") +
       (safeUrl(p.app) ? '<a class="live" href="' + esc(p.app) + '" target="_blank" rel="noopener">' + esc(t("Get the app")) + " ↗</a>" : "") +
+      (safeUrl(p.tryIt) ? '<a class="live" href="' + esc(p.tryIt) + '" target="_blank" rel="noopener">' + esc(t("Try it out")) + " ↗</a>" : "") +
       track(p) + '<div class="stages">' + STAGES.map(function (s, i) {
         return '<span class="' + (i === idx ? "here" : "") + '">' + esc(stageName(s)) + "</span>";
       }).join("") + "</div>" +

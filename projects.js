@@ -26,6 +26,8 @@
 //               "See it live" button at the top of the project.
 //   app         optional URL where people can install it (e.g. the App Store). Shown as a
 //               "Get the app" button in the same place.
+//   tryIt       optional URL for a tool people download and run themselves (no website or
+//               app store), usually its GitHub repo. Shown as a "Try it out" button there.
 //   links       [{ label, url }] — only public URLs. Leave empty if private.
 //   support     ways people can help: [{ label, url, text }]. url is optional.
 //               Shown under "How to support", after the sponsor link.
@@ -636,6 +638,7 @@ window.PROJECTS = [
     status: "beta",
     updated: "2026-12-15",
     platform: "Mac, Windows or Linux",
+    tryIt: "https://github.com/dcreey/ai-detection-law",
     principles: ["free", "open-source", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Runs on your own computer with free models and free public training data. About 10 seconds a filing on an Apple-silicon Mac." },
     method: {
