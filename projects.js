@@ -153,9 +153,10 @@ window.PROJECTS = [
     tagline: "See what a prescription should cost, and whether your copay is more than paying cash.",
     description:
       "People often pay more for a prescription with their insurance than they would paying cash, and never know it. This free website would show what a drug should cost, from public prices: what pharmacies pay for it (Medicaid's weekly survey of pharmacy costs), what Medicare drug plans pay for it, and what a low-markup pharmacy like Cost Plus Drugs charges. You type in the copay your pharmacy quoted, and it tells you whether paying cash would be cheaper and where. Your own plan's prices aren't public, so you enter them yourself. Insurers are due to start publishing their drug prices in December 2027, and the site would add them when they do. It works best for generic drugs; for brand-name drugs the real price is hidden by rebates, and the site says so.",
-    status: "idea",
-    updated: "2026-12-22",
-    platform: "Website (planned)",
+    status: "prototype",
+    updated: "2026-12-23",
+    platform: "Website",
+    live: "https://drug-prices.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "Public price lists turned into data files and refreshed by a free scheduled job. What you type stays in your browser." },
     needsDeveloper: "Someone to take this on and build it: turn the public drug price lists into simple data files and build the comparison.",
@@ -180,8 +181,9 @@ window.PROJECTS = [
       { label: "Share a price you paid", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us a drug where your copay was more than the cash price, so we can test against it." },
       { label: "Pass it on", text: "Share it with pharmacists who could check how prices are compared." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/drug-price-check" }],
     log: [
+      { date: "2026-12-23", text: "A first working version is live, built from public data." },
       { date: "2026-12-22", text: "Idea added." }
     ]
   },
@@ -233,9 +235,10 @@ window.PROJECTS = [
     tagline: "See what an electricity plan will really cost you, based on how much power you actually use.",
     description:
       "In states where you can pick who sells you electricity, the offers are built to look cheaper than they are. In Texas, many of the plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; in a month just under that, the same plan can cost three times as much per kWh. In most other states, people who switch away from their utility's standard rate pay more than they would have, on average: hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website would keep an up-to-date, open database of every plan's real terms, from each plan's official facts label in Texas and from the states' own comparison sites and utilities' standard rates elsewhere. You enter your monthly usage, and it works out what each plan would cost you over a year. Like Card Benefits, it would also hand the data to the AI chat of your choice, so you can ask questions about your own situation.",
-    status: "idea",
-    updated: "2026-12-22",
-    platform: "Website (planned)",
+    status: "prototype",
+    updated: "2026-12-23",
+    platform: "Website",
+    live: "https://power-plans.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "A free scheduled job refreshes the plan data from public sources. Your usage stays in your browser." },
     needsDeveloper: "Someone to take this on and build it: collect each plan's real terms, keep them up to date, and price them against a household's usage.",
@@ -261,8 +264,9 @@ window.PROJECTS = [
       { label: "Share a plan that surprised you", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about an electricity bill that was higher than the plan promised." },
       { label: "Pass it on", text: "Share it with consumer advocates and utility consumer offices who could check how prices are worked out." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/power-plan-check" }],
     log: [
+      { date: "2026-12-23", text: "A first working version is live, built from public data." },
       { date: "2026-12-22", text: "Idea added." }
     ]
   },
