@@ -2,7 +2,8 @@
 // Checks every Useful AI Lab repository against docs/lab-rules.md. Each finding names its rule number.
 // The repo list comes from projects.js (each project's github.com/dcreey/<repo> link) plus this repo.
 // It clones each repo (shallow, public, no token needed) and asks GitHub for each workflow's latest run on main.
-// Usage: node tools/audit-repos.js [--repo <name>] [--dir <clone folder>] [--local]
+// Usage: node tools/audit-repos.js [--repo <name>] [--dir <clone folder>] [--local] [--new <folder>[,<folder>...]]
+// --new audits local folders not yet on GitHub (a new project's repo, named after its folder and project slug); rule 11 is skipped.
 // --local audits each repo's local commits (cloned from the sibling folder whose origin is that repo) instead of GitHub's main:
 // the way to check changes before pushing them. Workflow runs still come from GitHub.
 // A failure exits 1. Warnings (a pinned tool has a newer release) don't fail the run. GH_TOKEN, if set, raises GitHub's rate limit.
@@ -21,6 +22,7 @@ const arg = (name) => { const i = process.argv.indexOf(name); return i >= 0 ? pr
 const ONLY = arg("--repo");
 const DIR = arg("--dir") || path.join(os.tmpdir(), "lab-audit");
 const LOCAL = process.argv.includes("--local");
+const NEW = arg("--new");
 function localClone(repo) {
   const parent = path.dirname(ROOT);
   const found = [];
@@ -43,6 +45,7 @@ function projects() {
   return ctx.window.PROJECTS;
 }
 function repoList() {
+  if (NEW) return NEW.split(",").map((f) => { const p = path.resolve(f.replace(/^~(?=\/)/, os.homedir())); const n = path.basename(p); return { repo: n, slug: n, name: `${n} (not published)`, path: p }; });
   const list = [{ repo: SITE_REPO, slug: null, name: "Useful AI Lab (site)" }];
   for (const p of projects()) {
     for (const l of p.links || []) {
@@ -95,7 +98,7 @@ async function audit(r) {
   const warn = (rule, msg) => out.push({ level: "warn", rule, msg });
   const dir = path.join(DIR, r.repo);
   fs.rmSync(dir, { recursive: true, force: true });
-  const src = LOCAL ? (r.repo === SITE_REPO ? ROOT : localClone(r.repo)) : null;
+  const src = r.path || (LOCAL ? (r.repo === SITE_REPO ? ROOT : localClone(r.repo)) : null);
   if (LOCAL && !src) throw new Error("no local clone found beside this repo");
   execFileSync("git", ["clone", "-q", "--depth", "1", src ? `file://${src}` : `https://github.com/${OWNER}/${r.repo}.git`, dir]);
   const files = execFileSync("git", ["-C", dir, "ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean);
@@ -250,6 +253,7 @@ async function audit(r) {
   }
 
   // 11: latest run of every workflow on main
+  if (r.path) { warn(11, "not on GitHub yet: no workflow runs to check"); return out; }
   try {
     const { workflows } = await gh(`/repos/${OWNER}/${r.repo}/actions/workflows?per_page=100`);
     // One request for the repo's recent runs on main (GitHub allows 60 an hour without a token), grouped by workflow
