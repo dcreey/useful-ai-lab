@@ -1,0 +1,28 @@
+# <Site name>
+
+> <One or two sentences: what the site does, for whom, from what data. The same words as the site's description and its project page on usefulailab.org.>
+
+<Site name> is part of the [Useful AI Lab](https://usefulailab.org): free and open source, no ads or tracking, and it publishes checked, sourced data instead of relying on AI to look things up. Anything a person types about themselves stays in their browser. Its page on the lab's site: https://usefulailab.org/projects/<slug>. Source: https://github.com/dcreey/<repo>
+
+## Pages
+
+- [<Main page>](<https://site.usefulailab.org>/): <what it shows, and the query parameters that pick a view, e.g. ?st=TX&area=...>
+- [<Another page>](<https://site.usefulailab.org>/<path>): <what it shows>
+
+## Data
+
+- [<file>](<https://site.usefulailab.org>/<path to data file>): <what it holds>. Source: <publisher, dataset, date>. Updated <how often, or by hand>.
+
+## Using it with an AI
+
+Every view has a "Copy for AI" button and Ask Claude / ChatGPT / Grok / Perplexity links, which carry what's on screen with its sources. Links to a view keep the search in the URL, so a link brings back the same view.
+
+## Keep in mind
+
+- <The caveats a reader must know: estimates, coverage, what the data can't tell you. Not legal, financial or medical advice where that applies.>
+
+## The lab
+
+- [Useful AI Lab](https://usefulailab.org): every project, its principles and costs
+- [Principles](https://usefulailab.org/principles)
+- [All lab sites, for AI tools](https://usefulailab.org/llms.txt)

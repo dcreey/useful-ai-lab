@@ -1,0 +1,8 @@
+# Template for a lab site's robots.txt (lab rule 23). Replace <Site name> and <https://site.usefulailab.org>,
+# then delete these first two comment lines.
+# <Site name>, part of the Useful AI Lab (https://usefulailab.org). Everyone is welcome to read and index this site,
+# including search engines and AI tools.
+User-agent: *
+Allow: /
+
+Sitemap: <https://site.usefulailab.org>/sitemap.xml
