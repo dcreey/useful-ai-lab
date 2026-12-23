@@ -232,7 +232,7 @@ window.PROJECTS = [
     name: "Who Owns My Building?",
     tagline: "Find the real owner behind your landlord's company, and how their buildings are kept.",
     description:
-      "Many rental buildings are owned through companies with names like \"123 Main Street LLC\", so tenants can't tell who their landlord really is or what else they own. This free website would trace a building's owner through public property and business records, group the buildings that share the same owners or addresses, and show complaints and code violations where cities publish them. New York City already has this in JustFix's Who Owns What; this would bring it to other cities, one at a time. It would build on the same approach as Who Owns It?, the lab's map of who owns local businesses, and use public records only.",
+      "Many rental buildings are owned through companies with names like \"123 Main Street LLC\", so tenants can't tell who their landlord really is or what else they own. This free website would trace a building's owner through public property and business records, group the buildings that share the same owners or addresses, and show complaints and code violations where cities publish them. The idea comes from Who Owns What, which the nonprofit JustFix built for New York City and shares as open source; this would bring it to other cities, one at a time. It would build on the same approach as Who Owns It?, the lab's map of who owns local businesses, and use public records only.",
     status: "idea",
     updated: "2026-12-22",
     platform: "Website (planned)",
@@ -243,6 +243,7 @@ window.PROJECTS = [
       summary: "Planned: code links owners through public records, AI helps write it, and people check every link before it's shown.",
       steps: [
         "Claude helps write the code that reads each city's property records and the state's business records.",
+        "It is modeled on JustFix's open-source Who Owns What. Any of its code we reuse keeps its license (GPL-3.0) and credits JustFix.",
         "Buildings are linked to the same owner only through shared names, addresses or officers in those records, and each link shows the record it came from.",
         "People check how owners are linked before a city goes live.",
         "It shows what the records say. It never guesses who owns a company when the records don't say."
