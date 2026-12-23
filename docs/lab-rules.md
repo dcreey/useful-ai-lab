@@ -44,6 +44,10 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 19. **Every repo has an agent file** (`CLAUDE.md`, or `AGENTS.md` where that's the convention) with the block below, copied exactly. The audit checks it matches this file; change the block here, then copy it to every repo.
 20. **Change one project's facts in one place.** Budgets, status and links live in `projects.js` (and each repo's `docs/costs.md`); the repo's README and the site page follow it.
 
+## Sites and apps
+
+21. **Every search, filter, selection and other user action is kept in the URL's query parameters**, so reload, back/forward and a shared link bring back the same view. This covers a site's pages and an app's web pages and deep links. Read the parameters on load, and update them as the person acts: `history.replaceState` while they type or drag (one history entry per view, not per keystroke), `history.pushState` when they move to a new view, such as opening a record. Leave defaults out, so links stay short. **Anything personal never goes in the URL:** what a person types about themselves (income, usage, copays, names, addresses, health details). URLs end up in browser history, server logs and shared links, so that stays in memory or on the device.
+
 ## The block for each repo's agent file
 
 <!-- lab-rules:start -->
@@ -55,5 +59,6 @@ This repository is part of the Useful AI Lab (usefulailab.org). The full rules, 
 - No secrets in the repo, ever. No private tooling blocks (such as `rtk-instructions`) in committed files.
 - Pin everything: actions by commit SHA with the version as a comment, containers by digest, dependencies in a lock file or `==`, tools a workflow installs by version, downloaded binaries by sha256.
 - Workflows: top-level `permissions:`, `persist-credentials: false` on checkout, values reach `run:` scripts through `env:`. Keep the Security workflow, CI and Dependabot green.
+- Every search, filter, selection and other user action is kept in the URL's query parameters (a site's pages, and an app's web pages and deep links), so reload, back/forward and shared links restore it. Never anything personal (income, usage, copays, names, addresses, health details).
 - Commit freely; push to main only when the owner says so (main is live).
 <!-- lab-rules:end -->
