@@ -47,6 +47,7 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 ## Sites and apps
 
 21. **Every search, filter, selection and other user action is kept in the URL's query parameters**, so reload, back/forward and a shared link bring back the same view. This covers a site's pages and an app's web pages and deep links. Read the parameters on load, and update them as the person acts: `history.replaceState` while they type or drag (one history entry per view, not per keystroke), `history.pushState` when they move to a new view, such as opening a record. Leave defaults out, so links stay short. **Anything personal never goes in the URL:** what a person types about themselves (income, usage, copays, names, addresses, health details). URLs end up in browser history, server logs and shared links, so that stays in memory or on the device.
+22. **Where it makes sense, every search result, record or page view has buttons to hand its data to the person's AI**, so they can take everything relevant on screen to the AI chat they choose. A "Copy for AI" button copies the view's data with its sources, dates, caveats and a suggested question, capped in size. "Ask Claude / ChatGPT / Grok / Perplexity" links open that chat with a prompt, using the link formats in the site's `render.js` (`AI_CHATS`). A big view is summarized or capped, not copied whole. The site itself sends nothing anywhere. **Personal inputs are included only when the person chooses**, and never go in a link or URL (rule 21).
 
 ## The block for each repo's agent file
 
@@ -60,5 +61,6 @@ This repository is part of the Useful AI Lab (usefulailab.org). The full rules, 
 - Pin everything: actions by commit SHA with the version as a comment, containers by digest, dependencies in a lock file or `==`, tools a workflow installs by version, downloaded binaries by sha256.
 - Workflows: top-level `permissions:`, `persist-credentials: false` on checkout, values reach `run:` scripts through `env:`. Keep the Security workflow, CI and Dependabot green.
 - Every search, filter, selection and other user action is kept in the URL's query parameters (a site's pages, and an app's web pages and deep links), so reload, back/forward and shared links restore it. Never anything personal (income, usage, copays, names, addresses, health details).
+- Where it makes sense, every search result, record or page view has a "Copy for AI" button and Ask Claude / ChatGPT / Grok / Perplexity links, so a person can take what's on screen to their own AI. The site sends nothing itself; personal inputs only by the person's choice, never in a link.
 - Commit freely; push to main only when the owner says so (main is live).
 <!-- lab-rules:end -->
