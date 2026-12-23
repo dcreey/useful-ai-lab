@@ -277,7 +277,23 @@ window.PROJECTS = [
     updated: "2026-12-22",
     platform: "Website (planned)",
     principles: ["free", "open-source", "no-server", "public-data"],
-    cost: { tier: "free", note: "Public records turned into data files and served as a simple website. Nothing to run." },
+    cost: { tier: "low", note: "Public records turned into data files, stored online and served through a free content network for a few dollars a month. No server to run." },
+    needsFunding: "Adding the 50 largest US cities and one year of running costs: about $150. People checking each city's links before it goes live is also needed and isn't included.",
+    budget: {
+      title: "Estimated cost, first year",
+      items: [
+        { label: "Monthly update for the 50 largest cities (a cloud computer for a few hours)", month: 1 },
+        { label: "Storing the site and its data", month: 1 },
+        { label: "Refreshing the content network after each update", month: 1 },
+        { label: "Serving visitors (about 50,000 visits a month, free content network)", month: 0 },
+        { label: "First full run for the 50 largest cities", once: 5 },
+        { label: "AI coding help while building the rest (Claude Pro plan, 3 months)", once: 60 }
+      ],
+      margin: 25,
+      goal: 150,
+      goalNote: "for one year (rounded up)",
+      note: "Doesn't include anyone's time. Sized from the working Philadelphia version (206 MB of data for 1.6 million people), scaled to the 50 largest cities: about 7 GB, refreshed monthly. More visitors barely change the cost: the content network is free."
+    },
     needsDeveloper: "Someone to take this on and build it: pick a first city, gather its property and business records, and link owners together.",
     method: {
       summary: "Planned: code links owners through public records, AI helps write it, and people check every link before it's shown.",
