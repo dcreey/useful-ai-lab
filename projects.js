@@ -292,7 +292,7 @@ window.PROJECTS = [
       margin: 25,
       goal: 150,
       goalNote: "for one year (rounded up)",
-      note: "Doesn't include anyone's time. Sized from the working Philadelphia version (206 MB of data for 1.6 million people), scaled to the 50 largest cities: about 7 GB, refreshed monthly. More visitors barely change the cost: the content network is free."
+      note: "Doesn't include anyone's time. Sized from the working versions for Philadelphia, Cleveland and Chicago (408 MB of data for 337,000 buildings), scaled to the 50 largest cities: about 4.5 GB, refreshed monthly. More visitors barely change the cost: the content network is free."
     },
     needsDeveloper: "Someone to take this on and build it: pick a first city, gather its property and business records, and link owners together.",
     method: {
