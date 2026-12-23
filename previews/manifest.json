@@ -7,6 +7,10 @@
   "heading": "BananaBucks",
   "text": "Ein Reisebudget, das Sie mit Freunden teilen, in jeder Währung."
  },
+ "de/benefits-finder.png": {
+  "heading": "Benefits Finder",
+  "text": "Finden Sie die staatlichen Leistungen und Steuergutschriften, die Ihnen zustehen, privat auf Ihrem Telefon."
+ },
  "de/bill-checker.png": {
   "heading": "Bill Checker",
   "text": "Prüfen Sie eine Arztrechnung auf Fehler und überhöhte Beträge, bevor Sie sie bezahlen."
@@ -14,6 +18,10 @@
  "de/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "Sehen Sie, was Ihre Kreditkarten wirklich bieten und wann sich jedes Guthaben erneuert, direkt von den Seiten der Herausgeber."
+ },
+ "de/drug-price-check.png": {
+  "heading": "Drug Price Check",
+  "text": "Sehen Sie, was ein verschreibungspflichtiges Medikament kosten sollte und ob Ihre Zuzahlung höher ist als der Barpreis."
  },
  "de/el-pie.png": {
   "heading": "El Pie",
@@ -51,6 +59,10 @@
   "heading": "BananaBucks",
   "text": "A trip budget you share with friends, in any currency."
  },
+ "en/benefits-finder.png": {
+  "heading": "Benefits Finder",
+  "text": "Find the public benefits and tax credits you qualify for, privately, on your phone."
+ },
  "en/bill-checker.png": {
   "heading": "Bill Checker",
   "text": "Check a medical bill for mistakes and overcharges before you pay it."
@@ -58,6 +70,10 @@
  "en/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages."
+ },
+ "en/drug-price-check.png": {
+  "heading": "Drug Price Check",
+  "text": "See what a prescription should cost, and whether your copay is more than paying cash."
  },
  "en/el-pie.png": {
   "heading": "El Pie",
@@ -95,6 +111,10 @@
   "heading": "BananaBucks",
   "text": "Un presupuesto de viaje que comparte con sus amigos, en cualquier moneda."
  },
+ "es/benefits-finder.png": {
+  "heading": "Benefits Finder",
+  "text": "Encuentra los beneficios públicos y créditos fiscales para los que calificas, en privado, en tu teléfono."
+ },
  "es/bill-checker.png": {
   "heading": "Bill Checker",
   "text": "Revisa una factura médica en busca de errores y cobros excesivos antes de pagarla."
@@ -102,6 +122,10 @@
  "es/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "Vea lo que sus tarjetas de crédito le dan de verdad, y cuándo se renueva cada crédito, según las propias páginas de los emisores."
+ },
+ "es/drug-price-check.png": {
+  "heading": "Drug Price Check",
+  "text": "Mira cuánto debería costar un medicamento recetado, y si tu copago es más caro que pagar en efectivo."
  },
  "es/el-pie.png": {
   "heading": "El Pie",
@@ -139,6 +163,10 @@
   "heading": "BananaBucks",
   "text": "Un budget de voyage partagé entre amis, dans n'importe quelle devise."
  },
+ "fr/benefits-finder.png": {
+  "heading": "Benefits Finder",
+  "text": "Trouvez les aides publiques et crédits d'impôt auxquels vous avez droit, en toute confidentialité, sur votre téléphone."
+ },
  "fr/bill-checker.png": {
   "heading": "Bill Checker",
   "text": "Vérifiez une facture médicale pour repérer erreurs et surfacturations avant de la payer."
@@ -146,6 +174,10 @@
  "fr/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "Voyez ce que vos cartes de crédit vous offrent vraiment, et quand chaque crédit se renouvelle, d'après les pages des émetteurs eux-mêmes."
+ },
+ "fr/drug-price-check.png": {
+  "heading": "Drug Price Check",
+  "text": "Découvrez ce que devrait coûter un médicament sur ordonnance, et si votre reste à charge dépasse le prix payé comptant."
  },
  "fr/el-pie.png": {
   "heading": "El Pie",

@@ -147,6 +147,86 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "drug-price-check",
+    areas: ["healthcare", "money"],
+    name: "Drug Price Check",
+    tagline: "See what a prescription should cost, and whether your copay is more than paying cash.",
+    description:
+      "People often pay more for a prescription with their insurance than they would paying cash, and never know it. This free website would show what a drug should cost, from public prices: what pharmacies pay for it (Medicaid's weekly survey of pharmacy costs), what Medicare drug plans pay for it, and what a low-markup pharmacy like Cost Plus Drugs charges. You type in the copay your pharmacy quoted, and it tells you whether paying cash would be cheaper and where. Your own plan's prices aren't public, so you enter them yourself. Insurers are due to start publishing their drug prices in December 2027, and the site would add them when they do. It works best for generic drugs; for brand-name drugs the real price is hidden by rebates, and the site says so.",
+    status: "idea",
+    updated: "2026-12-22",
+    platform: "Website (planned)",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "Public price lists turned into data files and refreshed by a free scheduled job. What you type stays in your browser." },
+    needsDeveloper: "Someone to take this on and build it: turn the public drug price lists into simple data files and build the comparison.",
+    method: {
+      summary: "Planned: code turns public price lists into data files, AI helps write it, and a pharmacist checks the comparisons.",
+      steps: [
+        "Claude helps write the code that reads Medicaid's pharmacy cost survey and Medicare's drug plan prices, and matches drugs by name, strength and form.",
+        "Every price shows where it came from and how old it is.",
+        "A pharmacist reviews how drugs are matched and how cash prices are worked out before release.",
+        "The copay you enter never leaves your browser. The site compares prices; it never tells you to stop taking a drug or to switch."
+      ]
+    },
+    next: "",
+    goals: [
+      "Show what pharmacies pay for common generic drugs, updated every week.",
+      "Compare a copay you enter with the cash price at low-markup pharmacies.",
+      "Show what your Medicare drug plan pays, for people on Medicare.",
+      "Add insurers' published drug prices when they're required, from December 2027."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Drug%20Price%20Check", text: "Tell us a little about yourself and what you'd build first." },
+      { label: "Share a price you paid", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us a drug where your copay was more than the cash price, so we can test against it." },
+      { label: "Pass it on", text: "Share it with pharmacists who could check how prices are compared." }
+    ],
+    links: [],
+    log: [
+      { date: "2026-12-22", text: "Idea added." }
+    ]
+  },
+  {
+    slug: "benefits-finder",
+    areas: ["money"],
+    name: "Benefits Finder",
+    tagline: "Find the public benefits and tax credits you qualify for, privately, on your phone.",
+    description:
+      "Many people who qualify for public benefits never claim them, often because they don't know they qualify: food assistance (SNAP), Medicaid, health insurance subsidies, tax credits like the Earned Income Tax Credit, help with heating bills. This free app would ask a few questions about your household and show what you likely qualify for, roughly how much it's worth, and how to apply. The eligibility rules would come from PolicyEngine, a nonprofit's open-source model of US tax and benefit rules for every state, so they're kept up to date by people who track the law. The goal is to work everywhere in the US and keep your answers private, on your phone. MyFriendBen, an open-source screener that also uses PolicyEngine, already does this on the web in a few states.",
+    status: "idea",
+    updated: "2026-12-22",
+    platform: "iPhone (planned)",
+    principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
+    cost: { tier: "free", note: "The rules come from PolicyEngine's open-source model. Your answers stay on the phone. Nothing to run." },
+    needsDeveloper: "Someone to take this on and build it: run PolicyEngine's rules on the phone, design a short set of questions, and link each benefit to how to apply.",
+    method: {
+      summary: "Planned: PolicyEngine's open-source rules decide eligibility, AI helps build the app, and no AI decides what you qualify for.",
+      steps: [
+        "Eligibility and amounts come from PolicyEngine's open-source rules, not from AI.",
+        "Claude helps write the app and the plain-language explanation of each benefit, linked to the official program page.",
+        "Results are estimates. The app shows how each one was worked out and points to the official application.",
+        "Benefits counselors review the questions and explanations before release."
+      ]
+    },
+    next: "",
+    goals: [
+      "Run PolicyEngine's rules on the phone so answers never leave it, or explain clearly what is sent if that isn't possible.",
+      "Ask as few questions as possible, in plain words.",
+      "Show what each benefit is worth and link to the official way to apply.",
+      "Start in English and Spanish."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Benefits%20Finder", text: "Tell us a little about yourself and what you'd build first." },
+      { label: "Pass it on", text: "Share it with benefits counselors and community groups who could review the questions." }
+    ],
+    links: [
+      { label: "PolicyEngine (the rules it would use)", url: "https://policyengine.org" },
+      { label: "MyFriendBen (an open-source screener on PolicyEngine)", url: "https://www.myfriendben.org" }
+    ],
+    log: [
+      { date: "2026-12-22", text: "Idea added." }
+    ]
+  },
+  {
     slug: "who-owns-my-building",
     areas: ["money"],
     name: "Who Owns My Building?",
