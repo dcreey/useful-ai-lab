@@ -72,13 +72,14 @@ window.PROJECTS = [
   {
     slug: "green-card-helper",
     areas: ["immigration"],
-    name: "Green Card Helper",
+    name: "Green Card Reminders",
     tagline: "Reminders and plain-language help for green card holders to stay on the right side of the rules.",
     description:
       "Green card holders have rules most people only learn by accident: report a new address to the government within 10 days of moving, renew the card on time, file to remove conditions before a 2-year card runs out, and watch how long they spend abroad. This free app would remind people at the right moment, explain each step in plain words, and link to the official forms. Everything stays on the phone: no account, no server, nothing sent anywhere. It explains the rules but is not legal advice, and points to free legal help when a situation is complicated.",
-    status: "idea",
-    updated: "2026-12-16",
-    platform: "iPhone (planned)",
+    status: "building",
+    statusNote: "First build in testing on TestFlight",
+    updated: "2026-12-23",
+    platform: "iPhone (in testing)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Reminders and records stay on the phone. Nothing to run." },
     method: {
@@ -101,7 +102,7 @@ window.PROJECTS = [
       { label: "Share what was confusing", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "If you have a green card, tell us which rules caught you out." },
       { label: "Pass it on", text: "Share it with immigration lawyers and legal aid groups who could review the rules." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/green-card-helper" }],
     log: [
       { date: "2026-12-16", text: "Idea added." }
     ]
@@ -113,9 +114,10 @@ window.PROJECTS = [
     tagline: "Check a medical bill for mistakes and overcharges before you pay it.",
     description:
       "Medical bills are full of codes most people can't read, and mistakes are common: the same charge listed twice, a service you never got, a price far above what the hospital publishes. This free app would read a photo of your bill or your insurer's explanation of benefits on your phone, explain each line in plain words, and flag what looks wrong. Where Medical Cost Map has prices for that hospital, it would compare each charge to what insurers typically pay and the hospital's own cash price. Then it would help you ask for an itemized bill or write a dispute letter. Other bill apps exist, but they're closed and charge for the letters; this one would be free and open, and your bill would never leave your phone.",
-    status: "idea",
-    updated: "2026-12-22",
-    platform: "iPhone (planned)",
+    status: "building",
+    statusNote: "First build in testing on TestFlight",
+    updated: "2026-12-23",
+    platform: "iPhone (in testing)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "Reading the bill happens on the phone, and prices come from Medical Cost Map's public data files. Nothing to run." },
     method: {
@@ -141,7 +143,7 @@ window.PROJECTS = [
       { label: "Share a billing mistake", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us what went wrong on a bill you got (leave out personal details), so the app checks for it." },
       { label: "Pass it on", text: "Share it with medical billing advocates and patient groups who could review the checks." }
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/bill-checker" }],
     log: [
       { date: "2026-12-22", text: "Idea added." }
     ]
@@ -193,9 +195,10 @@ window.PROJECTS = [
     tagline: "Find the public benefits and tax credits you qualify for, privately, on your phone.",
     description:
       "Many people who qualify for public benefits never claim them, often because they don't know they qualify: food assistance (SNAP), Medicaid, health insurance subsidies, tax credits like the Earned Income Tax Credit, help with heating bills. This free app would ask a few questions about your household and show what you likely qualify for, roughly how much it's worth, and how to apply. The eligibility rules would come from PolicyEngine, a nonprofit's open-source model of US tax and benefit rules for every state, so they're kept up to date by people who track the law. The goal is to work everywhere in the US and keep your answers private, on your phone. MyFriendBen, an open-source screener that also uses PolicyEngine, already does this on the web in a few states.",
-    status: "idea",
-    updated: "2026-12-22",
-    platform: "iPhone (planned)",
+    status: "building",
+    statusNote: "First build in testing on TestFlight",
+    updated: "2026-12-23",
+    platform: "iPhone (in testing)",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
     cost: { tier: "free", note: "The rules come from PolicyEngine's open-source model. Your answers stay on the phone. Nothing to run." },
     method: {
@@ -219,6 +222,7 @@ window.PROJECTS = [
       { label: "Pass it on", text: "Share it with benefits counselors and community groups who could review the questions." }
     ],
     links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/benefits-finder" },
       { label: "PolicyEngine (the rules it would use)", url: "https://policyengine.org" },
       { label: "MyFriendBen (an open-source screener on PolicyEngine)", url: "https://www.myfriendben.org" }
     ],
