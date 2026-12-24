@@ -77,7 +77,7 @@ window.PROJECTS = [
     name: "gcost",
     tagline: "See what a Google Cloud Storage command will cost before you run it.",
     description:
-      "Cloud storage looks free and isn't: every file written, read or listed is billed, and some storage classes charge many times more per file and keep billing for a year after you delete it. One backup of 70,000 photos cost this lab $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud. Before a command runs, it counts what the command will do (files written and read, listing requests, data sent out, minimum storage charges), prices each line from Google's published price list, and shows the bill. You confirm it, or set a limit it won't go over. It is built especially for AI agents, which run these commands without seeing the cost: they get the estimate as data, and a one-line setting makes every storage command an agent runs go through it first.",
+      "Cloud storage looks free and isn't: every file written, read or listed is billed, and some storage classes charge many times more per file and keep billing for a year after you delete it. One backup to an Archive-class bucket was billed for about 690,000 write requests, $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud. Before a command runs, it counts what the command will do (files written and read, listing requests, data sent out, minimum storage charges), prices each line from Google's published price list, and shows the bill. You confirm it, or set a limit it won't go over. It is built especially for AI agents, which run these commands without seeing the cost: they get the estimate as data, and a one-line setting makes every storage command an agent runs go through it first.",
     status: "building",
     updated: "2026-12-24",
     platform: "Command line",
@@ -104,7 +104,8 @@ window.PROJECTS = [
       { label: "Share a surprise bill", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about a cloud command that cost more than you expected, so the tool catches it." },
       { label: "Pass it on", text: "Share it with developers and people who build AI agents." }
     ],
-    links: [],
+    tryIt: "https://github.com/dcreey/gcost",
+    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/gcost" }],
     log: [
       { date: "2026-12-24", text: "Idea added after a $34 surprise bill. Work started." }
     ]
