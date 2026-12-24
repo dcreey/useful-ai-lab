@@ -1,0 +1,35 @@
+name: 'Refreshes'
+
+# Lab rule 35: reads every lab repo's refresh.yml (node tools/refreshes.mjs), opens an issue here for each manual
+# refresh coming due, closes it once the work shows up in the repo, and keeps the "Refresh calendar" issue current.
+# Every Monday, and when the tracker changes. Fails (which emails the owner) when an item is more than 30 days overdue.
+on:
+  schedule:
+    - cron: '17 8 * * 1'
+  push:
+    branches: ['main']
+    paths: ['tools/refreshes.mjs', 'refresh.yml', '.github/workflows/refreshes.yml']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: 'refreshes'
+  cancel-in-progress: false
+
+jobs:
+  refreshes:
+    name: 'Manual refreshes coming due'
+    runs-on: 'ubuntu-latest'
+    timeout-minutes: 15
+    permissions:
+      contents: 'read'
+      issues: 'write'
+    steps:
+      - uses: 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' # v7.0.1
+        with:
+          persist-credentials: false
+      - name: 'Read every repo''s refresh.yml and update the refresh issues'
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        run: 'node tools/refreshes.mjs --issues --dir "$RUNNER_TEMP/lab-refresh"'

@@ -72,6 +72,32 @@ Cloud storage looks free and isn't. Every write, read, list and early delete is 
 
 34. **Nobody can rewrite or delete the default branch's history, not even the owner.** Every repo has a ruleset named `Protect history` on the default branch (`~DEFAULT_BRANCH`), active, with two rules: block force pushes (`non_fast_forward`) and block deletion (`deletion`), and **no bypass list**. It requires nothing else: pull requests, reviews and checks belong to the `Default` ruleset, which the owner can bypass. A mistake on main is fixed with a new commit (`git revert`), never by rewriting history. A secret pushed by mistake is revoked at its source first; removing it from history needs the owner to turn this ruleset off on purpose, rewrite, and turn it back on.
 
+## Manual refreshes
+
+35. **Every recurring task that isn't fully automatic is listed in the repo's `refresh.yml`, or it doesn't exist.** That covers data a script can't fetch (a site that blocks scripts, a PDF that changes form), yearly figures (poverty guidelines, tax amounts), app builds that expire, renewals and reviews. `node tools/refreshes.mjs` in this repo reads every repo's file every week, opens a GitHub issue here for each item coming due (label `refresh`, assigned to the owner, with the steps and the agent prompt), closes it once the work shows up, and keeps a pinned "Refresh calendar" issue. Lab-wide items (renewals, tokens, the monthly cost review) live in this repo's own `refresh.yml`. The format:
+
+```yaml
+- id: maine-standard-offer             # unique in the repo, kebab-case
+  what: Read Maine's standard offer rates for each utility
+  why_manual: www.maine.gov blocks scripts, so the rates are read by hand
+  schedule: { months: [1, 7], day: 5 } # or { monthly: 3 } (day of month), { yearly: "10-15" },
+                                       # { every_days: 80 }, or { once: "2027-03-01" }
+  lead_days: 10                        # open the reminder this many days early (default 14)
+  who: agent                           # agent (an AI agent can do it from agent_prompt), owner, or owner+agent
+  agent_prompt: "In ~/dev/power-plan-check, update Maine's standard offer from the PUC's published rates, run npm test, and commit."
+  steps: ["Open the PUC's standard offer page", "Update data/states/me.json", "npm test"]   # optional
+  done_when: { path: data/states/me.json }   # when it was last done, read from the repo itself:
+                                       #   { path }           the last commit that changed this path
+                                       #   { path, match }    the last commit whose diff in path matches this regex
+                                       #   { path, field }    a date in this JSON file (dotted field name)
+                                       #   { issue: closed }  the last refresh issue for it was closed
+  est_time: 20m
+  est_cost: $0                         # money, per rule 27; say if it needs the owner's approval
+  confirm: "..."                       # optional: a date or fact still to be checked
+```
+
+The last-done date always comes from the repo or the closed issue, never typed in by hand, so finishing the work is enough to clear the reminder. An item more than 30 days overdue fails the weekly run.
+
 ## Shared code (the kit)
 
 Code every site needs lives once, in this repo's `kit/`, rather than being rewritten in each repo:
