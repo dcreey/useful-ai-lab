@@ -68,6 +68,10 @@ Cloud storage looks free and isn't. Every write, read, list and early delete is 
 32. **Visitors never read from cloud storage directly.** Sites are served through Cloudflare's free cache with long cache times, so a visitor costs the lab nothing. Large data downloads go through the same cache or a free host (GitHub releases), never a bucket that bills egress.
 33. **Every project has a budget, and costs are checked.** Each cloud project has its own budget alert at a few dollars (50%, 90%, 100%), billing data is exported so costs are visible by service the next day, and the owner reviews costs monthly. Unused projects, buckets and services are deleted. An agent that sees an unexpected cost stops the work that might cause it and tells the owner.
 
+## Repository settings
+
+34. **Nobody can rewrite or delete the default branch's history, not even the owner.** Every repo has a ruleset named `Protect history` on the default branch (`~DEFAULT_BRANCH`), active, with two rules: block force pushes (`non_fast_forward`) and block deletion (`deletion`), and **no bypass list**. It requires nothing else: pull requests, reviews and checks belong to the `Default` ruleset, which the owner can bypass. A mistake on main is fixed with a new commit (`git revert`), never by rewriting history. A secret pushed by mistake is revoked at its source first; removing it from history needs the owner to turn this ruleset off on purpose, rewrite, and turn it back on.
+
 ## Shared code (the kit)
 
 Code every site needs lives once, in this repo's `kit/`, rather than being rewritten in each repo:
