@@ -1,0 +1,86 @@
+# Lab-wide manual refreshes (lab rule 35): renewals, tokens, reviews. Each project's own items live in its repo's
+# refresh.yml. Read weekly by tools/refreshes.mjs.
+
+- id: monthly-cost-review
+  what: "Review last month's cloud costs by service in every project (rule 33)"
+  why_manual: "Rule 33: the owner reviews costs monthly from the billing export and budget alerts; only the owner has billing access"
+  schedule: { monthly: 3 }
+  lead_days: 2
+  who: owner
+  agent_prompt: "Help the owner review last month's cloud costs: from the billing export the owner shares (no cloud commands, nothing that lists buckets), list each project's cost by service, compare with docs/costs.md in healthcare-map and pe-tracker and the budgets in projects.js, and flag anything unexpected, unused projects, buckets or services to delete, and budget alerts that are missing. Change nothing in the cloud."
+  steps:
+    - "Open the billing report for each project (by service, last month)"
+    - "Compare with each project's docs/costs.md"
+    - "Check every project still has its budget alert (50%, 90%, 100%)"
+    - "Delete unused projects, buckets and services"
+  done_when: { issue: closed }
+  est_time: 20m
+  est_cost: $0
+
+- id: github-token-expiry
+  what: "Renew the lab's GitHub token (keychain: ai-lab-github-token) before it expires"
+  why_manual: "Only the owner can create a token; GitHub reports this one expires 2027-01-05 15:50 UTC"
+  schedule: { once: "2027-01-05" }
+  lead_days: 14
+  who: owner
+  agent_prompt: "Remind the owner to create a new fine-grained GitHub token with the scopes the lab's tools need and replace the keychain item ai-lab-github-token. Never print, commit or store the token anywhere else. Afterwards, change this item's once date in refresh.yml to the new token's expiry and commit; don't push."
+  done_when: { issue: closed }
+  est_time: 15m
+  est_cost: $0
+
+- id: domain-renewal
+  what: Renew usefulailab.org at Porkbun
+  why_manual: "Payment and the registrar account are the owner's; the registry shows it expiring 2027-12-16"
+  schedule: { once: "2027-12-16" }
+  lead_days: 30
+  who: owner
+  agent_prompt: "Remind the owner to check that usefulailab.org renews at Porkbun (auto-renew on, payment current) before December 16. Check the new expiry with whois afterwards, change this item's once date in refresh.yml to it, and commit; don't push. Don't touch DNS or the DS record."
+  done_when: { issue: closed }
+  est_time: 10m
+  est_cost: "the registrar's yearly .org fee (owner pays)"
+
+- id: apple-developer-renewal
+  what: Renew the Apple Developer Program membership
+  why_manual: "A yearly payment from the owner's Apple account; if it lapses, the apps leave the App Store and TestFlight stops"
+  schedule: { yearly: "04-01" }
+  lead_days: 30
+  who: owner
+  agent_prompt: "Remind the owner to check the Apple Developer membership's renewal date and auto-renew in their Apple Developer account, then correct this item's yearly date in refresh.yml to the real renewal date and commit; don't push."
+  done_when: { issue: closed }
+  est_time: 10m
+  est_cost: "Apple's yearly membership fee (owner pays)"
+  confirm: "The renewal date wasn't found in any repo; April 1 is a placeholder until the owner reads the real date"
+
+- id: app-store-connect-key
+  what: "Review the App Store Connect API key used by the release_testflight.sh scripts"
+  why_manual: "The key lives only on the owner's Mac and in App Store Connect; revoking or rotating it is the owner's"
+  schedule: { yearly: "12-01" }
+  lead_days: 14
+  who: owner
+  agent_prompt: "Remind the owner to open App Store Connect, Users and Access, Integrations, check the lab's API key is still active and still needed, and revoke unused keys. Never print or commit the key, its ID or the issuer ID."
+  done_when: { issue: closed }
+  est_time: 10m
+  est_cost: $0
+  confirm: "Apple's API keys don't expire on a date as far as found; check whether this key has an expiry or should be rotated yearly"
+
+- id: cloudflare-settings-review
+  what: "Check Cloudflare and Porkbun settings against the CLAUDE.md table (DNS, TLS, HSTS, cache, bots, DNSSEC, email)"
+  why_manual: "These settings live in the Cloudflare dashboard and at Porkbun, not in code"
+  schedule: { yearly: "12-17" }
+  lead_days: 21
+  who: owner+agent
+  agent_prompt: "In ~/dev/ai-website, walk the owner through the 'Domain and Cloudflare' table in CLAUDE.md row by row in the Cloudflare dashboard and at Porkbun; check the public parts yourself with dig and curl (DNS records, DNSSEC, HSTS header, www redirect, email records). Update the table and its 'As set on' date where anything changed, and commit; don't push. Change no setting yourself."
+  done_when: { path: CLAUDE.md, match: 'As set on' }
+  est_time: 45m
+  est_cost: $0
+
+- id: check-with-ai-links
+  what: "Test the \"Check it with AI\" links (Claude, ChatGPT, Grok, Perplexity) still fill in the prompt"
+  why_manual: "Each service's link format can change without notice; only opening them shows whether the prompt arrives"
+  schedule: { months: [6, 12], day: 15 }
+  lead_days: 14
+  who: agent
+  agent_prompt: "In ~/dev/ai-website, open a project page's 'Check it with AI' buttons and the principles page's (local build, sh build.sh) and check each service (AI_CHATS in render.js) fills in the prompt. Change or drop a service that no longer does, update the sentence in CLAUDE.md saying when the link formats were tested, run the tests, and commit. Don't push."
+  done_when: { path: CLAUDE.md, match: 'link formats were tested' }
+  est_time: 30m
+  est_cost: $0
