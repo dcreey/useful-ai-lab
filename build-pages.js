@@ -167,6 +167,15 @@ function write(file, html) {
 }
 
 const sitemap = [];
+// <lastmod> for the sitemap: a project's "updated" date; a site page's last commit date (the homepage also counts
+// the newest project), falling back to the newest project date where git history isn't available.
+const newestProject = PROJECTS.map((p) => p.updated || "").sort().pop() || new Date().toISOString().slice(0, 10);
+const pageDate = (file) => {
+  let d = "";
+  try { d = require("child_process").execSync(`git log -1 --format=%cs -- "${file}"`, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch (e) {}
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return newestProject;
+  return file === "index.html" && newestProject > d ? newestProject : d;
+};
 for (const lang of LANGS) {
   const L = Object.assign({}, lang, { dict: dictFor(lang.code), base: lang.code === "en" ? "" : "/" + lang.code });
   const dir = "dist" + L.base;
@@ -197,7 +206,7 @@ for (const lang of LANGS) {
       html = html.replace("<!--audit-->", R.auditHtml(prompt, R.t("Hold us to these. Ask an AI to read the code of this site and every project, and check each principle."), "h2"));
     }
     write(`${dir}/${file}`, addShareTags(addLanguages(html, L, path), L, path, sitePreview));
-    sitemap.push(urlFor(L, path));
+    sitemap.push([urlFor(L, path), pageDate(file)]);
   }
 
   // One page per project.
@@ -252,13 +261,13 @@ ${style}
     const detail = R.detailHtml(p, SITE).replace(/<h2 id="dTitle">([\s\S]*?)<\/h2>/, '<h1 id="dTitle">$1</h1>');
     const img = preview(L, p.slug, p.name, desc);
     write(`${dir}${path}.html`, addShareTags(addLanguages(html.replace("<!--detail-->", detail), L, path), L, path, img));
-    sitemap.push(urlFor(L, path));
+    sitemap.push([urlFor(L, path), p.updated || newestProject]);
   }
 }
 
 fs.writeFileSync("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}
+${sitemap.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}
 </urlset>
 `);
 
