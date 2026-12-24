@@ -31,6 +31,10 @@
   "heading": "Exnay: Opt Out Kit",
   "text": "Holen Sie Ihre persönlichen Daten bei Datenhändlern heraus, direkt vom Telefon."
  },
+ "de/gcost.png": {
+  "heading": "gcost",
+  "text": "Sehen Sie, was ein Google-Cloud-Storage-Befehl kostet, bevor Sie ihn ausführen."
+ },
  "de/green-card-helper.png": {
   "heading": "Green Card Reminders",
   "text": "Erinnerungen und Hilfe in einfacher Sprache, damit Green-Card-Inhaber die Regeln einhalten."
@@ -86,6 +90,10 @@
  "en/exnay.png": {
   "heading": "Exnay: Opt Out Kit",
   "text": "Get your personal data out of data brokers, from your phone."
+ },
+ "en/gcost.png": {
+  "heading": "gcost",
+  "text": "See what a Google Cloud Storage command will cost before you run it."
  },
  "en/green-card-helper.png": {
   "heading": "Green Card Reminders",
@@ -143,6 +151,10 @@
   "heading": "Exnay: Opt Out Kit",
   "text": "Saque sus datos personales de los corredores de datos, desde su teléfono."
  },
+ "es/gcost.png": {
+  "heading": "gcost",
+  "text": "Mira cuánto costará un comando de Google Cloud Storage antes de ejecutarlo."
+ },
  "es/green-card-helper.png": {
   "heading": "Green Card Reminders",
   "text": "Recordatorios y ayuda en lenguaje sencillo para que los residentes permanentes cumplan las reglas."
@@ -198,6 +210,10 @@
  "fr/exnay.png": {
   "heading": "Exnay: Opt Out Kit",
   "text": "Retirez vos données personnelles des courtiers en données, depuis votre téléphone."
+ },
+ "fr/gcost.png": {
+  "heading": "gcost",
+  "text": "Voyez combien coûtera une commande Google Cloud Storage avant de la lancer."
  },
  "fr/green-card-helper.png": {
   "heading": "Green Card Reminders",

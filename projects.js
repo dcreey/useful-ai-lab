@@ -65,10 +65,50 @@ window.AREAS = {
   privacy: "Privacy",
   legal: "Law and courts",
   learning: "Learning",
-  money: "Money"
+  money: "Money",
+  developer: "Developer tools",
+  ai: "AI tools"
 };
 
 window.PROJECTS = [
+  {
+    slug: "gcost",
+    areas: ["developer", "ai"],
+    name: "gcost",
+    tagline: "See what a Google Cloud Storage command will cost before you run it.",
+    description:
+      "Cloud storage looks free and isn't: every file written, read or listed is billed, and some storage classes charge many times more per file and keep billing for a year after you delete it. One backup of 70,000 photos cost this lab $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud. Before a command runs, it counts what the command will do (files written and read, listing requests, data sent out, minimum storage charges), prices each line from Google's published price list, and shows the bill. You confirm it, or set a limit it won't go over. It is built especially for AI agents, which run these commands without seeing the cost: they get the estimate as data, and a one-line setting makes every storage command an agent runs go through it first.",
+    status: "building",
+    updated: "2026-12-24",
+    platform: "Command line",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "Prices come from Google's free price list, refreshed weekly by a free GitHub job. It sends nothing about you or your files anywhere." },
+    method: {
+      summary: "AI researches Google's billing rules and writes the code; real test runs check its counts against Google's own records.",
+      steps: [
+        "Prices are never typed in: a script reads every price and its unit from Google's official price list, and a weekly job opens a change when one moves.",
+        "AI reads Google's documentation and writes down which charges each command causes, with a link to the page each rule came from.",
+        "Small test runs check the tool's counts against Google's own count of requests, for each version of gcloud.",
+        "People check the rules and approve any test that costs money; no AI service is used while the tool runs."
+      ]
+    },
+    next: "A first version that estimates uploads, downloads, listing and deletes.",
+    goals: [
+      "Estimate every costly storage command before it runs: uploads, downloads, syncs, listing, deletes and storage class changes.",
+      "Stop a command that would cost more than a limit you set.",
+      "Let AI agents check the cost of a command before running it, through a hook and a small built-in tool.",
+      "Keep prices current automatically, at no cost to run.",
+      "Add BigQuery queries and cloud machines next."
+    ],
+    support: [
+      { label: "Share a surprise bill", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about a cloud command that cost more than you expected, so the tool catches it." },
+      { label: "Pass it on", text: "Share it with developers and people who build AI agents." }
+    ],
+    links: [],
+    log: [
+      { date: "2026-12-24", text: "Idea added after a $34 surprise bill. Work started." }
+    ]
+  },
   {
     slug: "green-card-helper",
     areas: ["immigration"],

@@ -18,6 +18,7 @@ Every tool is open source, free and ad-free, runs on your own device wherever po
 - [Power Plan Check](https://usefulailab.org/projects/power-plan-check): see what an electricity plan will really cost at your usage, whether to switch, and what else you can change. [Live](https://power-plans.usefulailab.org)
 - [Card Benefits](https://usefulailab.org/projects/card-benefits): see what your credit cards actually give you, and when each credit resets, from the issuers' own pages. [Live](https://wallet.usefulailab.org)
 - [Who Owns My Building?](https://usefulailab.org/projects/who-owns-my-building): an idea to find the real owner behind a landlord's company, and how their buildings are kept.
+- [gcost](https://usefulailab.org/projects/gcost): free command-line tool, being built, that shows what a Google Cloud Storage command will cost before it runs, for people and AI agents. A developer tool and AI tool.
 - [Who Owns It?](https://usefulailab.org/projects/pe-tracker): a map of whether local businesses are independent, a chain, or owned by private equity, from public records. In progress, with an early version online for Illinois and Ohio: https://who-owns-it.usefulailab.org. Needs funding: about $2,150 to finish the build and run all 50 states for a year, including AI checking, refreshed monthly. Source: https://github.com/dcreey/pe-tracker
 
 ## Take part
