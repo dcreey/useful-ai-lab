@@ -464,7 +464,7 @@ window.PROJECTS = [
     description:
       "A free website for shopping for medical care before you go. Search for a procedure, like \"having a baby\" or \"mammogram\", and compare hospitals near you on a map: what insurers typically pay, the cash price if you pay without insurance, and your own plan's rate when the hospital lists it. Each hospital also shows Medicare's quality scores, including its overall star rating, patient ratings and safety, so you can weigh price against how good the care is. And it shows whether your plan usually beats the cash price, so you can decide whether to use your insurance or pay cash, especially before you've met your deductible. Built only from public data: the prices hospitals and insurers are required to publish, plus Medicare's public data and quality ratings. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
     status: "building",
-    statusNote: "Early version online: a few states, not updated regularly",
+    statusNote: "Early version online: a few states, prices refreshed 4 times a year",
     updated: "2026-12-17",
     platform: "Website",
     live: "https://medical-costs.usefulailab.org",
@@ -528,6 +528,7 @@ window.PROJECTS = [
     description:
       "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Adding a new kind of business means adding a new source of records, not rebuilding the map. Starting with Illinois and Ohio.",
     status: "building",
+    statusNote: "Early version online: Illinois and Ohio, data refreshed 4 times a year",
     updated: "2026-12-17",
     platform: "Website",
     live: "https://who-owns-it.usefulailab.org",
