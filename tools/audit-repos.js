@@ -2,6 +2,8 @@
 // Checks every Useful AI Lab repository against docs/lab-rules.md. Each finding names its rule number.
 // The repo list comes from projects.js (each project's github.com/dcreey/<repo> link) plus this repo.
 // It clones each repo (shallow, public, no token needed) and asks GitHub for each workflow's latest run on main.
+// Rules 25 and 26 look for jobs named `Unit tests`, `Smoke tests` (sites that publish on push) and `End-to-end tests`, time the latest
+// successful `Unit tests` and `Smoke tests` jobs on main, and read main's required checks (rulesets; readable without admin rights).
 // Usage: node tools/audit-repos.js [--repo <name>] [--dir <clone folder>] [--local] [--new <folder>[,<folder>...]]
 // --new audits local folders not yet on GitHub (a new project's repo, named after its folder and project slug); rule 11 is skipped.
 // --local audits each repo's local commits (cloned from the sibling folder whose origin is that repo) instead of GitHub's main:
@@ -90,6 +92,26 @@ function sharedLatest() {
   }).catch(() => null);
   return sharedTag;
 }
+
+// --- workflow helpers ------------------------------------------------------------------------------------------------
+// A workflow's triggers: { push: <its block>, pull_request: "", ... } from `on: [a, b]`, `on: a` or an `on:` block
+function triggersOf(src) {
+  const inline = /^on:\s*\[([^\]]*)\]/m.exec(src) || /^on:\s*([a-z_]+)\s*(#.*)?$/m.exec(src);
+  if (inline) return Object.fromEntries(inline[1].split(",").map((t) => [t.trim().replace(/['"]/g, ""), ""]).filter((t) => t[0]));
+  const on = (/^on:\s*\n((?:[ \t]+.*\n|\s*\n)*)/m.exec(src) || [, ""])[1];
+  const out = {};
+  for (const m of on.matchAll(/^  ([a-z_]+):(.*)\n((?:(?:    .*)?\n)*)/gm)) out[m[1]] = m[2] + "\n" + m[3];
+  return out;
+}
+// Whether ordinary pushes to main start it: a push trigger with no branch filter, or one that names main
+const runsOnPush = (t) => "pull_request" in t || ("push" in t && (!/branches/.test(t.push) || /\bmain\b|['"]\*\*?['"]/.test(t.push)) && !/^\s*tags/m.test(t.push));
+// Jobs by their job-level name (a 4-space `name:` under a 2-space job key in `jobs:`); a matrix adds " (...)" to the name
+function jobsOf(f, src) {
+  const i = src.search(/^jobs:/m);
+  if (i < 0) return [];
+  return [...src.slice(i).matchAll(/^ {4}name:\s*['"]?([^'"#\n]+?)['"]?\s*(#.*)?$/gm)].map((m) => ({ file: f, name: m[1].trim(), triggers: triggersOf(src) }));
+}
+const isJob = (name, want) => name === want || name.startsWith(`${want} (`) || name.endsWith(` / ${want}`) || name.includes(` / ${want} (`);
 
 // --- checks on one clone ---------------------------------------------------------------------------------------------
 async function audit(r) {
@@ -252,12 +274,26 @@ async function audit(r) {
     if (l && l !== p.ver && !l.includes("-")) warn(14, `${p.at} pins ${p.name} ${p.ver}; ${l} is out`);
   }
 
+  // 25, 26: the test jobs. A site that publishes on push (Cloudflare, wrangler.jsonc) also needs a `Smoke tests` job.
+  const jobs = wfs.flatMap((f) => jobsOf(f, read(f)));
+  const site = has("wrangler.jsonc");
+  const unit = jobs.find((j) => isJob(j.name, "Unit tests"));
+  const smoke = jobs.find((j) => isJob(j.name, "Smoke tests"));
+  const e2e = jobs.find((j) => isJob(j.name, "End-to-end tests"));
+  if (!unit) fail(25, "no CI job named `Unit tests`");
+  else if (!("pull_request" in unit.triggers) || !("push" in unit.triggers)) warn(25, `${unit.file}: \`Unit tests\` should run on every pull request and every push to main`);
+  if (site && !smoke) warn(26, "the site publishes on push but has no `Smoke tests` job (the few most important workflows, 5 minutes or less, beside the unit tests)");
+  if (!e2e) warn(26, "no `End-to-end tests` job");
+  else if (runsOnPush(e2e.triggers)) warn(26, `${e2e.file}: \`End-to-end tests\` runs on every push or pull request; ordinary commits never wait for it: run it on a schedule and by hand`);
+  else if (site && !("schedule" in e2e.triggers)) warn(26, `${e2e.file}: \`End-to-end tests\` of a site that publishes on push should run every night (schedule:)`);
+
   // 11: latest run of every workflow on main
   if (r.path) { warn(11, "not on GitHub yet: no workflow runs to check"); return out; }
+  let workflows = null, all = null;
   try {
-    const { workflows } = await gh(`/repos/${OWNER}/${r.repo}/actions/workflows?per_page=100`);
+    ({ workflows } = await gh(`/repos/${OWNER}/${r.repo}/actions/workflows?per_page=100`));
     // One request for the repo's recent runs on main (GitHub allows 60 an hour without a token), grouped by workflow
-    const { workflow_runs: all } = await gh(`/repos/${OWNER}/${r.repo}/actions/runs?branch=main&per_page=100`);
+    ({ workflow_runs: all } = await gh(`/repos/${OWNER}/${r.repo}/actions/runs?branch=main&per_page=100`));
     // The Audit workflow's own result is this report, so it isn't checked here (it would fail forever once anything fails)
     for (const w of workflows.filter((w) => w.state === "active" && w.path.startsWith(".github/workflows/") && !(r.repo === SITE_REPO && w.path.endsWith("/audit.yml")))) {
       const runs = all.filter((x) => x.workflow_id === w.id);
@@ -279,6 +315,38 @@ async function audit(r) {
       if (cancelled) warn(11, `${w.name}: the newest run was cancelled; re-run it (${cancelled.html_url})`);
     }
   } catch (e) { fail(11, `couldn't read workflow runs: ${e.message}`); }
+
+  // 25, 26: how long the latest successful `Unit tests` (and a site's `Smoke tests`) job on main took, start to result
+  const LIMIT = 5 * 60;
+  for (const [job, rule, level] of [[unit, 25, fail], [site ? smoke : null, 26, warn]]) {
+    if (!job || !workflows || !all) continue;
+    const want = job.name.replace(/ \(.*$/, "");
+    try {
+      const wf = workflows.find((w) => w.path === job.file);
+      const finished = all.filter((x) => x.status === "completed" && x.conclusion !== "cancelled");
+      // A job in a reusable workflow (workflow_call) runs under its caller's workflow, so fall back to every workflow's runs
+      let runs = finished.filter((x) => wf && x.workflow_id === wf.id);
+      if (!runs.length) runs = finished;
+      runs = runs.slice(0, 5);
+      let found = null;
+      for (const run of runs) {
+        const { jobs: js } = await gh(`/repos/${OWNER}/${r.repo}/actions/runs/${run.id}/jobs?per_page=100`);
+        found = js.find((j) => isJob(j.name, want) && j.conclusion === "success" && j.started_at && j.completed_at);
+        if (found) break;
+      }
+      if (!found) { warn(rule, `no successful \`${want}\` job on main in the last ${runs.length} finished runs of ${job.file}`); continue; }
+      const secs = Math.round((new Date(found.completed_at) - new Date(found.started_at)) / 1000);
+      if (secs > LIMIT) level(rule, `\`${want}\` took ${Math.floor(secs / 60)}m ${secs % 60}s on main; the limit is 5 minutes (${found.html_url})`);
+    } catch (e) { warn(rule, `couldn't read the \`${want}\` job's runs: ${e.message}`); }
+  }
+  // 25: `Unit tests` is a required check on main (rulesets and classic branch protection, both readable without admin rights)
+  try {
+    const rules = await gh(`/repos/${OWNER}/${r.repo}/rules/branches/main`);
+    const contexts = rules.filter((x) => x.type === "required_status_checks").flatMap((x) => x.parameters.required_status_checks.map((c) => c.context));
+    const branch = await gh(`/repos/${OWNER}/${r.repo}/branches/main`);
+    contexts.push(...(((branch.protection || {}).required_status_checks || {}).contexts || []));
+    if (!contexts.some((c) => isJob(c, "Unit tests"))) warn(25, "main has no required `Unit tests` check (a ruleset's required status checks)");
+  } catch (e) { warn(25, `couldn't read main's required checks: ${e.message}`); }
   return out;
 }
 
