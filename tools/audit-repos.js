@@ -3,7 +3,7 @@
 // The repo list comes from projects.js (each project's github.com/dcreey/<repo> link) plus this repo.
 // It clones each repo (shallow, public, no token needed) and asks GitHub for each workflow's latest run on main.
 // Rules 25 and 26 look for jobs named `Unit tests`, `Smoke tests` (sites that publish on push) and `End-to-end tests`, time the latest
-// successful `Unit tests` and `Smoke tests` jobs on main, and read main's required checks (rulesets; readable without admin rights).
+// successful `Unit tests` and `Smoke tests` jobs on main, and read main's required checks (rulesets). A full run makes about 60 GitHub requests: set GH_TOKEN.
 // Usage: node tools/audit-repos.js [--repo <name>] [--dir <clone folder>] [--local] [--new <folder>[,<folder>...]]
 // --new audits local folders not yet on GitHub (a new project's repo, named after its folder and project slug); rule 11 is skipped.
 // --local audits each repo's local commits (cloned from the sibling folder whose origin is that repo) instead of GitHub's main:
@@ -111,7 +111,8 @@ function jobsOf(f, src) {
   if (i < 0) return [];
   return [...src.slice(i).matchAll(/^ {4}name:\s*['"]?([^'"#\n]+?)['"]?\s*(#.*)?$/gm)].map((m) => ({ file: f, name: m[1].trim(), triggers: triggersOf(src) }));
 }
-const isJob = (name, want) => name === want || name.startsWith(`${want} (`) || name.endsWith(` / ${want}`) || name.includes(` / ${want} (`);
+// A called workflow's job is "<caller job> / <inner job>", so the wanted name may be either half
+const isJob = (name, want) => name === want || name.startsWith(`${want} (`) || name.startsWith(`${want} / `) || name.endsWith(` / ${want}`) || name.includes(` / ${want} (`);
 
 // --- checks on one clone ---------------------------------------------------------------------------------------------
 async function audit(r) {
@@ -339,12 +340,10 @@ async function audit(r) {
       if (secs > LIMIT) level(rule, `\`${want}\` took ${Math.floor(secs / 60)}m ${secs % 60}s on main; the limit is 5 minutes (${found.html_url})`);
     } catch (e) { warn(rule, `couldn't read the \`${want}\` job's runs: ${e.message}`); }
   }
-  // 25: `Unit tests` is a required check on main (rulesets and classic branch protection, both readable without admin rights)
+  // 25: `Unit tests` is a required check on main (the lab uses rulesets, readable without admin rights; classic protection isn't read)
   try {
     const rules = await gh(`/repos/${OWNER}/${r.repo}/rules/branches/main`);
     const contexts = rules.filter((x) => x.type === "required_status_checks").flatMap((x) => x.parameters.required_status_checks.map((c) => c.context));
-    const branch = await gh(`/repos/${OWNER}/${r.repo}/branches/main`);
-    contexts.push(...(((branch.protection || {}).required_status_checks || {}).contexts || []));
     if (!contexts.some((c) => isJob(c, "Unit tests"))) warn(25, "main has no required `Unit tests` check (a ruleset's required status checks)");
   } catch (e) { warn(25, `couldn't read main's required checks: ${e.message}`); }
   return out;
