@@ -33,7 +33,7 @@
  },
  "de/gcost.png": {
   "heading": "gcost",
-  "text": "Sehen Sie, was ein Google-Cloud-Storage-Befehl kostet, bevor Sie ihn ausführen."
+  "text": "Sieh, was ein Google-Cloud-Befehl kostet, bevor du ihn ausführst."
  },
  "de/green-card-helper.png": {
   "heading": "Green Card Reminders",
@@ -93,7 +93,7 @@
  },
  "en/gcost.png": {
   "heading": "gcost",
-  "text": "See what a Google Cloud Storage command will cost before you run it."
+  "text": "See what a Google Cloud command will cost before you run it."
  },
  "en/green-card-helper.png": {
   "heading": "Green Card Reminders",
@@ -153,7 +153,7 @@
  },
  "es/gcost.png": {
   "heading": "gcost",
-  "text": "Mira cuánto costará un comando de Google Cloud Storage antes de ejecutarlo."
+  "text": "Descubre cuánto costará un comando de Google Cloud antes de ejecutarlo."
  },
  "es/green-card-helper.png": {
   "heading": "Green Card Reminders",
@@ -213,7 +213,7 @@
  },
  "fr/gcost.png": {
   "heading": "gcost",
-  "text": "Voyez combien coûtera une commande Google Cloud Storage avant de la lancer."
+  "text": "Voyez ce que coûtera une commande Google Cloud avant de la lancer."
  },
  "fr/green-card-helper.png": {
   "heading": "Green Card Reminders",

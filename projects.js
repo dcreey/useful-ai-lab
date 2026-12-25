@@ -75,30 +75,28 @@ window.PROJECTS = [
     slug: "gcost",
     areas: ["developer", "ai"],
     name: "gcost",
-    tagline: "See what a Google Cloud Storage command will cost before you run it.",
+    tagline: "See what a Google Cloud command will cost before you run it.",
     description:
-      "Cloud storage looks free and isn't: every file written, read or listed is billed, and some storage classes charge many times more per file and keep billing for a year after you delete it. One backup to an Archive-class bucket was billed for about 690,000 write requests, $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud. Before a command runs, it counts what the command will do (files written and read, listing requests, data sent out, minimum storage charges), prices each line from Google's published price list, and shows the bill. You confirm it, or set a limit it won't go over. It is built especially for AI agents, which run these commands without seeing the cost: they get the estimate as data, and a one-line setting makes every storage command an agent runs go through it first. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing had not shown the full cost more than 8 hours later.",
-    status: "building",
+      "Cloud storage looks free and isn't: every file written, read or listed is billed, and some storage classes charge many times more per file and keep billing for a year after you delete it. One backup to an Archive-class bucket was billed for about 690,000 write requests, $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud and bq commands. Right before a command runs, it works out the cost from Google's published prices: files written and read, the data a BigQuery query scans, or the hourly price of a virtual machine, disk, Kubernetes cluster or database. If that goes over the budget you set, the command waits for your approval. It also lists what is still running and costing money. It is built especially for AI agents, which run these commands without seeing the cost: a small script puts gcost in front of each gcloud and bq command an agent runs. Machine and database prices cover one Google region (us-central1) so far, and gcost asks before creating anything it has no price for. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing had not shown the full cost more than 16 hours later.",
+    status: "beta",
     updated: "2026-12-25",
     platform: "Command line",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "Prices come from Google's free price list, refreshed weekly by a free GitHub job. It sends nothing about you or your files anywhere." },
+    cost: { tier: "free", note: "It uses Google's published prices, and its own price checks are free or cost a tiny fraction of a cent. It sends nothing about you or your files to us." },
     method: {
       summary: "AI researches Google's billing rules and writes the code; real test runs check its counts against Google's own records.",
       steps: [
-        "Prices are never typed in: a script reads every price and its unit from Google's official price list, and a weekly job opens a change when one moves.",
+        "Storage prices are read by a script from Google's official price list, and a weekly job opens a change when one moves. BigQuery, machine and database prices come from Google's pricing pages, each with its source and date.",
         "AI reads Google's documentation and writes down which charges each command causes, with a link to the page each rule came from.",
         "Small test runs check the tool's counts against Google's own count of requests, for each version of gcloud.",
         "People check the rules and approve any test that costs money; no AI service is used while the tool runs."
       ]
     },
-    next: "A first version that estimates uploads, downloads, listing and deletes.",
+    next: "Prices for more Google regions, graphics cards, and services such as Redis and Spanner.",
     goals: [
-      "Estimate every costly storage command before it runs: uploads, downloads, syncs, listing, deletes and storage class changes.",
-      "Stop a command that would cost more than a limit you set.",
-      "Let AI agents check the cost of a command before running it, through a hook and a small built-in tool.",
+      "Price more of what Google Cloud charges for, in every region.",
       "Keep prices current automatically, at no cost to run.",
-      "Add BigQuery queries and cloud machines next."
+      "Cover storage on Amazon and Microsoft's clouds too."
     ],
     support: [
       { label: "Share a surprise bill", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about a cloud command that cost more than you expected, so the tool catches it." },
@@ -107,6 +105,7 @@ window.PROJECTS = [
     tryIt: "https://github.com/dcreey/gcost",
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/gcost" }],
     log: [
+      { date: "2026-12-25", text: "Version 0.2.0: gcost now prices BigQuery queries and commands that create machines, disks, clusters and databases, and checks each gcloud and bq command an AI agent runs, right before and after it. It also comes with a kill switch that can turn off billing for a project that runs over its budget; ours is still in trial mode, where it only sends alerts." },
       { date: "2026-12-25", text: "Measured how late cloud billing is with 1,000 empty files, about 5 cents: Google's request counts showed them within 5 minutes and gcost's 15-minute check within 7. The billed cost first moved, by one cent, after almost 8 hours. It was one test, and we can't be sure that cent came from it." },
       { date: "2026-12-24", text: "Idea added after a $34 surprise bill. Work started." }
     ]
