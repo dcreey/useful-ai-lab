@@ -332,7 +332,9 @@ async function audit(r) {
       let found = null;
       for (const run of runs) {
         const { jobs: js } = await gh(`/repos/${OWNER}/${r.repo}/actions/runs/${run.id}/jobs?per_page=100`);
-        found = js.find((j) => isJob(j.name, want) && j.conclusion === "success" && j.started_at && j.completed_at);
+        // Several jobs can match (`Unit tests (website)`, `Unit tests (rules engine)`): time the slowest
+        const took = (j) => new Date(j.completed_at) - new Date(j.started_at);
+        found = js.filter((j) => isJob(j.name, want) && j.conclusion === "success" && j.started_at && j.completed_at).sort((a, b) => took(b) - took(a))[0];
         if (found) break;
       }
       if (!found) { warn(rule, `no successful \`${want}\` job on main in the last ${runs.length} finished runs of ${job.file}`); continue; }
