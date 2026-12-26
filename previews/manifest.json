@@ -19,6 +19,10 @@
   "heading": "Card Benefits",
   "text": "Sehen Sie, was Ihre Kreditkarten wirklich bieten und wann sich jedes Guthaben erneuert, direkt von den Seiten der Herausgeber."
  },
+ "de/claim-structure-lab.png": {
+  "heading": "Claim Structure Lab",
+  "text": "Sieh, wie eine Behauptung begründet wird, ohne gesagt zu bekommen, ob sie stimmt."
+ },
  "de/drug-price-check.png": {
   "heading": "Drug Price Check",
   "text": "Sehen Sie, was ein verschreibungspflichtiges Medikament kosten sollte und ob Ihre Zuzahlung höher ist als der Barpreis."
@@ -78,6 +82,10 @@
  "en/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages."
+ },
+ "en/claim-structure-lab.png": {
+  "heading": "Claim Structure Lab",
+  "text": "See how a claim is argued, without being told whether it's true."
  },
  "en/drug-price-check.png": {
   "heading": "Drug Price Check",
@@ -139,6 +147,10 @@
   "heading": "Card Benefits",
   "text": "Vea lo que sus tarjetas de crédito le dan de verdad, y cuándo se renueva cada crédito, según las propias páginas de los emisores."
  },
+ "es/claim-structure-lab.png": {
+  "heading": "Claim Structure Lab",
+  "text": "Mira cómo se argumenta una afirmación, sin que te digan si es verdad."
+ },
  "es/drug-price-check.png": {
   "heading": "Drug Price Check",
   "text": "Mira cuánto debería costar un medicamento recetado, y si tu copago es más caro que pagar en efectivo."
@@ -198,6 +210,10 @@
  "fr/card-benefits.png": {
   "heading": "Card Benefits",
   "text": "Voyez ce que vos cartes de crédit vous offrent vraiment, et quand chaque crédit se renouvelle, d'après les pages des émetteurs eux-mêmes."
+ },
+ "fr/claim-structure-lab.png": {
+  "heading": "Claim Structure Lab",
+  "text": "Voyez comment une affirmation est argumentée, sans qu'on vous dise si elle est vraie."
  },
  "fr/drug-price-check.png": {
   "heading": "Drug Price Check",

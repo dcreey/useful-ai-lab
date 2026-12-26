@@ -313,6 +313,47 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "claim-structure-lab",
+    areas: ["ai", "learning"],
+    name: "Claim Structure Lab",
+    tagline: "See how a claim is argued, without being told whether it's true.",
+    description:
+      "Fact-checks tell you whether one claim is true. This free website would show how a claim is built instead: whether anything could prove it wrong, how many people would have to be in on it, how many unproven steps it stacks up, and whether evidence against it gets counted as proof of a cover-up. Real conspiracies that were proven, such as Watergate, Tuskegee and MKUltra, would sit beside unproven and untestable ones, so you can compare them. It would never rule a claim true or false, because a true claim can be argued badly and a false one argued well. To look at a claim of your own, you'd copy a ready-made prompt into the AI you already use.",
+    status: "idea",
+    updated: "2026-12-26",
+    platform: "Website and open data (planned)",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "A static website and data files on free hosting. Any AI used is the visitor's own." },
+    method: {
+      summary: "Planned: AI helps draft each entry from published sources, people check it, and the site itself runs no AI.",
+      steps: [
+        "The traits come from published research: the seven CONSPIR traits in The Conspiracy Theory Handbook by Stephan Lewandowsky and John Cook.",
+        "AI helps draft each entry. Every trait marked needs a quote or a source that shows it, and a person checks it before it's added.",
+        "Each trait is shown on its own. There is no total score, because a total would read like a verdict.",
+        "Automatic checks make sure every entry has the same fields and its sources.",
+        "The site sends nothing anywhere: the prompt is made on your device, and you choose which AI to give it to."
+      ]
+    },
+    next: "",
+    goals: [
+      "Write the format for an entry, and test it on a few proven conspiracies and a few untestable theories.",
+      "Have several people mark the same claims separately, to see whether they agree.",
+      "Publish the entries as open data that anyone can download.",
+      "Add a page where you paste a claim and copy a prompt for your own AI."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Claim%20Structure%20Lab", text: "Tell us a little about yourself and where you'd start." },
+      { label: "Suggest a claim", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "A proven conspiracy or a theory worth comparing, with a good source." }
+    ],
+    links: [
+      { label: "The Conspiracy Theory Handbook (the seven traits)", url: "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" },
+      { label: "ConspirED (research data labeled with six of the traits)", url: "https://aclanthology.org/2026.tacl-1.96/" }
+    ],
+    log: [
+      { date: "2026-12-26", text: "Idea added." }
+    ]
+  },
+  {
     slug: "who-owns-my-building",
     areas: ["money"],
     name: "Who Owns My Building?",
