@@ -15,6 +15,8 @@ Edit `projects.js`. Every field is described at the top of the file. If you add,
   slug: "my-idea",
   name: "My Idea",
   tagline: "One line about what it does for a person.",
+  question: "The question it tries to answer, as an everyday person would ask it?",
+  answer: "The answer so far: what we know now, and what we don't.",
   description: "A few sentences.",
   status: "idea",            // idea | research | prototype | building | beta | live | paused
   updated: "2026-12-16",

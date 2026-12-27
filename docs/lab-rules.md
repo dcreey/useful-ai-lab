@@ -13,6 +13,10 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 3. **Open source.** MIT license, public repository, linked from its project page on usefulailab.org. Exception: a project that builds on copyleft open-source work (such as PolicyEngine, AGPL-3.0) may use that license (GPL-3.0 or AGPL-3.0) when building on it makes the result meaningfully better. The README must say which license, why, and credit the work it builds on, and the project still keeps every other rule here, above all privacy and no running cost.
 4. **The README says what it costs and links back** to the project's page (`https://usefulailab.org/projects/<slug>`), so a reader can find the plain-words description and the "Check it with AI" prompt.
 
+## The question
+
+36. **Every project tries to answer one question an everyday person would ask.** Write it the way they'd say it to a friend ("Is my medical bill right?"), with no jargon, and don't start a project until you can. The project's page tells the story around it, in this order: the question, why it's hard to answer today, how the project goes about it, and the answer so far, including what we still don't know. `question` and `answer` in `projects.js` hold the first and last; `description` holds the middle. Update `answer` when the project learns something, and never claim more than it has shown. The build stops if a project has no question or no answer. (Numbered 36 so the other rules keep their numbers.)
+
 ## Secrets and private files
 
 5. **No secrets in the repository, ever** (keys, tokens, passwords, origin secrets, `.env`). The Security workflow scans the whole history with gitleaks; a false positive goes in `.gitleaksignore` with a comment saying why it isn't a secret.

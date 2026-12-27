@@ -7,7 +7,11 @@
 //   slug        short id, used in the URL (#exnay)
 //   name        display name
 //   tagline     one line: what it does for a person
-//   description a few sentences
+//   question    the one question the project tries to answer, as an everyday person would ask it (lab rule 36).
+//               Shown on the card and at the top of the project's page. The build stops without it.
+//   answer      the answer so far, in a sentence or two: what we know now and what we don't. Update it
+//               when the project learns something. Required too.
+//   description a few sentences: why the question is hard to answer today, and how the project goes about it
 //   status      idea | research | prototype | building | beta | live | paused
 //   statusNote  optional few words shown next to the stage, e.g. "Waiting for App Store review"
 //   updated     YYYY-MM-DD of the last real progress
@@ -76,6 +80,8 @@ window.PROJECTS = [
     areas: ["developer", "ai"],
     name: "gcost",
     tagline: "See what a Google Cloud command will cost before you run it.",
+    question: "How much will this cloud command cost me before I run it?",
+    answer: "Google's published prices are enough to work it out for the commands gcost knows, right before they run. It covers one Google region so far. The bill itself is no help in time: in our test it took about 27 hours to show the full cost.",
     description:
       "Many cloud commands cost money, and nothing tells you how much before you run one: some charge for every file they touch, some for the data they read, and some by the hour until you delete what they made. For example, one storage backup of about 690,000 small files was billed $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud and bq commands. Right before a command runs, it works out the cost from Google's published prices, whether it copies files, queries data or starts a machine. If that goes over the budget you set, the command waits for your approval. It also lists what is still running and costing money. It is built especially for AI agents, which run these commands without seeing the cost: a small script puts gcost in front of each gcloud and bq command an agent runs. Machine and database prices cover one Google region (us-central1) so far, and gcost asks before creating anything it has no price for. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing took about 27 hours to show the full cost.",
     status: "beta",
@@ -115,6 +121,8 @@ window.PROJECTS = [
     areas: ["immigration"],
     name: "Green Card Reminders",
     tagline: "Reminders and plain-language help for green card holders to stay on the right side of the rules.",
+    question: "What do I have to do, and by when, to keep my green card?",
+    answer: "The main rules are public, but easy to miss. A first version of the app is being tested, and we don't know yet how well its reminders work for people.",
     description:
       "Green card holders have rules most people only learn by accident: report a new address to the government within 10 days of moving, renew the card on time, file to remove conditions before a 2-year card runs out, and watch how long they spend abroad. This free app would remind people at the right moment, explain each step in plain words, and link to the official forms. Everything stays on the phone: no account, no server, nothing sent anywhere. It explains the rules but is not legal advice, and points to free legal help when a situation is complicated.",
     status: "building",
@@ -153,6 +161,8 @@ window.PROJECTS = [
     areas: ["healthcare", "money"],
     name: "Bill Checker",
     tagline: "Check a medical bill for mistakes and overcharges before you pay it.",
+    question: "Is my medical bill right?",
+    answer: "We don't know yet how many mistakes a phone can catch on its own. A first version of the app is being tested.",
     description:
       "Medical bills are full of codes most people can't read, and mistakes are common: the same charge listed twice, a service you never got, a price far above what the hospital publishes. This free app would read a photo of your bill or your insurer's explanation of benefits on your phone, explain each line in plain words, and flag what looks wrong. Where Medical Cost Map has prices for that hospital, it would compare each charge to what insurers typically pay and the hospital's own cash price. Then it would help you ask for an itemized bill or write a dispute letter. Other bill apps exist, but they're closed and charge for the letters; this one would be free and open, and your bill would never leave your phone.",
     status: "building",
@@ -194,6 +204,8 @@ window.PROJECTS = [
     areas: ["healthcare", "money"],
     name: "Drug Price Check",
     tagline: "See what a prescription should cost, and whether your copay is more than paying cash.",
+    question: "Would I pay less for this prescription without my insurance?",
+    answer: "Often you can tell for generic drugs, by comparing your copay with public prices, and a first version does that now. For brand-name drugs, hidden rebates mean nobody outside can say for sure.",
     description:
       "People often pay more for a prescription with their insurance than they would paying cash, and never know it. This free website would show what a drug should cost, from public prices: what pharmacies pay for it (Medicaid's weekly survey of pharmacy costs), what Medicare drug plans pay for it, and what a low-markup pharmacy like Cost Plus Drugs charges. You type in the copay your pharmacy quoted, and it tells you whether paying cash would be cheaper and where. Your own plan's prices aren't public, so you enter them yourself. Insurers are due to start publishing their drug prices in December 2027, and the site would add them when they do. It works best for generic drugs; for brand-name drugs the real price is hidden by rebates, and the site says so.",
     status: "prototype",
@@ -234,6 +246,8 @@ window.PROJECTS = [
     areas: ["money"],
     name: "Benefits Finder",
     tagline: "Find the public benefits and tax credits you qualify for, privately, on your phone.",
+    question: "What help can my family get, and how do we ask for it?",
+    answer: "The rules for many programs already exist as open code, so an app can check them privately on a phone. A first version is being tested. Only the agency that runs a program can say for sure whether you qualify.",
     description:
       "Many people who qualify for public benefits never claim them, often because they don't know they qualify: food assistance (SNAP), Medicaid, health insurance subsidies, tax credits like the Earned Income Tax Credit, help with heating bills. This free app would ask a few questions about your household and show what you likely qualify for, roughly how much it's worth, and how to apply. The eligibility rules would come from PolicyEngine, a nonprofit's open-source model of US tax and benefit rules for every state, so they're kept up to date by people who track the law. The goal is to work everywhere in the US and keep your answers private, on your phone. MyFriendBen, an open-source screener that also uses PolicyEngine, already does this on the web in a few states.",
     status: "building",
@@ -276,6 +290,8 @@ window.PROJECTS = [
     areas: ["money"],
     name: "Power Plan Check",
     tagline: "See what an electricity plan will really cost you, based on how much power you actually use.",
+    question: "Which electricity plan would really cost me the least?",
+    answer: "It depends on how much power you use each month, so the plan with the lowest advertised price often isn't the cheapest. A first version works it out from your own usage.",
     description:
       "In states where you can pick who sells you electricity, the offers are built to look cheaper than they are. In Texas, many of the plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; in a month just under that, the same plan can cost three times as much per kWh. In most other states, people who switch away from their utility's standard rate pay more than they would have, on average: hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website would keep an up-to-date, open database of every plan's real terms, from each plan's official facts label in Texas and from the states' own comparison sites and utilities' standard rates elsewhere. You enter your monthly usage, and it works out what each plan would cost you over a year. Like Card Benefits, it would also hand the data to the AI chat of your choice, so you can ask questions about your own situation.",
     status: "prototype",
@@ -317,6 +333,8 @@ window.PROJECTS = [
     areas: ["ai", "learning"],
     name: "Claim Structure Lab",
     tagline: "See how a claim is argued, without being told whether it's true.",
+    question: "How can I tell a real cover-up from a conspiracy theory?",
+    answer: "We don't know yet whether the way a claim is argued is enough to tell. The first test is whether different people mark the same claim the same way.",
     description:
       "Fact-checks tell you whether one claim is true. This free website would show how a claim is built instead: whether anything could prove it wrong, how many people would have to be in on it, how many unproven steps it stacks up, and whether evidence against it gets counted as proof of a cover-up. Real conspiracies that were proven, such as Watergate, Tuskegee and MKUltra, would sit beside unproven and untestable ones, so you can compare them. It would never rule a claim true or false, because a true claim can be argued badly and a false one argued well. To look at a claim of your own, you'd copy a ready-made prompt into the AI you already use.",
     status: "idea",
@@ -358,6 +376,8 @@ window.PROJECTS = [
     areas: ["money"],
     name: "Who Owns My Building?",
     tagline: "Find the real owner behind your landlord's company, and how their buildings are kept.",
+    question: "Who is my landlord, really?",
+    answer: "In New York City, JustFix has shown that public records can answer this. We don't know yet which other cities publish enough to do the same.",
     description:
       "Many rental buildings are owned through companies with names like \"123 Main Street LLC\", so tenants can't tell who their landlord really is or what else they own. This free website would trace a building's owner through public property and business records, group the buildings that share the same owners or addresses, and show complaints and code violations where cities publish them. The idea comes from Who Owns What, which the nonprofit JustFix built for New York City and shares as open source; this would bring it to other cities, one at a time. It would build on the same approach as Who Owns It?, the lab's map of who owns local businesses, and use public records only.",
     status: "idea",
@@ -415,6 +435,8 @@ window.PROJECTS = [
     areas: ["money"],
     name: "Card Benefits",
     tagline: "See what your credit cards actually give you, and when each credit resets, from the issuers' own pages.",
+    question: "What am I really getting from my credit cards?",
+    answer: "You can look it up now, card by card, with a link to the issuer's own page. A person hasn't yet checked most of the details, so follow the link before you rely on one.",
     description:
       "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. Card Wallet is a free website and open dataset of US credit card terms, read from each issuer's own public pages, with every card linked to its source. Pick the cards you have to see every credit and perk: how much it's worth, when it resets and whether you have to activate it. Or compare every card for how you spend before you get a new one. One button hands your cards and your question to your own AI assistant. There's no login, no tracking and no affiliate links, and your picks stay in your browser. Every card page is checked each day, and a history page shows how each card's fees, rewards, credits and perks have changed since 2018, from Internet Archive copies of its page. Together they build a public archive of card benefits that anyone can use for analysis and comparison. Why not just ask an AI chatbot? It may not be able to read every issuer's page, reading them all for every question costs far more, and what it recommends can be shaped by ads and marketing. One checked, open record is the same for everyone. It is not financial advice.",
     status: "live",
@@ -462,6 +484,8 @@ window.PROJECTS = [
     areas: ["privacy"],
     name: "Exnay: Opt Out Kit",
     tagline: "Get your personal data out of data brokers, from your phone.",
+    question: "How do I get companies to stop selling my personal information?",
+    answer: "You can ask them to, one by one, and a phone can do much of the work. The app knows about 830 of these companies and is waiting for App Store review. We don't know yet how many requests they honor.",
     description:
       "An iPhone app that knows about 830 data brokers, works out the best way to opt out of each, does as much of it as it can on the phone, and walks you through the rest. No account, no tracking, no ads, and nothing that depends on our servers. What you enter stays encrypted on your phone and goes only to the broker you opt out of. Works with California's new one-step deletion request and the Global Privacy Control signal, in English, French, Spanish and German.",
     status: "beta",
@@ -502,6 +526,8 @@ window.PROJECTS = [
     areas: ["healthcare"],
     name: "Medical Cost Map",
     tagline: "Shop for medical care: where to go, what it should cost, and whether to use your insurance.",
+    question: "Where should I go for care, and what will it cost me?",
+    answer: "Hospitals and insurers have to publish their prices, so you can compare them before you go. An early version does that for a few states. It shows typical prices, not your final bill.",
     description:
       "A free website for shopping for medical care before you go. Search for a procedure, like \"having a baby\" or \"mammogram\", and compare hospitals near you on a map: what insurers typically pay, the cash price if you pay without insurance, and your own plan's rate when the hospital lists it. Each hospital also shows Medicare's quality scores, including its overall star rating, patient ratings and safety, so you can weigh price against how good the care is. And it shows whether your plan usually beats the cash price, so you can decide whether to use your insurance or pay cash, especially before you've met your deductible. Built only from public data: the prices hospitals and insurers are required to publish, plus Medicare's public data and quality ratings. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
     status: "building",
@@ -566,6 +592,8 @@ window.PROJECTS = [
     areas: ["healthcare"],
     name: "Who Owns It?",
     tagline: "Is that business independent, a chain, or private-equity owned?",
+    question: "Who really owns the businesses in my town?",
+    answer: "Public records can often tell you, though not always. An early map covers Illinois and Ohio.",
     description:
       "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Adding a new kind of business means adding a new source of records, not rebuilding the map. Starting with Illinois and Ohio.",
     status: "building",
@@ -631,6 +659,8 @@ window.PROJECTS = [
     areas: ["learning"],
     name: "El Pie",
     tagline: "Learn Spanish the way it's spoken in Mexico and Colombia: dictionary, translator, drills and courses, all on your phone.",
+    question: "How do people really say this in Mexico or Colombia?",
+    answer: "You can look it up in the app now, with a dictionary, translator and courses that work without the internet. Words change from place to place, so tell us when one sounds wrong.",
     description:
       "A free Spanish app for the Spanish of Mexico and Colombia. A 42,000-word dictionary with phrases, sayings, regional meanings and full conjugations for more than 4,400 verbs. A translator that puts Spanish into Mexican wording and checks your own Spanish as you type, explaining each mistake. Verb drills with fill-in-the-blank sentences across 28 tenses. Courses on the subjunctive (89 steps) and on por vs para, with a checker that picks the right one and says why. Flashcards that start from a placement quiz. Switch between Mexican and Colombian Spanish for the words, meanings and translations. It collects nothing and connects to nothing, and anyone can use, reuse and modify it.",
     status: "live",
@@ -677,6 +707,8 @@ window.PROJECTS = [
     areas: ["money"],
     name: "BananaBucks",
     tagline: "A trip budget you share with friends, in any currency.",
+    question: "How much are we spending on this trip?",
+    answer: "Your group can see it in the app now, in any currency, without waiting for the internet to add an expense.",
     description:
       "Track what you spend on a trip together. Expenses in any currency are converted with free exchange rates saved on the phone, so adding one never waits for the internet. Share a trip with friends through iCloud, spread costs across every day of a trip, and set up repeating expenses. When a week closes, the trip gets a short piece of real history about a place you visited, from Wikipedia. In English and Spanish. It must cost nothing to run: no servers and no paid services. Anyone can use, reuse and modify it.",
     status: "live",
@@ -714,6 +746,8 @@ window.PROJECTS = [
     areas: ["legal"],
     name: "AI Detection for Court Filings",
     tagline: "Count how many court filings read like AI wrote them, on your own computer.",
+    question: "How many court papers are written by AI?",
+    answer: "No court keeps count, so we can only estimate. In Supreme Court petitions from people without lawyers, the tool flagged 0 of 191 from before ChatGPT and 39 of 188 (21%) from 2024–25. A flag is a sign, not proof.",
     description:
       "A free, open-source tool that estimates how much of a U.S. court filing reads like AI-generated text. It runs on your own computer, so filings never leave it. Since ChatGPT, the share of federal civil cases filed by people without a lawyer has risen from about 10–12% to about 17–20%, but no court records whether a filing used AI. The tool is built to count across many filings, not to judge one person: a score is evidence about writing style, not proof. On U.S. Supreme Court petitions from people without lawyers, it flagged 0 of 191 from before ChatGPT and 39 of 188 (21%) from 2024–25.",
     status: "beta",

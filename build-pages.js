@@ -215,6 +215,8 @@ for (const lang of LANGS) {
   for (const p of PROJECTS) {
     if (!/^[a-z0-9-]+$/.test(p.slug || "") || seen.has(p.slug)) throw new Error(`Bad or repeated slug: ${p.slug}`);
     seen.add(p.slug);
+    // Lab rule 36: every project tries to answer a question, and says how far it has got.
+    if (!/\?$/.test(p.question || "") || !p.answer) throw new Error(`${p.slug} needs a question (ending in "?") and an answer so far: lab rule 36`);
     const path = `/projects/${p.slug}`;
     const desc = R.t(p.tagline || "");
     const link = (id, url, label) => (R.safeUrl(url) ? `<a id="${id}" href="${esc(url)}" data-t>${label}</a>` : "");

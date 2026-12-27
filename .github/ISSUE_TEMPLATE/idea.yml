@@ -8,6 +8,13 @@ body:
       value: |
         Thanks for sharing an idea. Plain words are perfect; you don't need to know anything technical.
         Please don't include anyone's personal details. Everything here is public.
+  - type: input
+    id: question
+    attributes:
+      label: What question does it answer?
+      description: The way an everyday person would ask it, for example "Is my medical bill right?"
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:

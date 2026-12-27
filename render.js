@@ -107,7 +107,7 @@
     return '<a class="card" href="' + LANG.base + "/projects/" + encodeURIComponent(p.slug) + '">' +
       '<div class="row">' + pill(p) +
       '<span class="meta">' + esc(areaNames(p, AREAS).concat(p.platform ? [t(p.platform)] : []).join(" · ")) + "</span></div>" +
-      "<h3>" + esc(p.name) + "</h3><p>" + esc(t(p.tagline)) + "</p>" +
+      "<h3>" + esc(p.name) + "</h3>" + (p.question ? '<p class="q">' + esc(t(p.question)) + "</p>" : "") + "<p>" + esc(t(p.tagline)) + "</p>" +
       (p.credit ? '<div class="meta">' + esc(t("By")) + " " + esc(p.credit) + "</div>" : "") +
       (p.method && p.method.summary ? '<div class="method-line"><b>' + esc(t("How AI helped")) + "</b>" + esc(t(p.method.summary)) + "</div>" : "") + track(p) +
       '<div class="tags">' + tags(p) + "</div>" +
@@ -116,8 +116,8 @@
   // Everything searchable about a project, in the page's language and in English.
   function searchText(p, AREAS) {
     var m = p.method || {};
-    var en = [p.name, p.tagline, p.description, p.platform, (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")];
-    var tr = [p.tagline, p.description, p.platform, m.summary].concat(m.steps || [], p.goals || []).map(t);
+    var en = [p.name, p.question, p.answer, p.tagline, p.description, p.platform, (p.principles || []).join(" "), m.summary, (m.steps || []).join(" "), (p.goals || []).join(" ")];
+    var tr = [p.question, p.answer, p.tagline, p.description, p.platform, m.summary].concat(m.steps || [], p.goals || []).map(t);
     return en.concat(tr, areaNames(p, AREAS)).join(" ").toLowerCase();
   }
 
@@ -132,7 +132,7 @@
     }
     return '<div class="dlg" style="--sc:' + color(p.status) + '">' +
       pill(p) + (needBadges(p) ? " " + needBadges(p) : "") +
-      '<h2 id="dTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(t(p.tagline)) + "</p>" +
+      '<h2 id="dTitle">' + esc(p.name) + "</h2>" + (p.question ? '<p class="q">' + esc(t(p.question)) + "</p>" : "") + '<p class="tagline">' + esc(t(p.tagline)) + "</p>" +
       (safeUrl(p.live) ? '<a class="live" href="' + esc(p.live) + '" target="_blank" rel="noopener">' + esc(t("See it live")) + " ↗</a> " : "") +
       (safeUrl(p.app) ? '<a class="live" href="' + esc(p.app) + '" target="_blank" rel="noopener">' + esc(t("Get the app")) + " ↗</a>" : "") +
       (safeUrl(p.tryIt) ? '<a class="live" href="' + esc(p.tryIt) + '" target="_blank" rel="noopener">' + esc(t("Try it out")) + " ↗</a>" : "") +
@@ -140,6 +140,7 @@
         return '<span class="' + (i === idx ? "here" : "") + '">' + esc(stageName(s)) + "</span>";
       }).join("") + "</div>" +
       "<h4>" + esc(t("About")) + "</h4><p>" + esc(t(p.description)) + "</p>" +
+      (p.answer ? "<h4>" + esc(t("The answer so far")) + "</h4><p>" + esc(t(p.answer)) + "</p>" : "") +
       (p.method ? "<h4>" + esc(t("How AI was used")) + '</h4><div class="method">' +
         (p.method.summary ? "<p>" + esc(t(p.method.summary)) + "</p>" : "") +
         ((p.method.steps || []).length ? "<ol>" + p.method.steps.map(function (s) { return "<li>" + esc(t(s)) + "</li>"; }).join("") + "</ol>" : "") +
