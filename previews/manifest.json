@@ -7,6 +7,10 @@
   "heading": "BananaBucks",
   "text": "Ein Reisebudget, das Sie mit Freunden teilen, in jeder Währung."
  },
+ "de/bank-security-index.png": {
+  "heading": "U.S. Bank Cybersecurity Readiness Index",
+  "text": "Vergleiche, wie gut US-Banken dein Konto vor einer Übernahme schützen – über einfache Häkchen für Passkeys und 2FA hinaus."
+ },
  "de/benefits-finder.png": {
   "heading": "Benefits Finder",
   "text": "Finden Sie die staatlichen Leistungen und Steuergutschriften, die Ihnen zustehen, privat auf Ihrem Telefon."
@@ -70,6 +74,10 @@
  "en/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "A trip budget you share with friends, in any currency."
+ },
+ "en/bank-security-index.png": {
+  "heading": "U.S. Bank Cybersecurity Readiness Index",
+  "text": "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes."
  },
  "en/benefits-finder.png": {
   "heading": "Benefits Finder",
@@ -135,6 +143,10 @@
   "heading": "BananaBucks",
   "text": "Un presupuesto de viaje que comparte con sus amigos, en cualquier moneda."
  },
+ "es/bank-security-index.png": {
+  "heading": "U.S. Bank Cybersecurity Readiness Index",
+  "text": "Compara qué tan bien protegen los bancos de EE. UU. tu cuenta contra tomas de control, más allá de simples casillas de llaves de acceso y 2FA."
+ },
  "es/benefits-finder.png": {
   "heading": "Benefits Finder",
   "text": "Encuentra los beneficios públicos y créditos fiscales para los que calificas, en privado, en tu teléfono."
@@ -198,6 +210,10 @@
  "fr/bananabucks.png": {
   "heading": "BananaBucks",
   "text": "Un budget de voyage partagé entre amis, dans n'importe quelle devise."
+ },
+ "fr/bank-security-index.png": {
+  "heading": "U.S. Bank Cybersecurity Readiness Index",
+  "text": "Comparez comment les banques américaines protègent réellement votre compte contre le piratage, au-delà de simples cases à cocher passkeys et 2FA."
  },
  "fr/benefits-finder.png": {
   "heading": "Benefits Finder",

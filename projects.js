@@ -329,6 +329,54 @@ window.PROJECTS = [
     ]
   },
   {
+    slug: "bank-security-index",
+    areas: ["money", "privacy"],
+    name: "U.S. Bank Cybersecurity Readiness Index",
+    tagline: "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes.",
+    question: "How well does my bank actually protect my account from being taken over?",
+    answer: "Public checks can already measure a bank's email, web and encryption hygiene, and open datasets list which login options banks offer. We haven't scored any banks yet, and we don't know how many actually let you turn off weak fallbacks or lock down transfers until we check them.",
+    description:
+      "Most security trackers treat bank login protection as a simple yes-or-no checkbox, like whether a bank supports passkeys. In practice, your account is only as strong as its weakest path in: a strong login option means far less if an attacker can still fall back to text-message codes, guessable recovery questions, or unguarded outbound transfers. Meanwhile, regulatory exams and commercial cyber ratings aren't built for everyday customers. This free, open-source index would score U.S. banks from 0 to 100 on observable account-protection hygiene across six standards-backed areas: login strength and whether weak fallbacks can be disabled, account recovery and transfer lockdowns, email anti-phishing checks, web and encryption hygiene, tokenized open banking, and public vulnerability disclosure. Each bank would be tracked by its official FDIC and Federal Reserve IDs, with every fact kept in one of three clear evidence tiers—strictly passive public scans, verbatim-quoted public policies, or reviewer-checked customer reports—and unknown details left blank rather than guessed. Banks and customers could submit documented corrections, and the site would state clearly that it measures observable customer-facing protections, not a bank's internal security team or overall safety.",
+    status: "idea",
+    updated: "2026-12-28",
+    platform: "Website and open data (planned)",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "A static website and data files refreshed by free scheduled GitHub jobs, using strictly passive public checks and open datasets." },
+    method: {
+      summary: "Planned: AI extracts cited facts from public bank pages and drafts plain-language gap summaries; deterministic rules calculate every score, and AI never guesses missing policies.",
+      steps: [
+        "Scheduled, strictly passive scans inspect public DNS, email anti-phishing records (SPF, DKIM, DMARC, BIMI), HTTPS and security headers, encryption and post-quantum key exchange, and /.well-known/ security files—never probing logins or private portals.",
+        "Open, license-clean feeds (2FA Directory, Passkeys Directory, Dashlane passkeys resources, disclose.io, and bounty-targets-data) provide baseline data with attribution, matched to official FDIC and Federal Reserve IDs.",
+        "AI helps extract security claims from banks' public help centers and policy pages, rejecting any claim without an exact source URL, a verbatim quote and a date; a person reviews every change before it is published.",
+        "Account-holder reports on behind-the-login controls (such as disabling SMS fallback or locking down transfers) sit in a separate evidence tier and require redacted screenshots or step-by-step notes reviewed by a person.",
+        "A deterministic, unit-tested scoring engine computes the 0–100 score and weakest-link caps directly from the verified data, and never uses AI to score a bank or fill in unknown policies from memory."
+      ]
+    },
+    next: "",
+    goals: [
+      "Finalize the bank data schema, standards-backed rubric (NIST SP 800-63B-4, OWASP ASVS 5.0, RFC 9989, RFC 9116, FDX) and weakest-link downgrade tests.",
+      "Seed 20 to 30 major U.S. retail and online-only banks from the FDIC BankFind API, combined with licensed open datasets and automated passive scans.",
+      "Launch a fast, sortable static website showing each bank's best login factor beside its strictest enforceable policy, evidence tiers, verbatim citations and plain-English gap summaries.",
+      "Open a documented right-of-reply and community submission workflow for bank security teams and account holders.",
+      "Expand in Phase 2 to U.S. credit unions, regional banks and major brokerages (including transfer and ACATS lockdowns), plus historical trendlines and downloadable open snapshots."
+    ],
+    support: [
+      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20U.S.%20Bank%20Cybersecurity%20Readiness%20Index", text: "Tell us a little about yourself and which part you'd build first." },
+      { label: "Suggest a bank or check", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us which U.S. banks to include first, or a security gap you've run into." },
+      { label: "Pass it on", text: "Share it with security researchers and consumer advocates who could review the rubric." }
+    ],
+    links: [
+      { label: "FDIC BankFind Suite (official bank registry)", url: "https://banks.data.fdic.gov" },
+      { label: "2FA Directory (CC-BY-4.0 open MFA dataset)", url: "https://2fa.directory" },
+      { label: "Passkeys Directory (CC-BY-4.0 open passkey dataset)", url: "https://whynopasskeys.com" },
+      { label: "disclose.io (CC0 vulnerability disclosure database)", url: "https://disclose.io" },
+      { label: "MDN HTTP Observatory (passive web header checks)", url: "https://developer.mozilla.org/en-US/observatory" }
+    ],
+    log: [
+      { date: "2026-12-28", text: "Idea added." }
+    ]
+  },
+  {
     slug: "claim-structure-lab",
     areas: ["ai", "learning"],
     name: "Claim Structure Lab",
