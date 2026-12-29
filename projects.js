@@ -83,9 +83,9 @@ window.PROJECTS = [
     question: "How much will this cloud command cost me before I run it?",
     answer: "Google's published prices are enough to work it out for the commands gcost knows, right before they run. It covers one Google region so far. The bill itself is no help in time: in our test it took about 27 hours to show the full cost.",
     description:
-      "Many cloud commands cost money, and nothing tells you how much before you run one: some charge for every file they touch, some for the data they read, and some by the hour until you delete what they made. For example, one storage backup of about 690,000 small files was billed $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud and bq commands. Right before a command runs, it works out the cost from Google's published prices, whether it copies files, queries data or starts a machine. If that goes over the budget you set, the command waits for your approval. It also lists what is still running and costing money. It is built especially for AI agents, which run these commands without seeing the cost: a small script puts gcost in front of each gcloud and bq command an agent runs. Machine and database prices cover one Google region (us-central1) so far, and gcost asks before creating anything it has no price for. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing took about 27 hours to show the full cost.",
+      "Many cloud commands cost money, and nothing tells you how much before you run one: some charge for every file they touch, some for the data they read, and some by the hour until you delete what they made. For example, one storage backup of about 685,000 small files was billed $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud and bq commands. Right before a command runs, it works out the cost from Google's published prices, whether it copies files, queries data, runs a Cloud Build or starts a machine. If that goes over the budget you set, the command waits for your approval. It also lists what is still running and costing money. It is built especially for AI agents, which run these commands without seeing the cost: a small script puts gcost in front of each gcloud and bq command an agent runs. Machine and database prices cover one Google region (us-central1) so far, and gcost asks before creating anything it has no price for. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing took 26 hours and 51 minutes to show the full cost.",
     status: "beta",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     platform: "Command line",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "It uses Google's published prices, and its own price checks are free or cost a tiny fraction of a cent. It sends nothing about you or your files to us." },
@@ -111,6 +111,7 @@ window.PROJECTS = [
     tryIt: "https://github.com/dcreey/gcost",
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/gcost" }],
     log: [
+      { date: "2026-12-26", text: "Billing delay test finished: the full 5-cent cost showed in Google's billing after 26 hours and 51 minutes. Also added Cloud Build pricing." },
       { date: "2026-12-25", text: "Version 0.2.0: gcost now prices BigQuery queries and commands that create machines, disks, clusters and databases, and checks each gcloud and bq command an AI agent runs, right before and after it. It also comes with a kill switch that can turn off billing for a project that runs over its budget; ours is still in trial mode, where it only sends alerts." },
       { date: "2026-12-25", text: "Measured how late cloud billing is with 1,000 empty files, about 5 cents: Google's request counts showed them within 5 minutes and gcost's 15-minute check within 7. The billed cost first moved, by one cent, after almost 8 hours, and took about 27 hours to show the full amount. It was one test, and the bill included other small charges." },
       { date: "2026-12-24", text: "Idea added after a $34 surprise bill. Work started." }
@@ -122,37 +123,43 @@ window.PROJECTS = [
     name: "Green Card Reminders",
     tagline: "Reminders and plain-language help for green card holders to stay on the right side of the rules.",
     question: "What do I have to do, and by when, to keep my green card?",
-    answer: "The main rules are public, but easy to miss. A first version of the app is being tested, and we don't know yet how well its reminders work for people.",
+    answer: "The main rules are public, and an iPhone app can track 19 of them—from address deadlines and card renewals to travel limits and citizenship dates—entirely on your phone, with no account or server. The app is in testing on iPhone in English and Spanish, but an immigration lawyer has not reviewed the rules yet, and we don't know yet how well its reminders work in everyday life.",
     description:
-      "Green card holders have rules most people only learn by accident: report a new address to the government within 10 days of moving, renew the card on time, file to remove conditions before a 2-year card runs out, and watch how long they spend abroad. This free app would remind people at the right moment, explain each step in plain words, and link to the official forms. Everything stays on the phone: no account, no server, nothing sent anywhere. It explains the rules but is not legal advice, and points to free legal help when a situation is complicated.",
-    status: "building",
-    statusNote: "First build in testing on TestFlight",
-    updated: "2026-12-23",
-    platform: "iPhone (in testing)",
+      "Green card holders face strict deadlines and travel rules that most people only learn by accident: reporting a new address within 10 days of moving, renewing a 10-year card on time, filing to remove conditions in the 90-day window before a 2-year card expires, checking Selective Service, and watching how long they spend outside the US. Existing apps mostly count down to citizenship and skip the rest. Green Card Reminders is a free iPhone app, in English and Spanish, that turns your card details into local reminders, explains 19 rules in plain words with links to official forms and sources, counts days abroad the way US immigration does, and shows your earliest date to apply for citizenship on both the 5-year and 3-year paths—including how a planned trip would change it. When you leave the US, it sends a notice with your return-by dates and how many days abroad you have left before citizenship timing is affected. If you turn on optional location checks, the app can notice trips abroad on the phone using built-in public-domain border maps (never sending your location anywhere) and ask if you've moved after 5 days in a new US area. Everything stays on your phone: no account, no server, no tracking, and no network calls. It explains the rules but is not legal advice, and links to free and low-cost legal help.",
+    status: "beta",
+    statusNote: "On TestFlight; rules not yet reviewed by a lawyer",
+    updated: "2026-12-24",
+    platform: "iPhone",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
-    cost: { tier: "free", note: "Reminders and records stay on the phone. Nothing to run." },
+    cost: { tier: "free", note: "Reminders, records and optional border checks stay on the phone. Nothing to run." },
     method: {
-      summary: "Planned: AI researches the rules from official sources, an immigration lawyer checks them, and no AI runs in the app.",
+      summary: "Claude researched the 19 rules from official sources and wrote the app and its tests; an immigration lawyer has not reviewed them yet, and no AI runs in the app.",
       steps: [
-        "Claude researches each rule from official sources (US Citizenship and Immigration Services, the law itself, the State Department) and links every rule to its source.",
-        "An immigration lawyer reviews the rules before the app is released.",
-        "The app only explains and reminds. It never files anything for you or decides your case."
+        "Claude researched 19 rules from official US government sources (US Citizenship and Immigration Services, federal law, and the State Department) and pinned every rule to its source and last-checked date.",
+        "Claude wrote the iPhone app, its Spanish translation, and 108 automatic unit tests checking the date math, travel rules, and on-device border checks.",
+        "Optional trip and move detection uses public-domain Natural Earth border data built into the app, so location never leaves the phone and no map or lookup service is called.",
+        "Every rule is marked as not yet reviewed by a lawyer; an immigration lawyer will review all 19 rules in English and Spanish before public release.",
+        "No AI runs inside the app. It only explains and reminds—it never files forms or gives legal advice."
       ]
     },
-    next: "",
+    next: "Have an immigration lawyer review all 19 rules in English and Spanish, add end-to-end tests, and prepare for the App Store.",
     goals: [
-      "Research every rule, pinned to its official source: address changes, card renewal, 2-year cards, travel, citizenship timing, Selective Service.",
-      "Build a first version around the 10-day address-change reminder.",
-      "Count days spent abroad and in the US, and show the earliest date to apply for citizenship.",
-      "Start in English and Spanish, then add more languages.",
+      "Have an immigration lawyer review all 19 rules in English and Spanish before public release.",
+      "Release on the App Store after lawyer review and TestFlight testing.",
+      "Add backup and export for trip history (including a format ready for the citizenship application) so people can switch phones without an account.",
+      "Add end-to-end tests for the app's screens and notifications.",
+      "Add more languages beyond English and Spanish, starting with languages common among new green card holders."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Green%20Card%20Helper", text: "Tell us a little about yourself and what you'd build first." },
-      { label: "Share what was confusing", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "If you have a green card, tell us which rules caught you out." },
-      { label: "Pass it on", text: "Share it with immigration lawyers and legal aid groups who could review the rules." }
+      { label: "Review the rules", url: "https://github.com/dcreey/green-card-helper/issues", text: "Immigration lawyers and legal aid staff: help review the 19 rules in English and Spanish before public release." },
+      { label: "Share what was confusing", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "If you have a green card, tell us which rules caught you out or what would make the reminders more useful." },
+      { label: "Pass it on", text: "Share it with immigration lawyers, legal aid groups, and green card holders." }
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/green-card-helper" }],
     log: [
+      { date: "2026-12-24", text: "Build 2 prepared for TestFlight: added optional on-device trip detection using public-domain border maps, a 5-day \"Have you moved?\" check, an immediate notice when leaving the US with return-by dates and days abroad left for citizenship, repeating address-change reminders, a 19th rule on what counts as the US, and quarterly source-check reminders (108 unit tests)." },
+      { date: "2026-12-23", text: "Renamed to Green Card Reminders for the App Store, added the app icon and privacy manifest, and prepared the first TestFlight build." },
+      { date: "2026-12-22", text: "First working iPhone app in English and Spanish: 18 cited rules, local reminders, USCIS day-counting, 5-year and 3-year citizenship dates, and legal-help links." },
       { date: "2026-12-16", text: "Idea added." }
     ]
   },
@@ -162,40 +169,46 @@ window.PROJECTS = [
     name: "Bill Checker",
     tagline: "Check a medical bill for mistakes and overcharges before you pay it.",
     question: "Is my medical bill right?",
-    answer: "We don't know yet how many mistakes a phone can catch on its own. A first version of the app is being tested.",
+    answer: "A phone can read a bill on its own, explain most lines within code-licensing rules, catch common math, duplicate, bundling, surprise-billing and published-price problems on test bills, and draft a dispute letter in English or Spanish. We don't know yet how well it holds up on real hospital statements from different billing systems, and a medical billing advocate and a lawyer still need to review its checks and letters.",
     description:
-      "Medical bills are full of codes most people can't read, and mistakes are common: the same charge listed twice, a service you never got, a price far above what the hospital publishes. This free app would read a photo of your bill or your insurer's explanation of benefits on your phone, explain each line in plain words, and flag what looks wrong. Where Medical Cost Map has prices for that hospital, it would compare each charge to what insurers typically pay and the hospital's own cash price. Then it would help you ask for an itemized bill or write a dispute letter. Other bill apps exist, but they're closed and charge for the letters; this one would be free and open, and your bill would never leave your phone.",
-    status: "building",
-    statusNote: "First build in testing on TestFlight",
+      "Medical bills are full of codes most people can't read, and mistakes are common: duplicate charges, math errors, tests billed separately from the panel they belong to, vague fees, or a price higher than what the hospital itself publishes. Other bill apps charge for dispute letters or upload your bill to an outside server or AI service. Bill Checker is a free, open-source iPhone app that reads an itemized hospital bill, a doctor's bill or an insurer's explanation of benefits from your camera, a photo or a PDF right on your phone, using Apple's built-in text reading. Your bill is never uploaded and is cleared when you close the app. It explains each line in plain words as far as code licensing allows (using public-domain government lists and our own wording, never copyrighted AMA, hospital-association or dental descriptions), flags likely problems as questions to ask—including duplicates, math errors, starter bundling checks, vague or convenience charges, retired codes, balance billing, surprise out-of-network bills and bills $400 or more over a good-faith estimate—and drafts an editable itemized-bill request or dispute letter in English or Spanish for you to send yourself. Where Medical Cost Map has the hospital, it compares each charge with the hospital's own published list price and shows typical insurer and cash prices as context. Price lookup stays off the network by default using a small bundled sample; if you turn on Online mode to check live Medical Cost Map files, the host's ordinary server logs can see your IP address, the hospital's 3-digit ZIP prefix and which billing codes were looked up, never your bill, amounts, name or insurance. It is not medical billing or legal advice.",
+    status: "beta",
+    statusNote: "Version 0.1.0 in testing on TestFlight; waiting for advocate review",
     updated: "2026-12-23",
-    platform: "iPhone (in testing)",
+    platform: "iPhone",
     principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
-    cost: { tier: "free", note: "Reading the bill happens on the phone, and prices come from Medical Cost Map's public data files. Nothing to run." },
+    cost: { tier: "free", note: "Reading the bill happens on the phone, and price comparisons use Medical Cost Map's public static files (a small bundled sample by default, or optional online lookups). No servers, no paid APIs, no AI service, no accounts and no tracking." },
     method: {
-      summary: "Planned: AI helps build the app and write the plain-language explanations of billing codes; no AI service sees your bill.",
+      summary: "Claude built the app, checks and letter templates from public rules and datasets; no AI runs inside the app, and an advocate and lawyer still need to review it.",
       steps: [
-        "Claude helps write the code and the plain-language explanation of each common billing code, linked to its official source.",
-        "Text is read from the photo on the phone itself. The bill is never uploaded.",
-        "Prices to compare against come from Medical Cost Map, which is built from the prices hospitals are required to publish.",
-        "A medical billing advocate reviews the checks and the letter templates before release.",
-        "The app flags what looks wrong and explains why. It never contacts the hospital or insurer for you."
+        "Claude wrote the SwiftUI app, bill parser, checks, letter templates and 47 unit tests, tested on synthetic PDFs, images and phone photos on Mac and iOS simulators.",
+        "Text is read on the phone with Apple Vision and PDFKit. Bills stay in memory on the device and are never uploaded or sent to any AI service.",
+        "Code explanations respect licensing limits: public-domain CMS HCPCS descriptions (8,770 codes), CMS type-of-service groups (~17,000 codes), our own plain-language labels for 220 common CPT codes and our own department group names—never copyrighted AMA CPT, NUBC revenue-code or ADA dental text, and no AMA-gated NCCI edits or Medicare CPT fee schedules.",
+        "Hospital price comparisons read Medical Cost Map's static files (built from prices hospitals must publish). Online lookups are opt-in and explained in Settings before you turn them on.",
+        "A medical billing advocate, a lawyer and a native Spanish speaker still need to review the checks, thresholds, legal notes and letters before release, and the parser has not yet been tested on real hospital statements.",
+        "The app flags what looks worth asking about and drafts letters you edit and share yourself. It never contacts a hospital or insurer for you."
       ]
     },
-    next: "",
+    next: "Have a medical billing advocate, a lawyer and a native Spanish speaker review the checks, legal notes and letters, then test the parser on anonymized real hospital and doctor bills.",
     goals: [
-      "Read an itemized bill or explanation of benefits from a photo, on the phone.",
-      "Explain every line in plain words and flag duplicate charges and math errors.",
-      "Compare each charge with Medical Cost Map's prices for that hospital, where it has them.",
-      "Write a request for an itemized bill and a dispute letter, ready to send.",
-      "Start in English and Spanish."
+      "Have a medical billing advocate and a lawyer review the checks, price thresholds, legal notices and dispute letters, and have a native speaker review the Spanish wording.",
+      "Collect anonymized real hospital and doctor bill layouts (Epic, Cerner, Meditech and multi-page statements) and map table columns by position on the page.",
+      "Compare explanation-of-benefits allowed amounts with each insurer's typical negotiated rate, and add a Medicare price benchmark for doctors' bills if an open public dataset allows it.",
+      "Save bills securely on the phone (easy to delete), pair a bill with its explanation of benefits automatically, and expand our own plain-language labels for common billing codes.",
+      "Make online price lookups more private by downloading prices for a whole 3-digit ZIP area at once, and release the app on the App Store."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Bill%20Checker", text: "Tell us a little about yourself and what you'd build first." },
-      { label: "Share a billing mistake", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us what went wrong on a bill you got (leave out personal details), so the app checks for it." },
-      { label: "Pass it on", text: "Share it with medical billing advocates and patient groups who could review the checks." }
+      { label: "Share a billing mistake or layout", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us what went wrong on a bill you got, or describe a real statement layout (leave out all personal details), so the app catches it." },
+      { label: "Review the checks or code", url: "https://github.com/dcreey/bill-checker", text: "The app, checks and letter templates are open on GitHub. Medical billing advocates, healthcare lawyers and native Spanish speakers are especially helpful." },
+      { label: "Pass it on", text: "Share it with medical billing advocates and patient groups who could review the checks and letters." }
     ],
-    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/bill-checker" }],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/bill-checker" },
+      { label: "Medical Cost Map (published hospital prices)", url: "https://medical-costs.usefulailab.org" }
+    ],
     log: [
+      { date: "2026-12-23", text: "Version 0.1.0 prepared for TestFlight testing on iPhone, with app icon, privacy manifest, release script and an EOB reading fix for iOS 27." },
+      { date: "2026-12-22", text: "First working iPhone app built: on-device camera, photo and PDF reading, plain-language code explanations, billing and EOB checks, Medical Cost Map price comparison, English and Spanish letters, and 47 unit tests passing on Mac and iOS simulators." },
       { date: "2026-12-22", text: "Idea added." }
     ]
   },
@@ -205,83 +218,90 @@ window.PROJECTS = [
     name: "Drug Price Check",
     tagline: "See what a prescription should cost, and whether your copay is more than paying cash.",
     question: "Would I pay less for this prescription without my insurance?",
-    answer: "Often you can tell for generic drugs, by comparing your copay with public prices, and a first version does that now. For brand-name drugs, hidden rebates mean nobody outside can say for sure.",
+    answer: "Often you can tell for generic drugs by comparing your copay with public prices—for many generics, pharmacies pay only a few dollars, while copays and even what Medicare plans pay can be much higher. You can check one drug or compare a full year of Medicare drug plans now. Commercial insurers' prices aren't public until December 2027, brand-name rebates stay hidden, and a pharmacist hasn't reviewed the site yet.",
     description:
-      "People often pay more for a prescription with their insurance than they would paying cash, and never know it. This free website would show what a drug should cost, from public prices: what pharmacies pay for it (Medicaid's weekly survey of pharmacy costs), what Medicare drug plans pay for it, and what a low-markup pharmacy like Cost Plus Drugs charges. You type in the copay your pharmacy quoted, and it tells you whether paying cash would be cheaper and where. Your own plan's prices aren't public, so you enter them yourself. Insurers are due to start publishing their drug prices in December 2027, and the site would add them when they do. It works best for generic drugs; for brand-name drugs the real price is hidden by rebates, and the site says so.",
-    status: "prototype",
-    updated: "2026-12-23",
+      "People often pay more for a prescription with their insurance than they would paying cash, and never know it. Commercial insurers aren't required to publish their drug prices until December 2027, and brand-name prices are hidden behind confidential rebates. This free website brings together public price lists—Medicaid's weekly survey of what pharmacies pay, Medicare's quarterly drug plan prices and coverage lists, and the National Library of Medicine's drug catalog—covering more than 3,000 drugs. Search any drug to see what pharmacies pay for it, a cost-based cash price, a low-markup mail-order estimate using Cost Plus Drugs' published formula, and what Medicare plans pay, then type in your quoted copay to see whether paying cash could save money. Each drug page also shows a 3-year price trend (flagging sharp jumps that can point to a shortage), monthly costs for 30-, 60- and 90-day fills, cheaper ways to take the same daily amount (such as two half-strength tablets or a capsule instead of a tablet, never splitting tablets), and a Copy for AI button to take the numbers to your own AI chat. People on Medicare can also compare every drug plan offered in their state and county for their own list of drugs, estimating a full year of premiums, deductibles, copays, covered insulin ($35 a month cap), and the yearly out-of-pocket limit. Everything runs in your browser: your copay and drug list are never saved, sent anywhere, or put in the page address. It works best for generic drugs; brand-name prices are marked as before rebates, and the site never tells anyone to stop taking a drug or to switch.",
+    status: "beta",
+    statusNote: "Not yet reviewed by a pharmacist",
+    updated: "2026-12-24",
     platform: "Website",
     live: "https://drug-prices.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "Public price lists turned into data files and refreshed by a free scheduled job. What you type stays in your browser." },
+    cost: { tier: "free", note: "Static files on Cloudflare's free plan, refreshed by a free weekly GitHub job from public government data. No server and no AI at run time; what you type stays in your browser." },
     method: {
-      summary: "Planned: code turns public price lists into data files, AI helps write it, and a pharmacist checks the comparisons.",
+      summary: "Claude wrote the website and data pipeline from public price lists; no AI runs on the site or in the weekly update, and a pharmacist still needs to review the comparisons.",
       steps: [
-        "Claude helps write the code that reads Medicaid's pharmacy cost survey and Medicare's drug plan prices, and matches drugs by name, strength and form.",
-        "Every price shows where it came from and how old it is.",
-        "A pharmacist reviews how drugs are matched and how cash prices are worked out before release.",
-        "The copay you enter never leaves your browser. The site compares prices; it never tells you to stop taking a drug or to switch."
+        "Claude helped write the code that downloads Medicaid's weekly pharmacy cost survey (NADAC), the National Library of Medicine's drug list (RxNorm), and Medicare's quarterly Part D plan files, matching drugs by name, strength and form.",
+        "Every Thursday, a free GitHub job rebuilds the static price files and 3-year price history, runs automated checks on matching, price math and week-to-week changes, and opens a pull request; nothing goes live until a person merges it.",
+        "Every price shows its source and date, and brand-name prices are labeled as before confidential rebates.",
+        "A pharmacist has not yet reviewed how drugs are matched, how cash and mail-order estimates are calculated, or how Medicare plan costs are modeled.",
+        "No AI runs on the site. Your copay and drug list never leave your browser unless you choose to include them when copying for your own AI chat, and the site never tells anyone to stop or switch a drug."
       ]
     },
-    next: "",
+    next: "Have a pharmacist review drug matching, cash and mail-order assumptions, Medicare plan calculations, and the wording on the site.",
     goals: [
-      "Show what pharmacies pay for common generic drugs, updated every week.",
-      "Compare a copay you enter with the cash price at low-markup pharmacies.",
-      "Show what your Medicare drug plan pays, for people on Medicare.",
-      "Add insurers' published drug prices when they're required, from December 2027."
+      "Have a pharmacist review the matching, units, price assumptions and wording, and fix anything they find.",
+      "Confirm the Medicare plan comparison switches cleanly to 2027 plan files ($2,400 out-of-pocket cap and $700 deductible) when Medicare publishes them in early 2027.",
+      "Add commercial insurers' published prescription drug prices when they are required, from December 2027.",
+      "Use real prescription counts (such as Medicaid drug utilization data) to pick each drug's default strength, and translate the site into Spanish, French and German."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Drug%20Price%20Check", text: "Tell us a little about yourself and what you'd build first." },
-      { label: "Share a price you paid", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us a drug where your copay was more than the cash price, so we can test against it." },
-      { label: "Pass it on", text: "Share it with pharmacists who could check how prices are compared." }
+      { label: "Review as a pharmacist", url: "https://github.com/dcreey/drug-price-check/blob/main/REPORT.md#what-a-pharmacist-must-check", text: "We have a short checklist of drug-matching, unit and pricing assumptions waiting for a pharmacist's review." },
+      { label: "Share a price you paid", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about a drug where your copay was more than the cash price, or a price that looks wrong, so we can test against it." },
+      { label: "Report a bug or check the data", url: "https://github.com/dcreey/drug-price-check/issues", text: "The code, price pipeline and assumptions are open for anyone to inspect." }
     ],
-    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/drug-price-check" }],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/drug-price-check" },
+      { label: "Compare Medicare drug plans", url: "https://drug-prices.usefulailab.org/plans/" }
+    ],
     log: [
-      { date: "2026-12-23", text: "A first working version is live, built from public data." },
-      { date: "2026-12-22", text: "Idea added." }
+      { date: "2026-12-24", text: "Added a refresh schedule for reviewing the weekly automated price pull requests and updating yearly Medicare Part D limits." },
+      { date: "2026-12-23", text: "Added full-year Medicare Part D plan comparison by state and county (/plans/) with the $35 insulin cap, 3-year price trends with shortage flags, 30/60/90-day supply costs, cheaper-form checks, per-drug pages, and Copy for AI." },
+      { date: "2026-12-23", text: "First working version live at drug-prices.usefulailab.org, covering 3,042 drugs from public Medicaid, RxNorm and Medicare data." },
+      { date: "2026-12-22", text: "Idea added and data pipeline built." }
     ]
   },
   {
     slug: "benefits-finder",
     areas: ["money"],
     name: "Benefits Finder",
-    tagline: "Find the public benefits and tax credits you qualify for, privately, on your phone.",
+    tagline: "Pick your state to get an AI prompt with all public benefits there, backed by an open database of 660 US programs.",
     question: "What help can my family get, and how do we ask for it?",
-    answer: "The rules for many programs already exist as open code, so an app can check them privately on a phone. A first version is being tested. Only the agency that runs a program can say for sure whether you qualify.",
+    answer: "You can pick your state, copy a ready-made prompt with all federal and state programs we track there into your own AI assistant to sort through what fits, and browse or download the open database of 660 programs with official links. More than half of the state leads haven't been checked on agency pages yet, and only the agency that runs a program can say for sure whether you qualify.",
     description:
-      "Many people who qualify for public benefits never claim them, often because they don't know they qualify: food assistance (SNAP), Medicaid, health insurance subsidies, tax credits like the Earned Income Tax Credit, help with heating bills. This free app would ask a few questions about your household and show what you likely qualify for, roughly how much it's worth, and how to apply. The eligibility rules would come from PolicyEngine, a nonprofit's open-source model of US tax and benefit rules for every state, so they're kept up to date by people who track the law. The goal is to work everywhere in the US and keep your answers private, on your phone. MyFriendBen, an open-source screener that also uses PolicyEngine, already does this on the web in a few states.",
-    status: "building",
-    statusNote: "First build in testing on TestFlight",
-    updated: "2026-12-23",
-    platform: "iPhone (in testing)",
-    principles: ["free", "open-source", "no-server", "on-device", "private", "public-data"],
-    cost: { tier: "free", note: "The rules come from PolicyEngine's open-source model. Your answers stay on the phone. Nothing to run." },
+      "Many people who qualify for public benefits never claim them, often because programs are split across dozens of federal, state and local agencies and it is hard to even know what exists where you live. Benefits Finder is a free, static website and open database of 660 federal, state and local benefit programs across all 50 states and DC—covering food assistance (SNAP, WIC, school meals), health coverage (Medicaid, CHIP, Marketplace credits), tax credits (federal and state EITCs and child credits), cash help, energy bills, child care, housing and more. Pick your state to get a structured prompt for the AI chat of your choice (Claude, ChatGPT, Grok or Perplexity) containing every active program we track for your state and its official links, so your AI can ask a few plain-language questions about your household and help you sort through what to apply for first. The website never asks for, stores or sends your personal details, and anyone can browse, search or download the full database as JSON or CSV under CC BY 4.0.",
+    status: "prototype",
+    statusNote: "Website built; not deployed yet",
+    updated: "2026-12-29",
+    platform: "Website and open data",
+    principles: ["free", "open-source", "no-server", "private", "public-data"],
+    cost: { tier: "free", note: "Static website and open JSON/CSV data files on Cloudflare's free plan. No server, no paid APIs; any AI used is the visitor's own." },
     method: {
-      summary: "Planned: PolicyEngine's open-source rules decide eligibility, AI helps build the app, and no AI decides what you qualify for.",
+      summary: "Official agency pages and PolicyEngine US citations build an open program database; the site formats your state's programs into a prompt for your own AI.",
       steps: [
-        "Eligibility and amounts come from PolicyEngine's open-source rules, not from AI.",
-        "Claude helps write the app and the plain-language explanation of each benefit, linked to the official program page.",
-        "Results are estimates. The app shows how each one was worked out and points to the official application.",
-        "Benefits counselors review the questions and explanations before release."
+        "Each state's core portals (SNAP, Medicaid, CHIP and Marketplace) and federal programs were checked directly on official government pages; state earned income tax credit availability cites the IRS's official state list.",
+        "Additional state and local program leads and government citations were seeded from PolicyEngine US (AGPL-3.0) and are clearly labeled Unconfirmed until someone checks the agency's own page (49 confirmed, 239 partly checked, 372 unconfirmed leads).",
+        "A weekly GitHub job checks official links and flags broken ones; yearly refresh reminders track manual checks of program facts and federal figures.",
+        "No AI runs on the site and no personal information is collected or put in URLs. You copy the prompt or open your chosen AI chat yourself, where its terms apply."
       ]
     },
-    next: "",
+    next: "Deploy the static site to benefits.usefulailab.org and verify the remaining unconfirmed state program leads on their official agency pages.",
     goals: [
-      "Run PolicyEngine's rules on the phone so answers never leave it, or explain clearly what is sent if that isn't possible.",
-      "Ask as few questions as possible, in plain words.",
-      "Show what each benefit is worth and link to the official way to apply.",
-      "Start in English and Spanish."
+      "Publish the site at benefits.usefulailab.org so anyone can pick their state and hand its full benefits list to their AI.",
+      "Verify the 372 unconfirmed state and local program leads on their official agency pages and add direct application links.",
+      "Keep official links, income limits and yearly federal figures current through weekly link checks and yearly reviews."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Benefits%20Finder", text: "Tell us a little about yourself and what you'd build first." },
-      { label: "Pass it on", text: "Share it with benefits counselors and community groups who could review the questions." }
+      { label: "Check a state's programs", url: "https://github.com/dcreey/benefits-finder/blob/main/CONTRIBUTING.md", text: "Help verify unconfirmed state and local program records against official agency pages." },
+      { label: "Pass it on", text: "Share it with benefits counselors, mutual aid groups and community organizations." }
     ],
     links: [
       { label: "Source on GitHub", url: "https://github.com/dcreey/benefits-finder" },
-      { label: "PolicyEngine (the rules it would use)", url: "https://policyengine.org" },
-      { label: "MyFriendBen (an open-source screener on PolicyEngine)", url: "https://www.myfriendben.org" }
+      { label: "PolicyEngine US (open-source model whose citations seeded state leads)", url: "https://policyengine.org" },
+      { label: "MyFriendBen (open-source interactive screener)", url: "https://www.myfriendben.org" }
     ],
     log: [
+      { date: "2026-12-29", text: "Refocused as a website and open database: removed the iPhone app and browser rules calculator so the site focuses on giving you a state-by-state AI prompt with every benefit program and direct links to the 660-program CC BY 4.0 database." },
       { date: "2026-12-22", text: "Idea added." }
     ]
   },
@@ -291,40 +311,43 @@ window.PROJECTS = [
     name: "Power Plan Check",
     tagline: "See what an electricity plan will really cost you, based on how much power you actually use.",
     question: "Which electricity plan would really cost me the least?",
-    answer: "It depends on how much power you use each month, so the plan with the lowest advertised price often isn't the cheapest. A first version works it out from your own usage.",
+    answer: "It depends on how much power you use each month, so the plan with the lowest advertised price often isn't the cheapest—in Texas, for a home just under 1,000 kWh most months, the plan shown cheapest on Power to Choose costs $376–$596 more a year than the best plan. The site covers all 50 states and DC now, though a human expert hasn't reviewed every state's data yet.",
     description:
-      "In states where you can pick who sells you electricity, the offers are built to look cheaper than they are. In Texas, many of the plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; in a month just under that, the same plan can cost three times as much per kWh. In most other states, people who switch away from their utility's standard rate pay more than they would have, on average: hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website would keep an up-to-date, open database of every plan's real terms, from each plan's official facts label in Texas and from the states' own comparison sites and utilities' standard rates elsewhere. You enter your monthly usage, and it works out what each plan would cost you over a year. Like Card Benefits, it would also hand the data to the AI chat of your choice, so you can ask questions about your own situation.",
-    status: "prototype",
-    updated: "2026-12-23",
+      "In states where you can pick who sells you electricity, offers are often built to look cheaper than they are. In Texas, many plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; just under that, the same plan can cost far more per kWh. In other choice states, people who switch away from their utility's standard rate pay more on average—hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website keeps an open database of electricity plans and rates across all 50 states and DC, and works out what a year of power would really cost for your usage. In Texas it reads every English plan on Power to Choose (944 plans) and its official Electricity Facts Label, keeping only readings that reproduce all three averages on the label (87% of all plans) and pricing them with current delivery charges. In other choice states it shows utilities' default rates alongside supplier offers (Massachusetts, Ohio, DC and Rhode Island) or Illinois's price-to-compare history since 2017 and Attorney General actions. In the 37 states without individual residential supplier choice, it estimates bills from federal state averages and lists optional utility rate plans, community solar, and verified bill-help discounts, assistance and shutoff protections with dollar income limits. Every view includes \"What can I change?\" and Copy for AI buttons to hand the current numbers to your own AI chat. Your usage and household inputs stay in your browser and never go in the page address or Ask links.",
+    status: "beta",
+    statusNote: "All 50 states + DC; waiting for expert review",
+    updated: "2026-12-29",
     platform: "Website",
     live: "https://power-plans.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "A free scheduled job refreshes the plan data from public sources. Your usage stays in your browser." },
+    cost: { tier: "free", note: "Static files on Cloudflare's free plan, with a free weekly GitHub job refreshing plan and rate data from public sources. No server and no AI at run time; your usage stays in your browser." },
     method: {
-      summary: "Planned: code collects plans from official sources, AI helps write it, and people check how prices are worked out.",
+      summary: "Claude wrote the data collectors, label parser, cost math and website from official public sources; no AI runs on the site, and a consumer-utility expert still needs to review the state data.",
       steps: [
-        "Claude helps write the code that collects plans from official sources: Texas's Power to Choose list and each plan's facts label, and other states' comparison sites and utilities' standard rates.",
-        "Each plan's terms are stored as data (monthly fees, rates, bill credits and when they apply, delivery charges), with a link to the document they came from.",
-        "People check the terms read from a sample of facts labels every time the data is refreshed.",
-        "Your usage never leaves your browser unless you choose to send it to an AI chat yourself."
+        "Claude wrote the fetchers and parser for Texas's Power to Choose plans and Electricity Facts Labels, PUCT monthly delivery charges, choice-state default rates and offers (MA, OH, DC, RI), Illinois price history and Attorney General actions, and all 50 states' bill-help and protection programs.",
+        "Every Texas plan's terms (base fee, tiers, time of use, bill credits, minimum-usage fees and delivery charges) are kept only when the parsed math reproduces the label's own 500, 1,000 and 2,000 kWh averages, with a link to each source document.",
+        "A free weekly GitHub job refreshes the data, checks tariffs, and opens a pull request with a random sample of plans for a person to spot-check before merging.",
+        "Consumer advocates and utility experts have not yet reviewed all 50 states' rate tables, discount rules and wording.",
+        "Your usage and household numbers stay in your browser and never go in the page address or Ask links; they are included in copied AI text only if you tick \"Include my numbers\"."
       ]
     },
-    next: "",
+    next: "Have consumer advocates and utility experts review the sampled Texas labels, state rates and discount rules, and add automated offer collection for more choice states.",
     goals: [
-      "Texas first: every plan on Power to Choose, priced from its facts label, refreshed every week.",
-      "Work out a year's cost from your own monthly usage, which Texans can download free from Smart Meter Texas.",
-      "Add every utility's standard rate in the other states with choice, and flag offers that cost more.",
-      "Add other states' offers, starting with Massachusetts and Pennsylvania.",
-      "Hand the data to an AI chat of your choice to ask about your own situation."
+      "Have consumer advocates and utility experts review the sampled Texas labels, state default rates, discount rules and site wording.",
+      "Import 12-month interval data from Smart Meter Texas so time-of-use plans are priced from a home's actual hours of use.",
+      "Add automated supplier offers for Pennsylvania, Maryland and more Northeast choice states, and recover the remaining 13% of Texas plans whose labels need a browser.",
+      "Add ZIP-code lookup for delivery companies where public boundary tables exist."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Power%20Plan%20Check", text: "Tell us a little about yourself and what you'd build first." },
-      { label: "Share a plan that surprised you", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about an electricity bill that was higher than the plan promised." },
-      { label: "Pass it on", text: "Share it with consumer advocates and utility consumer offices who could check how prices are worked out." }
+      { label: "Review the data or code", url: "https://github.com/dcreey/power-plan-check", text: "Consumer advocates, utility researchers and developers can inspect the 50-state data, parsers and test suite on GitHub." },
+      { label: "Share a plan that surprised you", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us about an electricity bill that was higher than the plan promised, or a state discount we should check." },
+      { label: "Pass it on", text: "Share it with consumer advocates and utility consumer offices who could check how prices and protections are presented." }
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/power-plan-check" }],
     log: [
-      { date: "2026-12-23", text: "A first working version is live, built from public data." },
+      { date: "2026-12-29", text: "Added dollar income limits for discounts, household and children inputs, and upgraded Copy for AI." },
+      { date: "2026-12-28", text: "Expanded to all 50 states and DC: added all 37 regulated states, discounts, bill assistance and shutoff protections nationwide, and a 51-state test suite." },
+      { date: "2026-12-23", text: "A first working version is live at power-plans.usefulailab.org, built from public data." },
       { date: "2026-12-22", text: "Idea added." }
     ]
   },
@@ -352,7 +375,7 @@ window.PROJECTS = [
         "A deterministic, unit-tested scoring engine computes the 0–100 score and weakest-link caps directly from the verified data, and never uses AI to score a bank or fill in unknown policies from memory."
       ]
     },
-    next: "",
+    next: "Finalize the scoring schema and seed 20 to 30 major U.S. banks from FDIC BankFind, open MFA datasets and passive scans.",
     goals: [
       "Finalize the bank data schema, standards-backed rubric (NIST SP 800-63B-4, OWASP ASVS 5.0, RFC 9989, RFC 9116, FDX) and weakest-link downgrade tests.",
       "Seed 20 to 30 major U.S. retail and online-only banks from the FDIC BankFind API, combined with licensed open datasets and automated passive scans.",
@@ -400,7 +423,7 @@ window.PROJECTS = [
         "The site sends nothing anywhere: the prompt is made on your device, and you choose which AI to give it to."
       ]
     },
-    next: "",
+    next: "Write the entry format and test whether different people mark the same claims the same way.",
     goals: [
       "Write the format for an entry, and test it on a few proven conspiracies and a few untestable theories.",
       "Have several people mark the same claims separately, to see whether they agree.",
@@ -425,12 +448,13 @@ window.PROJECTS = [
     name: "Who Owns My Building?",
     tagline: "Find the real owner behind your landlord's company, and how their buildings are kept.",
     question: "Who is my landlord, really?",
-    answer: "In New York City, JustFix has shown that public records can answer this. We don't know yet which other cities publish enough to do the same.",
+    answer: "In New York City, JustFix has shown that public records can answer this, and an early local prototype already links 337,000 organization-owned buildings across Philadelphia, Cleveland and Chicago. We still need to finish privacy checks and human link review before publishing the code or site, and we found 37 of the 50 largest US cities publish free owner records.",
     description:
-      "Many rental buildings are owned through companies with names like \"123 Main Street LLC\", so tenants can't tell who their landlord really is or what else they own. This free website would trace a building's owner through public property and business records, group the buildings that share the same owners or addresses, and show complaints and code violations where cities publish them. The idea comes from Who Owns What, which the nonprofit JustFix built for New York City and shares as open source; this would bring it to other cities, one at a time. It would build on the same approach as Who Owns It?, the lab's map of who owns local businesses, and use public records only.",
+      "Many rental buildings are owned through companies with names like \"123 Main Street LLC\", so tenants can't tell who their landlord really is or what else they own. This free website traces a building's organizational owner through public property and business records, groups buildings that share the same company names or mailing addresses, and shows code violations and complaints where cities publish them. The approach is inspired by Who Owns What, which the nonprofit JustFix built for New York City, written from scratch using public records only. An early local prototype already runs for Philadelphia, Cleveland and Chicago (337,000 buildings, organizations only, keeping individual homeowners out) and was used to size the 50-city budget below; the code is held back from GitHub until a final privacy audit and fresh-history export are complete.",
     status: "idea",
-    updated: "2026-12-22",
-    platform: "Website (planned)",
+    statusNote: "Local prototype for 3 cities; privacy review before publishing code",
+    updated: "2026-12-24",
+    platform: "Website (in privacy review)",
     principles: ["free", "open-source", "no-server", "public-data"],
     cost: { tier: "low", note: "Public records turned into data files, stored online and served through a free content network for a few dollars a month. No server to run." },
     needsFunding: "Adding the 50 largest US cities and one year of running costs: about $150. People checking each city's links before it goes live is also needed and isn't included.",
@@ -447,34 +471,34 @@ window.PROJECTS = [
       margin: 25,
       goal: 150,
       goalNote: "for one year (rounded up)",
-      note: "Doesn't include anyone's time. Sized from the working versions for Philadelphia, Cleveland and Chicago (408 MB of data for 337,000 buildings), scaled to the 50 largest cities: about 4.5 GB, refreshed monthly. More visitors barely change the cost: the content network is free."
+      note: "Doesn't include anyone's time. Sized from the working local prototype for Philadelphia, Cleveland and Chicago (408 MB of data for 337,000 buildings), scaled to the 50 largest cities: about 4.5 GB, refreshed monthly. More visitors barely change the cost: the content network is free."
     },
     method: {
-      summary: "Planned: code links owners through public records, AI helps write it, and people check every link before it's shown.",
+      summary: "Claude wrote the local prototype that reads public city records and links company-owned buildings; a privacy gate keeps individual homeowners out, and people check links before anything goes live.",
       steps: [
-        "Claude helps write the code that reads each city's property records and the state's business records.",
-        "It is modeled on JustFix's open-source Who Owns What. Any of its code we reuse keeps its license (GPL-3.0) and credits JustFix.",
-        "Buildings are linked to the same owner only through shared names, addresses or officers in those records, and each link shows the record it came from.",
-        "People check how owners are linked before a city goes live.",
-        "It shows what the records say. It never guesses who owns a company when the records don't say."
+        "Claude wrote the Python pipeline and static site from scratch, inspired by the approach JustFix documents for Who Owns What (none of JustFix's code was copied).",
+        "Buildings are linked only for organizational owners (companies, nonprofits, banks, housing authorities) through shared company names and mailing addresses in public records, with every link pointing back to its source record.",
+        "An automated privacy gate and manual owner-list sampling filter out individual homeowners and private names before publishing.",
+        "People hand-check a sample of links and large landlord groups before a city goes live.",
+        "It shows what the public records say. It never guesses who owns a company when the records don't say."
       ]
     },
-    next: "",
+    next: "Finish the privacy audit on the Philadelphia, Cleveland and Chicago prototype, publish the repository with a clean history, and hand-check a sample of owner links.",
     goals: [
-      "Pick a first city with open property, business and code-violation records.",
-      "Search by address and see the owner, the company chain behind it, and the other buildings they own.",
-      "Show code violations and complaints for each building where the city publishes them.",
-      "Add more cities, one at a time."
+      "Complete the privacy review and publish the open-source repository and static site for Philadelphia, Cleveland and Chicago.",
+      "Hand-check at least 100 linked groups per city and verify each city's open-data terms before hosting it.",
+      "Expand across the 37 of the 50 largest US cities that publish free property-owner records.",
+      "Keep code violations, complaints and source citations updated monthly."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Who%20Owns%20My%20Building%3F", text: "Tell us a little about yourself and which city you'd start with." },
       { label: "Suggest a city", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us where renters most need this, and where the records are public." },
-      { label: "Pass it on", text: "Share it with tenant unions and housing groups who could say what they'd use." }
+      { label: "Pass it on", text: "Share it with tenant unions and housing groups who could review links and say what they'd use." }
     ],
     links: [
       { label: "Who Owns What (New York City, by JustFix)", url: "https://whoownswhat.justfix.org" }
     ],
     log: [
+      { date: "2026-12-24", text: "Local prototype narrowed to organization-owned buildings only across Philadelphia, Cleveland and Chicago (337,000 buildings, 408 MB), with an automated privacy gate and publishing checklist before the repo goes public." },
       { date: "2026-12-22", text: "Idea added." }
     ]
   },
@@ -486,10 +510,10 @@ window.PROJECTS = [
     question: "What am I really getting from my credit cards?",
     answer: "You can look it up now, card by card, with a link to the issuer's own page. A person hasn't yet checked most of the details, so follow the link before you rely on one.",
     description:
-      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. Card Wallet is a free website and open dataset of US credit card terms, read from each issuer's own public pages, with every card linked to its source. Pick the cards you have to see every credit and perk: how much it's worth, when it resets and whether you have to activate it. Or compare every card for how you spend before you get a new one. One button hands your cards and your question to your own AI assistant. There's no login, no tracking and no affiliate links, and your picks stay in your browser. Every card page is checked each day, and a history page shows how each card's fees, rewards, credits and perks have changed since 2018, from Internet Archive copies of its page. Together they build a public archive of card benefits that anyone can use for analysis and comparison. Why not just ask an AI chatbot? It may not be able to read every issuer's page, reading them all for every question costs far more, and what it recommends can be shaped by ads and marketing. One checked, open record is the same for everyone. It is not financial advice.",
+      "Credit cards come with annual fees, reward rates and statement credits that are easy to lose track of, and most card websites are paid to steer you toward a card. Card Benefits is a free website and open dataset of US credit card terms, read from each issuer's own public pages, with every card linked to its source. Pick the cards you have to see every credit and perk: how much it's worth, when it resets and whether you have to activate it. Or compare every card for how you spend before you get a new one. One button hands your cards and your question to your own AI assistant. There's no login, no tracking and no affiliate links, and your picks stay in your browser. Every card page is checked each day, and a history page shows how each card's fees, rewards, credits and perks have changed since 2018, from Internet Archive copies of its page. Together they build a public archive of card benefits that anyone can use for analysis and comparison. Why not just ask an AI chatbot? It may not be able to read every issuer's page, reading them all for every question costs far more, and what it recommends can be shaped by ads and marketing. One checked, open record is the same for everyone. It is not financial advice.",
     status: "live",
     statusNote: "Most card details and history not yet checked by a person",
-    updated: "2026-12-22",
+    updated: "2026-12-24",
     platform: "Website",
     live: "https://wallet.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
@@ -499,14 +523,14 @@ window.PROJECTS = [
       steps: [
         "Claude wrote the site and the daily job: it reads each issuer's list of cards, fetches every card's page and keeps only the sentences about benefits.",
         "Claude records the fees, rewards and credits from those sentences. Anything a page doesn't say is marked as missing instead of guessed.",
-        "New readings are marked unchecked until a person compares them with the card's page. So far people have checked 67 of 291 cards.",
+        "New readings are marked unchecked until a person compares them with the card's page. So far people have checked 67 of 295 cards.",
         "When a card's page changes, the card is flagged so its details are read and checked again. A failed check never overwrites the last good copy.",
         "Claude also read the Internet Archive's copies of each card page, about one a quarter since 2018, and recorded when the fee, rewards, credits or perks changed, with a link to each copy. No person has checked this history yet.",
         "The issuers' own wording is never published, only the facts, a link to each page, and the date its wording last changed.",
         "No AI runs on the site. The \"Ask your AI\" button hands your cards to the assistant you choose."
       ]
     },
-    next: "Have a person check the details Claude read for the other 224 cards.",
+    next: "Have a person check the details Claude read for the other 228 cards.",
     goals: [
       "Have a person check every card's details against its page.",
       "Have a person check the benefits history.",
@@ -520,6 +544,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/credit-card-archive" }],
     log: [
+      { date: "2026-12-24", text: "Added a refresh schedule, phone-width checks and sitemap checks; 295 cards now have extracted details (67 checked by a person)." },
       { date: "2026-12-22", text: "History of fees, rewards, credits and perks since 2018 for 270 cards, on its own page." },
       { date: "2026-12-22", text: "Ready: 320 cards listed, details for 291, and annual-fee history back to 2018 for 289." },
       { date: "2026-12-21", text: "Live at wallet.usefulailab.org, with every card page checked daily." },
@@ -538,9 +563,9 @@ window.PROJECTS = [
       "An iPhone app that knows about 830 data brokers, works out the best way to opt out of each, does as much of it as it can on the phone, and walks you through the rest. No account, no tracking, no ads, and nothing that depends on our servers. What you enter stays encrypted on your phone and goes only to the broker you opt out of. Works with California's new one-step deletion request and the Global Privacy Control signal, in English, French, Spanish and German.",
     status: "beta",
     statusNote: "Waiting for App Store review",
-    updated: "2026-12-16",
+    updated: "2026-12-26",
     platform: "iPhone",
-    principles: ["free", "open-source", "no-server", "private"],
+    principles: ["free", "open-source", "no-server", "on-device", "private"],
     cost: { tier: "free", note: "Runs entirely on the phone. Free for anyone to use and copy." },
     method: {
       summary: "Claude wrote the app and the tools that build its list of brokers. No AI runs inside the app.",
@@ -551,7 +576,7 @@ window.PROJECTS = [
         "Automatic tests check every change before it reaches people."
       ]
     },
-    next: "",
+    next: "Finish App Store review and release version 1.0.",
     goals: [
       "Release it on the App Store.",
       "Add New Jersey's and Connecticut's broker lists as those states open them in 2026–27.",
@@ -565,6 +590,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/opt-out-kit" }],
     log: [
+      { date: "2026-12-26", text: "Updated the App Store listing and screenshots for App Review feedback, linking to Useful AI Lab." },
       { date: "2026-12-16", text: "Sent to Apple for App Store review." },
       { date: "2026-12-08", text: "A daily to-do list of opt-outs, filling in forms for you, opting out by email, and optional automatic repeats." }
     ]
@@ -580,7 +606,7 @@ window.PROJECTS = [
       "A free website for shopping for medical care before you go. Search for a procedure, like \"having a baby\" or \"mammogram\", and compare hospitals near you on a map: what insurers typically pay, the cash price if you pay without insurance, and your own plan's rate when the hospital lists it. Each hospital also shows Medicare's quality scores, including its overall star rating, patient ratings and safety, so you can weigh price against how good the care is. And it shows whether your plan usually beats the cash price, so you can decide whether to use your insurance or pay cash, especially before you've met your deductible. Built only from public data: the prices hospitals and insurers are required to publish, plus Medicare's public data and quality ratings. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
     status: "building",
     statusNote: "Early version online: a few states, prices refreshed 4 times a year",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     platform: "Website",
     live: "https://medical-costs.usefulailab.org",
     principles: ["free", "open-source", "no-server", "public-data"],
@@ -615,7 +641,7 @@ window.PROJECTS = [
         "Rule: numbers come from published data, never from AI."
       ]
     },
-    next: "",
+    next: "Expand from 5 states to all 50 states and add everyday-word search in English and Spanish.",
     goals: [
       "Cover all 50 states.",
       "Refresh every price once a month, so it stays current.",
@@ -630,6 +656,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/healthcare-map" }],
     log: [
+      { date: "2026-12-24", text: "Set a quarterly price-refresh schedule while in beta and stopped keeping raw hospital files in cloud storage." },
       { date: "2026-12-17", text: "The code is now open for anyone on GitHub." },
       { date: "2026-12-17", text: "Early version for a few states, at medical-costs.usefulailab.org." },
       { date: "2026-10-19", text: "Reads hospital price files for one city (Chicago) and builds the first national data." }
@@ -637,7 +664,7 @@ window.PROJECTS = [
   },
   {
     slug: "pe-tracker",
-    areas: ["healthcare"],
+    areas: ["healthcare", "money"],
     name: "Who Owns It?",
     tagline: "Is that business independent, a chain, or private-equity owned?",
     question: "Who really owns the businesses in my town?",
@@ -646,7 +673,7 @@ window.PROJECTS = [
       "A free map showing whether local businesses are independently owned, part of a corporate chain, or backed by private equity, filterable by industry. Uses public records only. Adding a new kind of business means adding a new source of records, not rebuilding the map. Starting with Illinois and Ohio.",
     status: "building",
     statusNote: "Early version online: Illinois and Ohio, data refreshed 4 times a year",
-    updated: "2026-12-17",
+    updated: "2026-12-24",
     platform: "Website",
     live: "https://who-owns-it.usefulailab.org",
     principles: ["free", "open-source", "no-server", "public-data"],
@@ -685,7 +712,7 @@ window.PROJECTS = [
         "Planned for dentists and vets, which have no official ownership list: read each practice's website and have a low-cost AI model sort it, tested first on a small Illinois sample with free tools."
       ]
     },
-    next: "",
+    next: "Hand-check the Illinois dentist and vet results and expand beyond Illinois and Ohio.",
     goals: [
       "Check the dentist and vet results by hand, then cover every one in Illinois.",
       "Add more kinds of business: hospice and home health owners, doctors' practices, home services and funeral homes.",
@@ -698,6 +725,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/pe-tracker" }],
     log: [
+      { date: "2026-12-24", text: "Set a quarterly data-refresh schedule while in beta and added phone-width checks." },
       { date: "2026-12-17", text: "The code is now open for anyone on GitHub, and an early version is online for Illinois and Ohio." },
       { date: "2026-10-08", text: "Illinois first: gathering records, placing businesses on the map and sorting them, starting with nursing homes." }
     ]
@@ -712,7 +740,7 @@ window.PROJECTS = [
     description:
       "A free Spanish app for the Spanish of Mexico and Colombia. A 42,000-word dictionary with phrases, sayings, regional meanings and full conjugations for more than 4,400 verbs. A translator that puts Spanish into Mexican wording and checks your own Spanish as you type, explaining each mistake. Verb drills with fill-in-the-blank sentences across 28 tenses. Courses on the subjunctive (89 steps) and on por vs para, with a checker that picks the right one and says why. Flashcards that start from a placement quiz. Switch between Mexican and Colombian Spanish for the words, meanings and translations. It collects nothing and connects to nothing, and anyone can use, reuse and modify it.",
     status: "live",
-    updated: "2026-12-09",
+    updated: "2026-12-25",
     platform: "iPhone",
     app: "https://apps.apple.com/us/app/el-pie/id6763797810",
     principles: ["free", "open-source", "on-device", "private"],
@@ -727,7 +755,7 @@ window.PROJECTS = [
         "Some grammar judgements are Claude's and haven't yet been checked by a native speaker. The docs say which."
       ]
     },
-    next: "",
+    next: "Have native speakers check the remaining AI-drafted grammar rules and expand beyond Mexico and Colombia.",
     goals: [
       "Support the Spanish of every Spanish-speaking country, not just Mexico and Colombia.",
       "Keep the words and regional meanings up to date, refreshed on a regular schedule.",
@@ -741,6 +769,7 @@ window.PROJECTS = [
       { label: "Source on GitHub", url: "https://github.com/dcreey/el-pie" }
     ],
     log: [
+      { date: "2026-12-25", text: "Version 1.14 prepared, with iOS 27 copy-button fixes and test updates." },
       { date: "2026-12-09", text: "Automatic tests for the whole app; the Spanish checker accepts Mexican-only words like checar." },
       { date: "2026-11-19", text: "Por vs para course and checker added." },
       { date: "2026-11-18", text: "Version 1.13 on the App Store." },
@@ -774,7 +803,7 @@ window.PROJECTS = [
         "Where the app needs language, it uses free tools on the phone: Apple's built-in translation turns Wikipedia stories into Spanish."
       ]
     },
-    next: "",
+    next: "Add automated unit and UI tests for budget math and iCloud sync.",
     sponsor: false,
     support: [
       { label: "Rate it on the App Store", url: "https://apps.apple.com/us/app/bananabucks/id6821101936?action=write-review", text: "Ratings help other travellers find it." },
@@ -814,7 +843,7 @@ window.PROJECTS = [
         "The instructions warn against using a score to accuse or punish anyone. It is meant for studying groups of filings."
       ]
     },
-    next: "",
+    next: "Test on pre-ChatGPT human filings from more courts to calibrate local false-flag rates.",
     goals: [
       "Test it on filings from more courts, starting with human filings written before ChatGPT.",
       "Help courts and researchers count AI-assisted filings year by year, so changes and new rules can be measured.",

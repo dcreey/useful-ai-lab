@@ -9,11 +9,11 @@
  },
  "de/bank-security-index.png": {
   "heading": "U.S. Bank Cybersecurity Readiness Index",
-  "text": "Vergleiche, wie gut US-Banken dein Konto vor einer Übernahme schützen – über einfache Häkchen für Passkeys und 2FA hinaus."
+  "text": "Vergleichen Sie, wie gut US-Banken Ihr Konto vor einer Übernahme schützen – über einfache Häkchen für Passkeys und 2FA hinaus."
  },
  "de/benefits-finder.png": {
   "heading": "Benefits Finder",
-  "text": "Finden Sie die staatlichen Leistungen und Steuergutschriften, die Ihnen zustehen, privat auf Ihrem Telefon."
+  "text": "Wählen Sie Ihren Bundesstaat, um einen KI-Prompt mit allen dortigen staatlichen Leistungen zu erhalten, gestützt auf eine offene Datenbank mit 660 US-Programmen."
  },
  "de/bill-checker.png": {
   "heading": "Bill Checker",
@@ -25,7 +25,7 @@
  },
  "de/claim-structure-lab.png": {
   "heading": "Claim Structure Lab",
-  "text": "Sieh, wie eine Behauptung begründet wird, ohne gesagt zu bekommen, ob sie stimmt."
+  "text": "Sehen Sie, wie eine Behauptung begründet wird, ohne gesagt zu bekommen, ob sie stimmt."
  },
  "de/drug-price-check.png": {
   "heading": "Drug Price Check",
@@ -41,7 +41,7 @@
  },
  "de/gcost.png": {
   "heading": "gcost",
-  "text": "Sieh, was ein Google-Cloud-Befehl kostet, bevor du ihn ausführst."
+  "text": "Sehen Sie, was ein Google-Cloud-Befehl kostet, bevor Sie ihn ausführen."
  },
  "de/green-card-helper.png": {
   "heading": "Green Card Reminders",
@@ -81,7 +81,7 @@
  },
  "en/benefits-finder.png": {
   "heading": "Benefits Finder",
-  "text": "Find the public benefits and tax credits you qualify for, privately, on your phone."
+  "text": "Pick your state to get an AI prompt with all public benefits there, backed by an open database of 660 US programs."
  },
  "en/bill-checker.png": {
   "heading": "Bill Checker",
@@ -149,7 +149,7 @@
  },
  "es/benefits-finder.png": {
   "heading": "Benefits Finder",
-  "text": "Encuentra los beneficios públicos y créditos fiscales para los que calificas, en privado, en tu teléfono."
+  "text": "Elige tu estado para obtener un prompt de IA con todos los beneficios públicos disponibles allí, respaldado por una base de datos abierta de 660 programas de EE. UU."
  },
  "es/bill-checker.png": {
   "heading": "Bill Checker",
@@ -217,7 +217,7 @@
  },
  "fr/benefits-finder.png": {
   "heading": "Benefits Finder",
-  "text": "Trouvez les aides publiques et crédits d'impôt auxquels vous avez droit, en toute confidentialité, sur votre téléphone."
+  "text": "Choisissez votre État pour obtenir un prompt IA rassemblant toutes les aides publiques disponibles, appuyé sur une base ouverte de 660 programmes américains."
  },
  "fr/bill-checker.png": {
   "heading": "Bill Checker",
