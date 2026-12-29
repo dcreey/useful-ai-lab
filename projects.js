@@ -81,27 +81,27 @@ window.PROJECTS = [
     name: "gcost",
     tagline: "See what a Google Cloud command will cost before you run it.",
     question: "How much will this cloud command cost me before I run it?",
-    answer: "Google's published prices are enough to work it out for the commands gcost knows, right before they run. It covers one Google region so far. The bill itself is no help in time: in our test it took about 27 hours to show the full cost.",
+    answer: "Google's published prices are enough to work it out for the commands gcost knows, right before they run, across all Google Cloud regions (2,867 live Catalog rates). The bill itself is no help in time: in our test it took about 27 hours to show the full cost.",
     description:
-      "Many cloud commands cost money, and nothing tells you how much before you run one: some charge for every file they touch, some for the data they read, and some by the hour until you delete what they made. For example, one storage backup of about 685,000 small files was billed $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud and bq commands. Right before a command runs, it works out the cost from Google's published prices, whether it copies files, queries data, runs a Cloud Build or starts a machine. If that goes over the budget you set, the command waits for your approval. It also lists what is still running and costing money. It is built especially for AI agents, which run these commands without seeing the cost: a small script puts gcost in front of each gcloud and bq command an agent runs. Machine and database prices cover one Google region (us-central1) so far, and gcost asks before creating anything it has no price for. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing took 26 hours and 51 minutes to show the full cost.",
+      "Many cloud commands cost money, and nothing tells you how much before you run one: some charge for every file they touch, some for the data they read, and some by the hour until you delete what they made. For example, one storage backup of about 685,000 small files was billed $34 in a single day, and neither the person nor the AI agent running it saw that coming. gcost is a free command-line tool that sits in front of Google's own gcloud and bq commands. Right before a command runs, it works out the cost from Google's published prices, whether it copies or relocates files, queries data, runs a Cloud Build, or starts a VM, GPU, cluster, SQL, Redis or Spanner database. If that goes over the budget you set, the command waits for your approval. It also lists what is still running and costing money. It is built especially for AI agents, which run these commands without seeing the cost: a small script puts gcost in front of each gcloud and bq command an agent runs. Prices cover all Google Cloud regions from Google's Cloud Billing Catalog (2,867 rates), and gcost asks before creating anything it has no price for. Google's own budget alerts are no brake, because billing runs hours behind: in our 5-cent test, Google's request counts showed the uploads within 5 minutes, but its billing took 26 hours and 51 minutes to show the full cost.",
     status: "beta",
-    updated: "2026-12-26",
+    updated: "2026-12-29",
     platform: "Command line",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "It uses Google's published prices, and its own price checks are free or cost a tiny fraction of a cent. It sends nothing about you or your files to us." },
     method: {
       summary: "AI researches Google's billing rules and writes the code; real test runs check its counts against Google's own records.",
       steps: [
-        "Storage prices are read by a script from Google's official price list, and a weekly job opens a change when one moves. BigQuery, machine and database prices come from Google's pricing pages, each with its source and date.",
+        "Storage, BigQuery, VM, GPU, SQL, Redis and Spanner prices are read by a script from Google's free Cloud Billing Catalog API across every region, with each rate citing its SKU or pricing page and date.",
         "AI reads Google's documentation and writes down which charges each command causes, with a link to the page each rule came from.",
         "Small test runs check the tool's counts against Google's own count of requests, for each version of gcloud.",
         "People check the rules and approve any test that costs money; no AI service is used while the tool runs."
       ]
     },
-    next: "Prices for more Google regions, graphics cards, and services such as Redis and Spanner.",
+    next: "Automate regular Catalog price refreshes and cover storage on Amazon and Microsoft's clouds too.",
     goals: [
-      "Price more of what Google Cloud charges for, in every region.",
-      "Keep prices current automatically, at no cost to run.",
+      "Keep Google Cloud Catalog prices current automatically, at no cost to run.",
+      "Cover additional Google Cloud services and command flags as people report surprise bills.",
       "Cover storage on Amazon and Microsoft's clouds too."
     ],
     support: [
@@ -111,6 +111,7 @@ window.PROJECTS = [
     tryIt: "https://github.com/dcreey/gcost",
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/gcost" }],
     log: [
+      { date: "2026-12-29", text: "Expanded from one region to all Google Cloud regions (2,867 live Cloud Billing Catalog rates): added N4 and custom VMs, GPU accelerators (T4, P4, P100, V100, L4, A100, H100), Memorystore for Redis, Cloud Spanner, Cloud Storage buckets relocate, and batch-operations warnings." },
       { date: "2026-12-26", text: "Billing delay test finished: the full 5-cent cost showed in Google's billing after 26 hours and 51 minutes. Also added Cloud Build pricing." },
       { date: "2026-12-25", text: "Version 0.2.0: gcost now prices BigQuery queries and commands that create machines, disks, clusters and databases, and checks each gcloud and bq command an AI agent runs, right before and after it. It also comes with a kill switch that can turn off billing for a project that runs over its budget; ours is still in trial mode, where it only sends alerts." },
       { date: "2026-12-25", text: "Measured how late cloud billing is with 1,000 empty files, about 5 cents: Google's request counts showed them within 5 minutes and gcost's 15-minute check within 7. The billed cost first moved, by one cent, after almost 8 hours, and took about 27 hours to show the full amount. It was one test, and the bill included other small charges." },
@@ -267,32 +268,33 @@ window.PROJECTS = [
     name: "Benefits Finder",
     tagline: "Pick your state to get an AI prompt with all public benefits there, backed by an open database of 660 US programs.",
     question: "What help can my family get, and how do we ask for it?",
-    answer: "You can pick your state, copy a ready-made prompt with all federal and state programs we track there into your own AI assistant to sort through what fits, and browse or download the open database of 660 programs with official links. More than half of the state leads haven't been checked on agency pages yet, and only the agency that runs a program can say for sure whether you qualify.",
+    answer: "You can pick your state at benefits.usefulailab.org, copy a ready-made prompt with all federal and state programs we track there into your own AI assistant to sort through what fits, and browse or download the open database of 660 programs with official links (421 confirmed on agency pages, 239 partly checked, 0 unconfirmed). Benefits counselors haven't reviewed every state yet, and only the agency that runs a program can say for sure whether you qualify.",
     description:
       "Many people who qualify for public benefits never claim them, often because programs are split across dozens of federal, state and local agencies and it is hard to even know what exists where you live. Benefits Finder is a free, static website and open database of 660 federal, state and local benefit programs across all 50 states and DC—covering food assistance (SNAP, WIC, school meals), health coverage (Medicaid, CHIP, Marketplace credits), tax credits (federal and state EITCs and child credits), cash help, energy bills, child care, housing and more. Pick your state to get a structured prompt for the AI chat of your choice (Claude, ChatGPT, Grok or Perplexity) containing every active program we track for your state and its official links, so your AI can ask a few plain-language questions about your household and help you sort through what to apply for first. The website never asks for, stores or sends your personal details, and anyone can browse, search or download the full database as JSON or CSV under CC BY 4.0.",
-    status: "prototype",
-    statusNote: "Website built; not deployed yet",
+    status: "beta",
+    statusNote: "Live for all 50 states + DC; awaiting counselor review",
     updated: "2026-12-29",
     platform: "Website and open data",
+    live: "https://benefits.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "Static website and open JSON/CSV data files on Cloudflare's free plan. No server, no paid APIs; any AI used is the visitor's own." },
     method: {
       summary: "Official agency pages and PolicyEngine US citations build an open program database; the site formats your state's programs into a prompt for your own AI.",
       steps: [
-        "Each state's core portals (SNAP, Medicaid, CHIP and Marketplace) and federal programs were checked directly on official government pages; state earned income tax credit availability cites the IRS's official state list.",
-        "Additional state and local program leads and government citations were seeded from PolicyEngine US (AGPL-3.0) and are clearly labeled Unconfirmed until someone checks the agency's own page (49 confirmed, 239 partly checked, 372 unconfirmed leads).",
-        "A weekly GitHub job checks official links and flags broken ones; yearly refresh reminders track manual checks of program facts and federal figures.",
+        "Every state's core portals (SNAP, Medicaid, CHIP and Marketplace), federal programs, and state/local leads were checked against official government pages (421 confirmed directly on agency pages, 239 partly checked, 0 unconfirmed; 8 ended programs are marked so users aren't sent to closed programs).",
+        "State and local program leads and government citations were originally seeded from PolicyEngine US (AGPL-3.0), and state earned income tax credit availability cites the IRS's official state list.",
+        "A weekly GitHub job checks official links and flags broken ones; automated browser smoke and nightly end-to-end tests verify the site, and yearly refresh reminders track manual checks of program facts and federal figures.",
         "No AI runs on the site and no personal information is collected or put in URLs. You copy the prompt or open your chosen AI chat yourself, where its terms apply."
       ]
     },
-    next: "Deploy the static site to benefits.usefulailab.org and verify the remaining unconfirmed state program leads on their official agency pages.",
+    next: "Have benefits counselors review state listings and keep official links, income limits and yearly federal figures current.",
     goals: [
-      "Publish the site at benefits.usefulailab.org so anyone can pick their state and hand its full benefits list to their AI.",
-      "Verify the 372 unconfirmed state and local program leads on their official agency pages and add direct application links.",
-      "Keep official links, income limits and yearly federal figures current through weekly link checks and yearly reviews."
+      "Have benefits counselors and local mutual aid groups review state program details and add missing city or county programs.",
+      "Keep official links, income limits and yearly federal figures current through weekly link checks and yearly reviews.",
+      "Upgrade the remaining 239 partly checked records to fully confirmed agency-checked entries."
     ],
     support: [
-      { label: "Check a state's programs", url: "https://github.com/dcreey/benefits-finder/blob/main/CONTRIBUTING.md", text: "Help verify unconfirmed state and local program records against official agency pages." },
+      { label: "Check a state's programs", url: "https://github.com/dcreey/benefits-finder/blob/main/CONTRIBUTING.md", text: "Help review state and local program records or add missing county and city programs." },
       { label: "Pass it on", text: "Share it with benefits counselors, mutual aid groups and community organizations." }
     ],
     links: [
@@ -301,6 +303,7 @@ window.PROJECTS = [
       { label: "MyFriendBen (open-source interactive screener)", url: "https://www.myfriendben.org" }
     ],
     log: [
+      { date: "2026-12-29", text: "Published live at benefits.usefulailab.org, verified all 372 previously unconfirmed state and DC leads against official agency pages (flagging 7 newly confirmed ended programs), and added client unit tests plus Chrome smoke and nightly end-to-end tests." },
       { date: "2026-12-29", text: "Refocused as a website and open database: removed the iPhone app and browser rules calculator so the site focuses on giving you a state-by-state AI prompt with every benefit program and direct links to the 660-program CC BY 4.0 database." },
       { date: "2026-12-22", text: "Idea added." }
     ]
@@ -409,40 +412,43 @@ window.PROJECTS = [
     name: "Claim Structure Lab",
     tagline: "See how a claim is argued, without being told whether it's true.",
     question: "How can I tell a real cover-up from a conspiracy theory?",
-    answer: "We don't know yet whether the way a claim is argued is enough to tell. The first test is whether different people mark the same claim the same way.",
+    answer: "We don't know yet whether the way a claim is argued is enough to tell. The website, schema, 10 AI-drafted comparison claims, local AI prompt builder and inter-rater agreement tool are live at claims.usefulailab.org, and the first real test is having independent people mark the same claims to see whether they agree.",
     description:
-      "Fact-checks tell you whether one claim is true. This free website would show how a claim is built instead: whether anything could prove it wrong, how many people would have to be in on it, how many unproven steps it stacks up, and whether evidence against it gets counted as proof of a cover-up. Real conspiracies that were proven, such as Watergate, Tuskegee and MKUltra, would sit beside unproven and untestable ones, so you can compare them. It would never rule a claim true or false, because a true claim can be argued badly and a false one argued well. To look at a claim of your own, you'd copy a ready-made prompt into the AI you already use.",
-    status: "idea",
-    updated: "2026-12-26",
-    platform: "Website and open data (planned)",
+      "Fact-checks tell you whether one claim is true. This free website shows how a claim is built instead: whether anything could prove it wrong, how many people would have to be in on it, how many unproven steps it stacks up, and whether evidence against it gets counted as proof of a cover-up. Real conspiracies that were proven—such as Watergate, Tuskegee, MKUltra, COINTELPRO and tobacco industry disinformation—sit beside unproven and untestable theories so you can compare them side by side. It never rules a claim true or false or assigns a total score, because a true claim can be argued badly and a false one argued well. To look at a claim of your own, you paste it locally in your browser and copy a ready-made prompt into the AI you already use.",
+    status: "prototype",
+    statusNote: "10 AI-drafted claims; human review and inter-rater test pending",
+    updated: "2026-12-29",
+    platform: "Website and open data",
+    live: "https://claims.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "A static website and data files on free hosting. Any AI used is the visitor's own." },
+    cost: { tier: "free", note: "Static website and open JSON/CSV data files on Cloudflare's free plan. Any AI used is the visitor's own." },
     method: {
-      summary: "Planned: AI helps draft each entry from published sources, people check it, and the site itself runs no AI.",
+      summary: "AI drafts each entry from published sources using the seven CONSPIR traits; every entry is clearly labeled until people check it and test rater agreement, and the site itself runs no AI.",
       steps: [
         "The traits come from published research: the seven CONSPIR traits in The Conspiracy Theory Handbook by Stephan Lewandowsky and John Cook.",
-        "AI helps draft each entry. Every trait marked needs a quote or a source that shows it, and a person checks it before it's added.",
-        "Each trait is shown on its own. There is no total score, because a total would read like a verdict.",
-        "Automatic checks make sure every entry has the same fields and its sources.",
-        "The site sends nothing anywhere: the prompt is made on your device, and you choose which AI to give it to."
+        "AI helps draft each entry from primary and historical sources. Every marked trait requires grounded evidence and citations, and entries stay labeled AI-drafted until people check them.",
+        "Each trait is shown on its own. Automatic checks reject any total score or true/false verdict, because a total would read like a verdict.",
+        "A zero-dependency agreement tool computes pairwise agreement, Cohen's kappa and Fleiss' kappa so multiple people can mark claims blind and measure whether they agree.",
+        "The site sends nothing anywhere: the prompt is made on your device, pasted claims never enter URLs or Ask links, and you choose which AI to give it to."
       ]
     },
-    next: "Write the entry format and test whether different people mark the same claims the same way.",
+    next: "Have people check the 10 AI-drafted entries against their sources and run a blind multi-rater agreement test.",
     goals: [
-      "Write the format for an entry, and test it on a few proven conspiracies and a few untestable theories.",
-      "Have several people mark the same claims separately, to see whether they agree.",
-      "Publish the entries as open data that anyone can download.",
-      "Add a page where you paste a claim and copy a prompt for your own AI."
+      "Have people check the 10 AI-drafted entries against their primary sources and mark them human-checked.",
+      "Have several people mark the same claims separately using the rubric and agreement tool, to see whether they agree.",
+      "Expand the open dataset with more documented cover-ups and untestable claims suggested by readers."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20Claim%20Structure%20Lab", text: "Tell us a little about yourself and where you'd start." },
+      { label: "Join the inter-rater test", url: "https://github.com/dcreey/claim-structure-lab/blob/main/docs/INTER-RATER.md", text: "Mark the 10 claims blind using the rubric so we can measure whether different people agree." },
       { label: "Suggest a claim", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "A proven conspiracy or a theory worth comparing, with a good source." }
     ],
     links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/claim-structure-lab" },
       { label: "The Conspiracy Theory Handbook (the seven traits)", url: "https://skepticalscience.com/docs/ConspiracyTheoryHandbook.pdf" },
       { label: "ConspirED (research data labeled with six of the traits)", url: "https://aclanthology.org/2026.tacl-1.96/" }
     ],
     log: [
+      { date: "2026-12-29", text: "Published prototype at claims.usefulailab.org and open-sourced the repository: CONSPIR schema and validator, 10 AI-drafted comparison claims (5 proven conspiracies, 5 unproven/untestable theories), side-by-side compare page, local AI prompt analyzer, inter-rater rubric and kappa CLI, and browser smoke tests." },
       { date: "2026-12-26", text: "Idea added." }
     ]
   },
@@ -832,7 +838,7 @@ window.PROJECTS = [
     description:
       "A free, open-source tool that estimates how much of a U.S. court filing reads like AI-generated text. It runs on your own computer, so filings never leave it. Since ChatGPT, the share of federal civil cases filed by people without a lawyer has risen from about 10–12% to about 17–20%, but no court records whether a filing used AI. The tool is built to count across many filings, not to judge one person: a score is evidence about writing style, not proof. On U.S. Supreme Court petitions from people without lawyers, it flagged 0 of 191 from before ChatGPT and 39 of 188 (21%) from 2024–25.",
     status: "beta",
-    updated: "2026-12-15",
+    updated: "2026-12-29",
     platform: "Mac, Windows or Linux",
     tryIt: "https://github.com/dcreey/ai-detection-law",
     principles: ["free", "open-source", "on-device", "private", "public-data"],
@@ -864,6 +870,7 @@ window.PROJECTS = [
       { label: "Results", url: "https://github.com/dcreey/ai-detection-law/blob/main/docs/RESULTS.md" }
     ],
     log: [
+      { date: "2026-12-29", text: "Added multi-court pre-ChatGPT calibration and 8-word shingle deduplication tooling (95% Clopper-Pearson intervals), non-default partial-AI spike diagnostics, unit tests for score.py and grammar helpers, and an on-demand end-to-end test workflow." },
       { date: "2026-12-15", text: "Cost estimates for AI-assisted lawsuits; federal numbers reconciled with published studies." },
       { date: "2026-12-14", text: "First public release: the detector, accuracy tests and Supreme Court results." },
       { date: "2026-12-10", text: "First research results: ways to spot AI use, federal trends and a scan of judges' decisions." }
