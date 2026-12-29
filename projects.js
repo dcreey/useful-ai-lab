@@ -357,45 +357,49 @@ window.PROJECTS = [
     name: "U.S. Bank Cybersecurity Readiness Index",
     tagline: "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes.",
     question: "How well does my bank actually protect my account from being taken over?",
-    answer: "Public checks can already measure a bank's email, web and encryption hygiene, and open datasets list which login options banks offer. We haven't scored any banks yet, and we don't know how many actually let you turn off weak fallbacks or lock down transfers until we check them.",
+    answer: "Across 7,916 active U.S. FDIC banks and NCUA credit unions, 93% support TLS 1.3 and 71% already negotiate post-quantum key exchange—yet only 32% enforce DMARC p=reject against email spoofing, fewer than 3% publish a valid security.txt, and only 16 document passkeys or security keys in open feeds. Behind-the-login controls like disabling SMS fallback or locking down transfers remain unverified at most institutions.",
     description:
-      "Most security trackers treat bank login protection as a simple yes-or-no checkbox, like whether a bank supports passkeys. In practice, your account is only as strong as its weakest path in: a strong login option means far less if an attacker can still fall back to text-message codes, guessable recovery questions, or unguarded outbound transfers. Meanwhile, regulatory exams and commercial cyber ratings aren't built for everyday customers. This free, open-source index would score U.S. banks from 0 to 100 on observable account-protection hygiene across six standards-backed areas: login strength and whether weak fallbacks can be disabled, account recovery and transfer lockdowns, email anti-phishing checks, web and encryption hygiene, tokenized open banking, and public vulnerability disclosure. Each bank would be tracked by its official FDIC and Federal Reserve IDs, with every fact kept in one of three clear evidence tiers—strictly passive public scans, verbatim-quoted public policies, or reviewer-checked customer reports—and unknown details left blank rather than guessed. Banks and customers could submit documented corrections, and the site would state clearly that it measures observable customer-facing protections, not a bank's internal security team or overall safety.",
-    status: "idea",
-    updated: "2026-12-28",
-    platform: "Website and open data (planned)",
+      "Most security trackers treat bank login protection as a simple yes-or-no checkbox, like whether a bank supports passkeys. In practice, your account is only as strong as its weakest path in: a strong login option means far less if an attacker can still fall back to text-message codes, guessable recovery questions, or unguarded outbound transfers. Meanwhile, regulatory exams and commercial cyber ratings aren't built for everyday customers. This free, open-source index scores 7,916 active U.S. FDIC-insured banks (4,108) and NCUA-insured credit unions (3,808) from 0 to 100 on observable account-protection hygiene across six standards-backed areas: login strength and whether weak fallbacks can be disabled, account recovery and transfer lockdowns, email anti-phishing checks, web and encryption hygiene, tokenized open banking, and public vulnerability disclosure. Each institution is tracked by its official FDIC CERT, NCUA Charter Number and Federal Reserve RSSD ID, with every fact kept in one of three clear evidence tiers—strictly passive public scans, verbatim-quoted public policies and open feeds, or reviewer-checked customer reports—and unknown details left blank rather than guessed. Banks, credit unions and customers can submit documented corrections, and the site states clearly that it measures observable customer-facing protections, not an institution's internal security team or overall financial safety.",
+    status: "beta",
+    statusNote: "7,916 FDIC banks & NCUA credit unions; behind-the-login controls still being verified",
+    updated: "2026-12-29",
+    platform: "Website and open data",
+    live: "https://bank-security.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "A static website and data files refreshed by free scheduled GitHub jobs, using strictly passive public checks and open datasets." },
+    cost: { tier: "free", note: "Static website and sharded open data files on Cloudflare's free plan, refreshed weekly by free GitHub Actions pull requests using strictly passive public checks and open datasets." },
     method: {
-      summary: "Planned: AI extracts cited facts from public bank pages and drafts plain-language gap summaries; deterministic rules calculate every score, and AI never guesses missing policies.",
+      summary: "Strictly passive public scans and open datasets feed a deterministic, unit-tested scoring engine; curated policy claims require an exact public URL, verbatim quote and date, and AI never scores a bank or guesses missing policies.",
       steps: [
-        "Scheduled, strictly passive scans inspect public DNS, email anti-phishing records (SPF, DKIM, DMARC, BIMI), HTTPS and security headers, encryption and post-quantum key exchange, and /.well-known/ security files—never probing logins or private portals.",
-        "Open, license-clean feeds (2FA Directory, Passkeys Directory, Dashlane passkeys resources, disclose.io, and bounty-targets-data) provide baseline data with attribution, matched to official FDIC and Federal Reserve IDs.",
-        "AI helps extract security claims from banks' public help centers and policy pages, rejecting any claim without an exact source URL, a verbatim quote and a date; a person reviews every change before it is published.",
+        "Weekly, strictly passive scans inspect public DNS (SPF, DMARC, BIMI, MTA-STS, CAA, DNSSEC), port-443 TLS 1.3 and post-quantum X25519MLKEM768 key exchange, multi-hop HTTPS redirects and security headers, and RFC /.well-known/ files—never probing logins or private portals.",
+        "Open, license-clean feeds (FDIC BankFind, NCUA Call Reports, 2FA Directory, Passkeys Directory, Dashlane passkeys resources, disclose.io, HackerOne/Bugcrowd bounty scopes, and the Chromium HSTS Preload list) are cross-checked with attribution and automated disagreement auditing.",
+        "Public bank policy citations require an exact HTTPS source URL, a verbatim quote and a verification date enforced by the build; unknown controls stay unverified rather than guessed.",
         "Account-holder reports on behind-the-login controls (such as disabling SMS fallback or locking down transfers) sit in a separate evidence tier and require redacted screenshots or step-by-step notes reviewed by a person.",
-        "A deterministic, unit-tested scoring engine computes the 0–100 score and weakest-link caps directly from the verified data, and never uses AI to score a bank or fill in unknown policies from memory."
+        "A deterministic, unit-tested scoring engine computes the 0–100 score, weakest-link caps, pure public-hygiene percentage and data coverage directly from the verified records, with Copy for AI on every comparison and institution view."
       ]
     },
-    next: "Finalize the scoring schema and seed 20 to 30 major U.S. banks from FDIC BankFind, open MFA datasets and passive scans.",
+    next: "Expand verbatim Tier 2 policy citations across the top 50 U.S. banks and credit unions, collect reviewer-checked Tier 3 reports on SMS fallback and transfer lockdowns, and add major U.S. brokerages.",
     goals: [
-      "Finalize the bank data schema, standards-backed rubric (NIST SP 800-63B-4, OWASP ASVS 5.0, RFC 9989, RFC 9116, FDX) and weakest-link downgrade tests.",
-      "Seed 20 to 30 major U.S. retail and online-only banks from the FDIC BankFind API, combined with licensed open datasets and automated passive scans.",
-      "Launch a fast, sortable static website showing each bank's best login factor beside its strictest enforceable policy, evidence tiers, verbatim citations and plain-English gap summaries.",
-      "Open a documented right-of-reply and community submission workflow for bank security teams and account holders.",
-      "Expand in Phase 2 to U.S. credit unions, regional banks and major brokerages (including transfer and ACATS lockdowns), plus historical trendlines and downloadable open snapshots."
+      "Expand verbatim-quoted Tier 2 policy coverage (login fallbacks, transfer lockdowns, alerts, and FDX/OAuth open banking) across the 50 largest U.S. banks and credit unions.",
+      "Grow reviewer-checked Tier 3 account-holder reports and bank right-of-reply submissions to verify behind-the-login controls.",
+      "Add major U.S. retail brokerages (including transfer and ACATS lockdowns), historical trendlines and downloadable quarterly open snapshots.",
+      "Have security researchers and consumer advocates review the standards-backed rubric and weakest-link downgrade caps."
     ],
     support: [
-      { label: "Take it on", url: "https://github.com/dcreey/useful-ai-lab/issues/new?title=I%27d%20like%20to%20build%20U.S.%20Bank%20Cybersecurity%20Readiness%20Index", text: "Tell us a little about yourself and which part you'd build first." },
-      { label: "Suggest a bank or check", url: "https://github.com/dcreey/useful-ai-lab/issues/new?template=idea.yml", text: "Tell us which U.S. banks to include first, or a security gap you've run into." },
+      { label: "Submit a bank correction (Tier 2)", url: "https://github.com/dcreey/bank-security-index/issues/new?template=bank-correction.yml", text: "Bank and credit union security teams or researchers can submit updates with an exact public URL and verbatim quote." },
+      { label: "Verify a behind-the-login control (Tier 3)", url: "https://github.com/dcreey/bank-security-index/issues/new?template=customer-report.yml", text: "Account holders can submit redacted notes on disabling SMS fallback, recovery questions, or outbound transfer lockdowns." },
       { label: "Pass it on", text: "Share it with security researchers and consumer advocates who could review the rubric." }
     ],
     links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/bank-security-index" },
       { label: "FDIC BankFind Suite (official bank registry)", url: "https://banks.data.fdic.gov" },
+      { label: "NCUA Quarterly Call Report Data (official credit union registry)", url: "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data" },
       { label: "2FA Directory (CC-BY-4.0 open MFA dataset)", url: "https://2fa.directory" },
-      { label: "Passkeys Directory (CC-BY-4.0 open passkey dataset)", url: "https://whynopasskeys.com" },
+      { label: "Passkeys Directory (CC-BY-4.0 open passkey dataset)", url: "https://passkeys.2fa.directory" },
       { label: "disclose.io (CC0 vulnerability disclosure database)", url: "https://disclose.io" },
-      { label: "MDN HTTP Observatory (passive web header checks)", url: "https://developer.mozilla.org/en-US/observatory" }
+      { label: "Chromium HSTS Preload List (BSD-3-Clause)", url: "https://hstspreload.org" }
     ],
     log: [
+      { date: "2026-12-29", text: "First working version is live at bank-security.usefulailab.org, covering 7,916 active FDIC-insured banks and NCUA-insured credit unions with strictly passive scans, cross-checked open feeds and initial verbatim policy citations." },
       { date: "2026-12-28", text: "Idea added." }
     ]
   },
