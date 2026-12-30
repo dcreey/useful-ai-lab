@@ -17,6 +17,17 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 
 36. **Every project tries to answer one question an everyday person would ask.** Write it the way they'd say it to a friend ("Is my medical bill right?"), with no jargon, and don't start a project until you can. The project's page tells the story around it, in this order: the question, why it's hard to answer today, how the project goes about it, and the answer so far, including what we still don't know. `question` and `answer` in `projects.js` hold the first and last; `description` holds the middle. Update `answer` when the project learns something, and never claim more than it has shown. The build stops if a project has no question or no answer. (Numbered 36 so the other rules keep their numbers.)
 
+## Facts
+
+37. **Unknown is shown as unknown, and "checked" names its source and date.** People act on what our pages say, so a gap must never look like a fact.
+    - **A missing, unreadable or unreachable value says so in plain words** ("we don't know", "fee not known, check the label"). It never becomes zero, "none", "no", a pass, a fail, a low score or a default from somewhere else (such as the federal limit shown as a state's). It never wins a ranking or a "best" pick, and it stays out of averages. A parser that meets a value it can't read reports it instead of guessing.
+    - **"Checked", "confirmed" and "verified" mean someone or something opened the source and found that fact in it.** Each such fact keeps its source link, the date, and who or what checked it (a person, a script, an AI model). Finding that a link opens isn't checking the fact. Without all three it's "not checked yet". Never change the label in bulk without the records behind it.
+    - **A source is credited only with what it says**, and words in quotation marks are the source's own.
+    - **Data that goes out of date shows its date beside the answer**, with a warning once it's older than its refresh schedule.
+    - **Tests cover it:** each parser and ranking has a test with a missing and an unreadable value. Before a project adds many records at once (more states, banks or programs), someone checks a random sample against the original sources and writes down what they found.
+
+    (Added December 30, 2026, after an audit found plans with cancellation fees listed as having none, federal limits shown as states' own, and unknown bank logins scored as failures.)
+
 ## Secrets and private files
 
 5. **No secrets in the repository, ever** (keys, tokens, passwords, origin secrets, `.env`). The Security workflow scans the whole history with gitleaks; a false positive goes in `.gitleaksignore` with a comment saying why it isn't a secret.
