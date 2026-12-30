@@ -134,6 +134,8 @@ const DATED = {
       ...Object.entries(one("options").states).flatMap(([st, es]) => es.map((e) => ({ id: `${st}: ${e.id || e.name}`, date: e.checked }))),
     ];
   },
+  "drug-price-check": (all) => all(/^site\/data\/meta\.json$/).flatMap((m) => [
+    { id: "nadac", date: m.sources.nadac.asOf }, { id: "partd", date: String(m.sources.partd.period || "").slice(0, 10) }]),
   "bank-security-index": (all) => all(/^data\/passive-scans\.json$/).flatMap((d) => Object.entries(d.domains)).map(([id, e]) => ({ id, date: e.scannedDate })),
 };
 const DATE_TEST = "every entry shows its date";
