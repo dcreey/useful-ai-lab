@@ -67,6 +67,14 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 18. **Agents commit; only the owner decides when to push to main.** A push to main is live: it publishes the site or the data, or ships what users get. Exnay's main takes pull requests only.
 19. **Every repo has an agent file** (`CLAUDE.md`, or `AGENTS.md` where that's the convention) with the short block below, copied exactly. It names only the rules never to break and points here, so it rarely changes: the rules themselves live in this file alone, and a repo's agent reads them here. Don't copy rules into a repo's agent file; write only what is particular to that project. The audit checks the block matches this file.
 20. **Change one project's facts in one place.** Budgets, status and links live in `projects.js` (and each repo's `docs/costs.md`); the repo's README and the site page follow it.
+39. **Keep code, comments and every written word concise.** Extra code is extra surface area for bugs; extra prose hides what matters.
+    - **Code:** Write the smallest, clearest change that solves the problem. No speculative abstractions, single-use wrappers, dead exports or redundant branches.
+    - **Comments:** Say *why* in one line when code isn't obvious. Never narrate what the next line does or repeat types and names in docblocks.
+    - **Tests:** Pin each distinct user-facing behavior once. Share setup helpers instead of repeating boilerplate, and skip tests that restate literals or check mock plumbing.
+    - **Commits, PRs and docs:** Short imperative subject (≤72 characters); add 1–3 sentences only when *why* isn't clear from the subject. No filler or essays.
+    - **User-facing text:** Plain words, as short as they can be while staying accurate and unambiguous.
+
+    (Added December 30, 2026. Numbered 39 so the other rules keep their numbers.)
 
 ## Sites and apps
 
