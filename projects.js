@@ -362,26 +362,26 @@ window.PROJECTS = [
     slug: "bank-security-index",
     areas: ["money", "privacy"],
     name: "U.S. Bank Cybersecurity Readiness Index",
-    tagline: "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes.",
+    tagline: "See how you can sign in at your bank or credit union, and what to turn on to keep thieves out.",
     question: "How well does my bank actually protect my account from being taken over?",
-    answer: "We can't answer that yet for most banks. We know how customers log in at only 175 of 7,853 banks and credit unions, and 39 of those offer passkeys or security keys, the strongest way to log in. For the rest, we don't know. What we can check from outside shows gaps: only 32% of those we could reach fully block fake emails sent in their name.",
+    answer: "We can't answer that yet for most banks. We know how customers log in at only 170 of 7,853 banks and credit unions, and 35 of those offer passkeys or security keys, the strongest way to log in. For the rest, we don't know. What we can check from outside shows gaps: only 32% of those we could reach fully block fake emails sent in their name.",
     description:
-      "Your bank account is only as safe as its weakest way in. A strong login helps much less if a thief can still get in with a text-message code or an easy security question, or can send your money out unchecked. Most trackers only say whether a bank offers a strong login. This free, open-source index covers 7,853 U.S. banks (4,108) and credit unions (3,745). It scores each one on how you log in, how a lost account is recovered, how well it blocks fake emails, how safe its website is, how it shares your data with other apps, and whether it gives researchers a way to report problems. Every fact links to where it came from: a public check of the bank's website and email settings, a quote from the bank's own pages or an open list, or a customer report checked by a person. Anything we couldn't find is marked unverified, but it earns no points. So a low overall score often means we haven't found a bank's rules yet, not that the bank is unsafe. That is why the list is sorted by what we can check for every bank.",
+      "Your bank account is only as safe as its weakest way in. A strong login helps much less if a thief can still get in with a text-message code or an easy security question. This free, open-source index covers 7,853 U.S. banks (4,108) and credit unions (3,745). Look yours up to see how you can sign in, whether text-message codes can be turned off, and what to do next. Where we haven't found an answer, it says \"We don't know yet\", which isn't a bad mark. How a bank's website and email are set up is shown separately, because that doesn't tell you how safe your login is. Every fact shows its source and date. There is no overall score: we used to have one, but it mostly measured website and email settings, so it put banks at the top whose logins we knew nothing about.",
     status: "beta",
-    statusNote: "Login method known for 175 of 7,853 banks and credit unions so far",
+    statusNote: "Login method known for 170 of 7,853 banks and credit unions so far",
     updated: "2026-12-30",
     platform: "Website and open data",
     live: "https://bank-security.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
     cost: { tier: "free", note: "A static website and data files on Cloudflare's free plan, refreshed each week by free GitHub Actions. The AI that reads bank pages runs on our own computer, so it costs nothing." },
     method: {
-      summary: "AI finds login rules on banks' public pages, and code checks that every quote is really there. Code works out the scores; AI never scores a bank or fills in what's missing.",
+      summary: "AI finds login rules on banks' public pages, and code checks that every quote is really there. The list goes by the strongest sign-in method found; banks we know nothing about aren't compared.",
       steps: [
         "Weekly, strictly passive scans inspect public DNS (SPF, DMARC, BIMI, MTA-STS, CAA, DNSSEC), port-443 TLS 1.3 and post-quantum X25519MLKEM768 key exchange, multi-hop HTTPS redirects and security headers, and RFC /.well-known/ files—never probing logins or private portals.",
         "Open, license-clean feeds (FDIC BankFind, NCUA Call Reports, 2FA Directory, Passkeys Directory, Dashlane passkeys resources, disclose.io, HackerOne/Bugcrowd bounty scopes, and the Chromium HSTS Preload list) are cross-checked with attribution and automated disagreement auditing.",
-        "An AI model running on our own computer (Qwen2.5-7B) reads banks' public security pages and picks out the login rules. Code then checks each quote word for word against the page, and a person reviews the claims that limit a bank's score. The full pages are never published.",
+        "An AI model running on our own computer (Qwen2.5-7B) reads banks' public security pages and picks out the login rules. Code then checks each quote word for word against the page. We have no record of a person reviewing these claims yet. The full pages are never published.",
         "Account-holder reports on behind-the-login controls (such as disabling SMS fallback or locking down transfers) sit in a separate evidence tier and require redacted screenshots or step-by-step notes reviewed by a person.",
-        "A deterministic, unit-tested scoring engine computes the 0–100 score, weakest-link caps, pure public-hygiene percentage and data coverage directly from the verified records, with Copy for AI on every comparison and institution view."
+        "Tested code sorts the list by sign-in method and works out the separate website and email result. Every bank's page and Copy for AI show when each fact was checked, or \"Not checked yet\"."
       ]
     },
     next: "Ask the 50 largest banks to confirm the rules we can't see from outside, such as whether customers can turn off text-message codes, and collect customer reports checked by a person.",
@@ -389,7 +389,7 @@ window.PROJECTS = [
       "Find and quote the login rules of more banks and credit unions, starting with the largest.",
       "Grow reviewer-checked Tier 3 account-holder reports and bank right-of-reply submissions to verify behind-the-login controls.",
       "Add major U.S. retail brokerages (including transfer and ACATS lockdowns), historical trendlines and downloadable quarterly open snapshots.",
-      "Have security researchers and consumer advocates review the standards-backed rubric and weakest-link downgrade caps."
+      "Have security researchers and consumer advocates review how we sort sign-in methods and the advice on each bank's page."
     ],
     support: [
       { label: "Submit a bank correction (Tier 2)", url: "https://github.com/dcreey/bank-security-index/issues/new?template=bank-correction.yml", text: "Bank and credit union security teams or researchers can submit updates with an exact public URL and verbatim quote." },
@@ -406,6 +406,7 @@ window.PROJECTS = [
       { label: "Chromium HSTS Preload List (BSD-3-Clause)", url: "https://hstspreload.org" }
     ],
     log: [
+      { date: "2026-12-30", text: "Removed the overall score, which mostly measured website and email settings. The site now leads with how you can sign in, or says \"We don't know yet\", and tells you what to do. Claims that went further than their sources were removed, so the number of banks with a known login method went from 175 to 170." },
       { date: "2026-12-30", text: "An audit found mistakes, now fixed: two banks were shown under other companies' names, one was scored on another bank's website, and we said Bank of America customers can't turn off text-message codes without good evidence. Banks we can't reach now have no score, and unknown login rules say so." },
       { date: "2026-12-30", text: "Read more public pages, guides and App Store listings, which brought the banks and credit unions with a published security rule to 176, including 47 of the 50 largest banks." },
       { date: "2026-12-29", text: "Read public pages from banks and credit unions nationwide, which raised the number with quoted login rules from 20 to 160. Of those, 38 mention passkeys or security keys, and 2 say you can turn off text-message codes." },
