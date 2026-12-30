@@ -360,29 +360,29 @@ window.PROJECTS = [
     name: "U.S. Bank Cybersecurity Readiness Index",
     tagline: "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes.",
     question: "How well does my bank actually protect my account from being taken over?",
-    answer: "Across 7,852 active U.S. FDIC banks and NCUA credit unions (7,821 unique domains), 94% support TLS 1.3 and 71% already negotiate post-quantum key exchange—yet only 31% enforce DMARC p=reject against email spoofing, fewer than 3% publish a valid security.txt, and across 160 verbatim-verified policy domains only 38 document passkeys or security keys (16 with self-serve FIDO hardware keys) and only 2 document disabling SMS/voice fallback (only 1 with FIDO2/passkeys: Consumers Credit Union). Behind-the-login controls remain unverified at most institutions.",
+    answer: "We can't fully answer that yet for most banks. We found written login rules for only 160 of 7,852 banks and credit unions, and 38 of those say they offer passkeys or security keys, the strongest way to log in. What we can check from outside shows gaps: only 31% fully block fake emails sent in their name.",
     description:
-      "Most security trackers treat bank login protection as a simple yes-or-no checkbox, like whether a bank supports passkeys. In practice, your account is only as strong as its weakest path in: a strong login option means far less if an attacker can still fall back to text-message codes, guessable recovery questions, or unguarded outbound transfers. Meanwhile, regulatory exams and commercial cyber ratings aren't built for everyday customers. This free, open-source index scores 7,852 active U.S. FDIC-insured banks (4,107) and NCUA-insured credit unions (3,745) across six standards-backed areas: login strength and whether weak fallbacks can be disabled, account recovery and transfer lockdowns, email anti-phishing checks, web and encryption hygiene, tokenized open banking, and public vulnerability disclosure. Each institution is tracked by its official FDIC CERT, NCUA Charter Number and Federal Reserve RSSD ID, with every fact kept in one of three clear evidence tiers—strictly passive public scans, verbatim-quoted public policies and open feeds (including a copyright-safe local on-device open-source LLM extraction pipeline with deterministic verbatim verification), or reviewer-checked customer reports—and unknown details left blank rather than guessed. Because behind-the-login policies are verified for 160 domains so far while passive hygiene is measured across all 7,852 institutions, the index defaults to sorting apples-to-apples by Public Hygiene %.",
+      "Your bank account is only as safe as its weakest way in. A strong login helps much less if a thief can still get in with a text-message code or an easy security question, or can send your money out unchecked. Most trackers only say whether a bank offers a strong login. This free, open-source index covers 7,852 U.S. banks (4,107) and credit unions (3,745). It scores each one on how you log in, how a lost account is recovered, how well it blocks fake emails, how safe its website is, how it shares your data with other apps, and whether it gives researchers a way to report problems. Every fact links to where it came from: a public check of the bank's website and email settings, a quote from the bank's own pages or an open list, or a customer report checked by a person. Anything we couldn't find is marked unverified, but it earns no points. So a low overall score often means we haven't found a bank's rules yet, not that the bank is unsafe. That is why the list is sorted by what we can check for every bank.",
     status: "beta",
-    statusNote: "7,852 FDIC banks & NCUA credit unions; 160 domains policy-audited",
+    statusNote: "Login rules found for 160 of 7,852 banks and credit unions so far",
     updated: "2026-12-29",
     platform: "Website and open data",
     live: "https://bank-security.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
-    cost: { tier: "free", note: "Static website and sharded open data files on Cloudflare's free plan, refreshed weekly by free GitHub Actions pull requests using strictly passive public checks, open datasets, and $0 on-device open-source LLM policy extraction." },
+    cost: { tier: "free", note: "A static website and data files on Cloudflare's free plan, refreshed each week by free GitHub Actions. The AI that reads bank pages runs on our own computer, so it costs nothing." },
     method: {
-      summary: "Strictly passive public scans, open datasets, and a $0 on-device open-source LLM policy pipeline with deterministic verbatim substring verification feed a deterministic, unit-tested scoring engine; AI never scores a bank or guesses missing policies.",
+      summary: "AI finds login rules on banks' public pages, and code checks that every quote is really there. Code works out the scores; AI never scores a bank or fills in what's missing.",
       steps: [
         "Weekly, strictly passive scans inspect public DNS (SPF, DMARC, BIMI, MTA-STS, CAA, DNSSEC), port-443 TLS 1.3 and post-quantum X25519MLKEM768 key exchange, multi-hop HTTPS redirects and security headers, and RFC /.well-known/ files—never probing logins or private portals.",
         "Open, license-clean feeds (FDIC BankFind, NCUA Call Reports, 2FA Directory, Passkeys Directory, Dashlane passkeys resources, disclose.io, HackerOne/Bugcrowd bounty scopes, and the Chromium HSTS Preload list) are cross-checked with attribution and automated disagreement auditing.",
-        "A copyright-safe, four-stage local policy pipeline crawls public security pages into a local-only cache (never committing copyrighted body text), pre-filters high-signal passages, extracts structured claims on-device with Apple MLX (Qwen2.5-7B-Instruct-4bit), and enforces character-for-character verbatim substring verification plus human review for cap-affecting or restricted claims.",
+        "An AI model running on our own computer (Qwen2.5-7B) reads banks' public security pages and picks out the login rules. Code then checks each quote word for word against the page, and a person reviews the claims that limit a bank's score. The full pages are never published.",
         "Account-holder reports on behind-the-login controls (such as disabling SMS fallback or locking down transfers) sit in a separate evidence tier and require redacted screenshots or step-by-step notes reviewed by a person.",
         "A deterministic, unit-tested scoring engine computes the 0–100 score, weakest-link caps, pure public-hygiene percentage and data coverage directly from the verified records, with Copy for AI on every comparison and institution view."
       ]
     },
-    next: "Fill in Tier 2 policy citations for the 19 WAF-blocked top-50 U.S. banks, collect reviewer-checked Tier 3 reports on SMS fallback and transfer lockdowns, and add major U.S. brokerages.",
+    next: "Find the login rules for 19 of the 50 largest banks, whose websites block automated reading, and collect checked customer reports.",
     goals: [
-      "Expand verbatim-quoted Tier 2 policy coverage across the remaining WAF-blocked top-50 U.S. banks and credit unions.",
+      "Find and quote the login rules of more banks and credit unions, starting with the largest.",
       "Grow reviewer-checked Tier 3 account-holder reports and bank right-of-reply submissions to verify behind-the-login controls.",
       "Add major U.S. retail brokerages (including transfer and ACATS lockdowns), historical trendlines and downloadable quarterly open snapshots.",
       "Have security researchers and consumer advocates review the standards-backed rubric and weakest-link downgrade caps."
@@ -402,8 +402,8 @@ window.PROJECTS = [
       { label: "Chromium HSTS Preload List (BSD-3-Clause)", url: "https://hstspreload.org" }
     ],
     log: [
-      { date: "2026-12-29", text: "Completed a 6-part assumption audit and ran a nationwide public policy crawl + on-device Apple MLX extraction across all 7,821 active domains (29,764 pages saved locally), expanding verbatim-verified Tier 2 policy coverage from 20 to 160 domains (38 passkey/security-key, 16 self-serve FIDO hardware keys, 105 authenticator-app, and 2 confirmed SMS-fallback-removal policies)." },
-      { date: "2026-12-29", text: "First working version is live at bank-security.usefulailab.org, covering active FDIC-insured banks and NCUA-insured credit unions with strictly passive scans, cross-checked open feeds and initial verbatim policy citations." },
+      { date: "2026-12-29", text: "Read public pages from banks and credit unions nationwide, which raised the number with quoted login rules from 20 to 160. Of those, 38 mention passkeys or security keys, and 2 say you can turn off text-message codes." },
+      { date: "2026-12-29", text: "The first working version is live at bank-security.usefulailab.org." },
       { date: "2026-12-28", text: "Idea added." }
     ]
   },
@@ -751,7 +751,7 @@ window.PROJECTS = [
     description:
       "A free Spanish app for the Spanish of Mexico and Colombia. A 42,000-word dictionary with phrases, sayings, regional meanings and full conjugations for more than 4,400 verbs. A translator that puts Spanish into Mexican wording and checks your own Spanish as you type, explaining each mistake. Verb drills with fill-in-the-blank sentences across 28 tenses. Courses on the subjunctive (89 steps) and on por vs para, with a checker that picks the right one and says why. Flashcards that start from a placement quiz. Switch between Mexican and Colombian Spanish for the words, meanings and translations. It collects nothing and connects to nothing, and anyone can use, reuse and modify it.",
     status: "live",
-    updated: "2026-12-25",
+    updated: "2026-12-26",
     platform: "iPhone",
     app: "https://apps.apple.com/us/app/el-pie/id6763797810",
     principles: ["free", "open-source", "on-device", "private"],
@@ -780,7 +780,7 @@ window.PROJECTS = [
       { label: "Source on GitHub", url: "https://github.com/dcreey/el-pie" }
     ],
     log: [
-      { date: "2026-12-25", text: "Version 1.14 prepared, with iOS 27 copy-button fixes and test updates." },
+      { date: "2026-12-26", text: "Version 1.14 is on the App Store, with copy-button fixes for iOS 27." },
       { date: "2026-12-09", text: "Automatic tests for the whole app; the Spanish checker accepts Mexican-only words like checar." },
       { date: "2026-11-19", text: "Por vs para course and checker added." },
       { date: "2026-11-18", text: "Version 1.13 on the App Store." },
