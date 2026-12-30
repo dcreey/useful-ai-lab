@@ -215,6 +215,8 @@ for (const lang of LANGS) {
   for (const p of PROJECTS) {
     if (!/^[a-z0-9-]+$/.test(p.slug || "") || seen.has(p.slug)) throw new Error(`Bad or repeated slug: ${p.slug}`);
     seen.add(p.slug);
+    // Lab rule 38: every project shows when it was last updated.
+    if (!/^\d{4}-\d\d-\d\d$/.test(p.updated || "")) throw new Error(`${p.slug} needs an updated date (YYYY-MM-DD): lab rule 38`);
     // Lab rule 36: every project tries to answer a question, and says how far it has got.
     if (!/\?$/.test(p.question || "") || !p.answer) throw new Error(`${p.slug} needs a question (ending in "?") and an answer so far: lab rule 36`);
     const path = `/projects/${p.slug}`;

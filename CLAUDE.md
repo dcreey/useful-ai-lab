@@ -19,6 +19,7 @@ Link previews: every page has share tags and a 1200x630 preview image (`previews
 
 - Every project has a `question` an everyday person would ask and an `answer` so far (lab rule 36); the build stops without them. Update `answer` when a project learns something, never beyond what it has shown.
 - Unknown is shown as unknown, and "checked" or "confirmed" needs a source, a date and who checked it (lab rule 37). Numbers in `projects.js` follow it too.
+- Every entry on every lab site shows its own updated or checked date (lab rule 38); `updated` in `projects.js` is that date for a project here.
 - Project budgets in `projects.js` match `docs/costs.md` in each project's repo (Medical Cost Map: ../healthcare-map, Who Owns It?: ../pe-tracker). Change them together.
 - Every project past the idea stage has its public GitHub repo in `links`, so its page gets the "Check it with AI" section. The build names any that don't.
 - `live` (a working version) and `app` (where to install it) put a "See it live" / "Get the app" button at the top of a project. Use only public URLs.

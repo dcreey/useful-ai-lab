@@ -115,6 +115,20 @@ function jobsOf(f, src) {
 const isJob = (name, want) => name === want || name.startsWith(`${want} (`) || name.startsWith(`${want} / `) || name.endsWith(` / ${want}`) || name.includes(` / ${want} (`);
 
 // --- checks on one clone ---------------------------------------------------------------------------------------------
+// Rule 38: where each site keeps its entries and each entry's date. Sites whose data isn't in the repo (the maps) rely on their test.
+const DATED = {
+  "useful-ai-lab": () => projects().map((p) => ({ id: p.slug, date: p.updated })),
+  "benefits-finder": (all) => all(/^data\/programs\/.*\.json$/).flatMap((d) => d.programs).map((p) => ({ id: p.id, date: p.last_checked })),
+  "claim-structure-lab": (all) => all(/^data\/claims\/.*\.json$/).map((c) => ({ id: c.id || c.slug, date: c.last_checked })),
+  "credit-card-archive": (all) => all(/^data\/cards\.json$/).flatMap((d) => d.cards).map((c) => ({ id: c.id || c.name, date: c.checked })),
+  "bank-security-index": (all) => all(/^data\/passive-scans\.json$/).flatMap((d) => Object.entries(d.domains)).map(([id, e]) => ({ id, date: e.scannedDate })),
+};
+const DATE_TEST = "every entry shows its date";
+// The entries whose date is missing, isn't YYYY-MM-DD, or is in the future (a day's grace for time zones)
+function undated(entries, now = Date.now()) {
+  return entries.filter(({ date }) => !/^\d{4}-\d\d-\d\d$/.test(date || "") || !(Date.parse(date) <= now + 864e5));
+}
+
 async function audit(r) {
   const out = [];
   const fail = (rule, msg) => out.push({ level: "FAIL", rule, msg });
@@ -278,6 +292,19 @@ async function audit(r) {
   // 25, 26: the test jobs. A site that publishes on push (Cloudflare, wrangler.jsonc) also needs a `Smoke tests` job.
   const jobs = wfs.flatMap((f) => jobsOf(f, read(f)));
   const site = has("wrangler.jsonc");
+
+  // 38: every entry on a live site has a date, and a test that the site shows it
+  const live = r.repo === SITE_REPO || projects().some((p) => p.slug === r.slug && p.live);
+  if (live) {
+    if (DATED[r.repo]) {
+      const entries = DATED[r.repo]((re) => files.filter((f) => re.test(f)).map((f) => JSON.parse(read(f))));
+      const none = undated(entries);
+      if (!entries.length) fail(38, "found no entries to check: DATED in tools/audit-repos.js no longer matches the data");
+      else if (none.length) fail(38, `${none.length} of ${entries.length} entries have no valid date: ${none.slice(0, 5).map((e) => e.id).join(", ")}`);
+    }
+    const tests = files.filter((f) => /(^|[/_.-])tests?([/_.-]|$)|smoke|e2e/i.test(f) && /\.(m?js|ts|py)$/.test(f));
+    if (!tests.some((f) => read(f).includes(DATE_TEST))) fail(38, `no test named "${DATE_TEST}"`);
+  }
   const unit = jobs.find((j) => isJob(j.name, "Unit tests"));
   const smoke = jobs.find((j) => isJob(j.name, "Smoke tests"));
   const e2e = jobs.find((j) => isJob(j.name, "End-to-end tests"));

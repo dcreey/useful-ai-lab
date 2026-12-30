@@ -28,6 +28,15 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
 
     (Added December 30, 2026, after an audit found plans with cancellation fees listed as having none, federal limits shown as states' own, and unknown bank logins scored as failures.)
 
+38. **Every entry on every site shows when it was last updated or checked.** An entry is anything a person looks up or compares: a plan, price, program, bank, card, clinic, claim or rule.
+    - **The date sits with the entry**, in plain words, visible without opening or hovering, on a phone too. In a list, one date at the top is enough only when every entry in it shares that date; otherwise each row has its own.
+    - **Say which date it is.** "Updated" is when a script last copied it from the source, "Checked" is when someone or something opened the source and found the fact there (rule 37), and "Link checked" means only that the link opened. A source's own date is named as such ("prices from the week of December 23").
+    - **No date means "Not checked yet".** Never fill the gap with today's date, the build date, the file's date or another entry's date.
+    - **The date goes wherever the entry goes:** Copy for AI, downloads and shared data include it.
+    - **A test named `every entry shows its date`** covers every kind of entry, with one that has no date. The lab audit looks for that test in every live site's repo, and checks the dates in the data files it knows (`DATED` in `tools/audit-repos.js`): add a new site's there.
+
+    (Added December 30, 2026.)
+
 ## Secrets and private files
 
 5. **No secrets in the repository, ever** (keys, tokens, passwords, origin secrets, `.env`). The Security workflow scans the whole history with gitleaks; a false positive goes in `.gitleaksignore` with a comment saying why it isn't a secret.
