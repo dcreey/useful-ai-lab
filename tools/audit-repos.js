@@ -243,7 +243,7 @@ async function audit(r) {
         if (toks.includes("-c")) continue; // installs within a constraints file
         for (let k = 0; k < toks.length; k++) {
           const t = toks[k];
-          if (t === "-r" || t === "-e") { k++; continue; }
+          if (["-r", "-e", "-p", "--python"].includes(t)) { k++; continue; } // these take a value
           if (t.startsWith("-") || t === "." || t.startsWith(".[")) continue;
           if (!/==/.test(t)) fail(14, `${at} pip installs ${t} without ==`);
           else pins.push({ at, kind: "pypi", name: t.split("==")[0], ver: t.split("==")[1] });
