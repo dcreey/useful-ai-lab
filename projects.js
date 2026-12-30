@@ -266,14 +266,14 @@ window.PROJECTS = [
     slug: "benefits-finder",
     areas: ["money"],
     name: "Benefits Finder",
-    tagline: "Pick your state to get an AI prompt with all public benefits there, backed by an open database of 660 US programs.",
+    tagline: "Pick your state to get an AI prompt with all public benefits there, backed by an open database of over 650 US programs.",
     question: "What help can my family get, and how do we ask for it?",
-    answer: "You can pick your state at benefits.usefulailab.org, copy a ready-made prompt with all federal and state programs we track there into your own AI assistant to sort through what fits, and browse or download the open database of 660 programs with official links (421 confirmed on agency pages, 239 partly checked, 0 unconfirmed). Benefits counselors haven't reviewed every state yet, and only the agency that runs a program can say for sure whether you qualify.",
+    answer: "You can pick your state at benefits.usefulailab.org, copy a ready-made prompt with all federal and state programs we track there into your own AI assistant to sort through what fits, and browse or download the open database of 659 programs with official links (145 confirmed on agency pages, 514 only partly checked). Benefits counselors haven't reviewed every state yet, and only the agency that runs a program can say for sure whether you qualify.",
     description:
-      "Many people who qualify for public benefits never claim them, often because programs are split across dozens of federal, state and local agencies and it is hard to even know what exists where you live. Benefits Finder is a free, static website and open database of 660 federal, state and local benefit programs across all 50 states and DC—covering food assistance (SNAP, WIC, school meals), health coverage (Medicaid, CHIP, Marketplace credits), tax credits (federal and state EITCs and child credits), cash help, energy bills, child care, housing and more. Pick your state to get a structured prompt for the AI chat of your choice (Claude, ChatGPT, Grok or Perplexity) containing every active program we track for your state and its official links, so your AI can ask a few plain-language questions about your household and help you sort through what to apply for first. The website never asks for, stores or sends your personal details, and anyone can browse, search or download the full database as JSON or CSV under CC BY 4.0.",
+      "Many people who qualify for public benefits never claim them, often because programs are split across dozens of federal, state and local agencies and it is hard to even know what exists where you live. Benefits Finder is a free, static website and open database of 659 federal, state and local benefit programs across all 50 states and DC—covering food assistance (SNAP, WIC, school meals), health coverage (Medicaid, CHIP, Marketplace credits), tax credits (federal and state EITCs and child credits), cash help, energy bills, child care, housing and more. Pick your state to get a structured prompt for the AI chat of your choice (Claude, ChatGPT, Grok or Perplexity) containing every active program we track for your state and its official links, so your AI can ask a few plain-language questions about your household and help you sort through what to apply for first. The website never asks for, stores or sends your personal details, and anyone can browse, search or download the full database as JSON or CSV under CC BY 4.0.",
     status: "beta",
     statusNote: "Live for all 50 states + DC; awaiting counselor review",
-    updated: "2026-12-29",
+    updated: "2026-12-30",
     platform: "Website and open data",
     live: "https://benefits.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
@@ -281,7 +281,7 @@ window.PROJECTS = [
     method: {
       summary: "Official agency pages and PolicyEngine US citations build an open program database; the site formats your state's programs into a prompt for your own AI.",
       steps: [
-        "Every state's core portals (SNAP, Medicaid, CHIP and Marketplace), federal programs, and state/local leads were checked against official government pages (421 confirmed directly on agency pages, 239 partly checked, 0 unconfirmed; 8 ended programs are marked so users aren't sent to closed programs).",
+        "Of 659 programs, 145 are confirmed on official agency pages and 514 are only partly checked: the program is listed, but some of its details still need checking against the agency's own page. Eight ended programs are marked so nobody is sent to a closed one.",
         "State and local program leads and government citations were originally seeded from PolicyEngine US (AGPL-3.0), and state earned income tax credit availability cites the IRS's official state list.",
         "A weekly GitHub job checks official links and flags broken ones; automated browser smoke and nightly end-to-end tests verify the site, and yearly refresh reminders track manual checks of program facts and federal figures.",
         "No AI runs on the site and no personal information is collected or put in URLs. You copy the prompt or open your chosen AI chat yourself, where its terms apply."
@@ -291,7 +291,7 @@ window.PROJECTS = [
     goals: [
       "Have benefits counselors and local mutual aid groups review state program details and add missing city or county programs.",
       "Keep official links, income limits and yearly federal figures current through weekly link checks and yearly reviews.",
-      "Upgrade the remaining 239 partly checked records to fully confirmed agency-checked entries."
+      "Check the 514 partly checked programs against the agencies' own pages, and record who checked what and when."
     ],
     support: [
       { label: "Check a state's programs", url: "https://github.com/dcreey/benefits-finder/blob/main/CONTRIBUTING.md", text: "Help review state and local program records or add missing county and city programs." },
@@ -303,6 +303,7 @@ window.PROJECTS = [
       { label: "MyFriendBen (open-source interactive screener)", url: "https://www.myfriendben.org" }
     ],
     log: [
+      { date: "2026-12-30", text: "An audit found mistakes, now fixed: in many states the prompt left out big federal benefits such as SSI, the Earned Income Tax Credit and school meals, and showed federal income limits as the state's own. We had also marked 275 programs confirmed without enough proof, so they are back to partly checked." },
       { date: "2026-12-29", text: "Published live at benefits.usefulailab.org, verified all 372 previously unconfirmed state and DC leads against official agency pages (flagging 7 newly confirmed ended programs), and added client unit tests plus Chrome smoke and nightly end-to-end tests." },
       { date: "2026-12-29", text: "Refocused as a website and open database: removed the iPhone app and browser rules calculator so the site focuses on giving you a state-by-state AI prompt with every benefit program and direct links to the 660-program CC BY 4.0 database." },
       { date: "2026-12-22", text: "Idea added." }
@@ -314,12 +315,12 @@ window.PROJECTS = [
     name: "Power Plan Check",
     tagline: "See what an electricity plan will really cost you, based on how much power you actually use.",
     question: "Which electricity plan would really cost me the least?",
-    answer: "It depends on how much power you use each month, so the plan with the lowest advertised price often isn't the cheapest—in Texas, for a home just under 1,000 kWh most months, the plan shown cheapest on Power to Choose costs $376–$596 more a year than the best plan. The site covers all 50 states and DC now, though a human expert hasn't reviewed every state's data yet.",
+    answer: "It depends on how much power you use each month, so the plan with the lowest advertised price often isn't the cheapest—in Texas, for a home just under 1,000 kWh most months, the plan shown cheapest on Power to Choose costs $389–$596 more a year than the best plan. The site covers all 50 states and DC now, though a human expert hasn't reviewed every state's data yet.",
     description:
-      "In states where you can pick who sells you electricity, offers are often built to look cheaper than they are. In Texas, many plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; just under that, the same plan can cost far more per kWh. In other choice states, people who switch away from their utility's standard rate pay more on average—hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website keeps an open database of electricity plans and rates across all 50 states and DC, and works out what a year of power would really cost for your usage. In Texas it reads every English plan on Power to Choose (944 plans) and its official Electricity Facts Label, keeping only readings that reproduce all three averages on the label (87% of all plans) and pricing them with current delivery charges. In other choice states it shows utilities' default rates alongside supplier offers (Massachusetts, Ohio, DC and Rhode Island) or Illinois's price-to-compare history since 2017 and Attorney General actions. In the 37 states without individual residential supplier choice, it estimates bills from federal state averages and lists optional utility rate plans, community solar, and verified bill-help discounts, assistance and shutoff protections with dollar income limits. Every view includes \"What can I change?\" and Copy for AI buttons to hand the current numbers to your own AI chat. Your usage and household inputs stay in your browser and never go in the page address or Ask links.",
+      "In states where you can pick who sells you electricity, offers are often built to look cheaper than they are. In Texas, many plans that look cheapest only reach that price if you use almost exactly 1,000 kWh in a month, thanks to a bill credit; just under that, the same plan can cost far more per kWh. In other choice states, people who switch away from their utility's standard rate pay more on average—hundreds of millions of dollars a year in Massachusetts and Illinois alone, by those states' own figures. This free website keeps an open database of electricity plans and rates across all 50 states and DC, and works out what a year of power would really cost for your usage. In Texas it reads every English plan on Power to Choose (881 plans on December 30, 2026) and its official Electricity Facts Label, keeping only readings that reproduce all three averages on the label (93% of them) and pricing them with current delivery charges. In other choice states it shows utilities' default rates alongside supplier offers (Massachusetts, Ohio, DC and Rhode Island) or Illinois's price-to-compare history since 2017 and Attorney General actions. In the 37 states without individual residential supplier choice, it estimates bills from federal state averages and lists optional utility rate plans, community solar, and bill-help discounts, assistance and shutoff protections with dollar income limits. Every view includes \"What can I change?\" and Copy for AI buttons to hand the current numbers to your own AI chat. Your usage and household inputs stay in your browser and never go in the page address or Ask links.",
     status: "beta",
     statusNote: "All 50 states + DC; waiting for expert review",
-    updated: "2026-12-29",
+    updated: "2026-12-30",
     platform: "Website",
     live: "https://power-plans.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
@@ -338,7 +339,7 @@ window.PROJECTS = [
     goals: [
       "Have consumer advocates and utility experts review the sampled Texas labels, state default rates, discount rules and site wording.",
       "Import 12-month interval data from Smart Meter Texas so time-of-use plans are priced from a home's actual hours of use.",
-      "Add automated supplier offers for Pennsylvania, Maryland and more Northeast choice states, and recover the remaining 13% of Texas plans whose labels need a browser.",
+      "Add automated supplier offers for Pennsylvania, Maryland and more Northeast choice states, and recover the remaining 7% of Texas plans whose labels need a browser.",
       "Add ZIP-code lookup for delivery companies where public boundary tables exist."
     ],
     support: [
@@ -348,6 +349,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/power-plan-check" }],
     log: [
+      { date: "2026-12-30", text: "An audit found mistakes, now fixed: about 180 Texas plans that charge a cancellation fee for each month left were shown as having none, prices were a week old, and Texas's ban on shutoffs in extreme weather was missing. The answer now shows the date of its prices." },
       { date: "2026-12-29", text: "Added dollar income limits for discounts, household and children inputs, and upgraded Copy for AI." },
       { date: "2026-12-28", text: "Expanded to all 50 states and DC: added all 37 regulated states, discounts, bill assistance and shutoff protections nationwide, and a 51-state test suite." },
       { date: "2026-12-23", text: "A first working version is live at power-plans.usefulailab.org, built from public data." },
@@ -360,11 +362,11 @@ window.PROJECTS = [
     name: "U.S. Bank Cybersecurity Readiness Index",
     tagline: "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes.",
     question: "How well does my bank actually protect my account from being taken over?",
-    answer: "We can't fully answer that yet for most banks. We found written login rules for only 176 of 7,852 banks and credit unions, and 39 of those say they offer passkeys or security keys, the strongest way to log in. What we can check from outside shows gaps: only 31% fully block fake emails sent in their name.",
+    answer: "We can't answer that yet for most banks. We know how customers log in at only 175 of 7,853 banks and credit unions, and 39 of those offer passkeys or security keys, the strongest way to log in. For the rest, we don't know. What we can check from outside shows gaps: only 32% of those we could reach fully block fake emails sent in their name.",
     description:
-      "Your bank account is only as safe as its weakest way in. A strong login helps much less if a thief can still get in with a text-message code or an easy security question, or can send your money out unchecked. Most trackers only say whether a bank offers a strong login. This free, open-source index covers 7,852 U.S. banks (4,107) and credit unions (3,745). It scores each one on how you log in, how a lost account is recovered, how well it blocks fake emails, how safe its website is, how it shares your data with other apps, and whether it gives researchers a way to report problems. Every fact links to where it came from: a public check of the bank's website and email settings, a quote from the bank's own pages or an open list, or a customer report checked by a person. Anything we couldn't find is marked unverified, but it earns no points. So a low overall score often means we haven't found a bank's rules yet, not that the bank is unsafe. That is why the list is sorted by what we can check for every bank.",
+      "Your bank account is only as safe as its weakest way in. A strong login helps much less if a thief can still get in with a text-message code or an easy security question, or can send your money out unchecked. Most trackers only say whether a bank offers a strong login. This free, open-source index covers 7,853 U.S. banks (4,108) and credit unions (3,745). It scores each one on how you log in, how a lost account is recovered, how well it blocks fake emails, how safe its website is, how it shares your data with other apps, and whether it gives researchers a way to report problems. Every fact links to where it came from: a public check of the bank's website and email settings, a quote from the bank's own pages or an open list, or a customer report checked by a person. Anything we couldn't find is marked unverified, but it earns no points. So a low overall score often means we haven't found a bank's rules yet, not that the bank is unsafe. That is why the list is sorted by what we can check for every bank.",
     status: "beta",
-    statusNote: "Login rules found for 176 of 7,852 banks and credit unions so far",
+    statusNote: "Login method known for 175 of 7,853 banks and credit unions so far",
     updated: "2026-12-30",
     platform: "Website and open data",
     live: "https://bank-security.usefulailab.org",
@@ -380,7 +382,7 @@ window.PROJECTS = [
         "A deterministic, unit-tested scoring engine computes the 0–100 score, weakest-link caps, pure public-hygiene percentage and data coverage directly from the verified records, with Copy for AI on every comparison and institution view."
       ]
     },
-    next: "Reach out to the 50 largest banks to verify behind-the-login rules (like turning off text-message fallbacks and transfer lockdowns) and collect checked customer reports.",
+    next: "Ask the 50 largest banks to confirm the rules we can't see from outside, such as whether customers can turn off text-message codes, and collect customer reports checked by a person.",
     goals: [
       "Find and quote the login rules of more banks and credit unions, starting with the largest.",
       "Grow reviewer-checked Tier 3 account-holder reports and bank right-of-reply submissions to verify behind-the-login controls.",
@@ -402,7 +404,8 @@ window.PROJECTS = [
       { label: "Chromium HSTS Preload List (BSD-3-Clause)", url: "https://hstspreload.org" }
     ],
     log: [
-      { date: "2026-12-30", text: "Recovered pages from Common Crawl, public MFA PDF guides, JS-rendered sites and the Apple App Store, raising coverage to 47 of the 50 largest banks and 176 policy-audited domains (39 with passkeys or security keys, 111 with authenticator apps or tokens)." },
+      { date: "2026-12-30", text: "An audit found mistakes, now fixed: two banks were shown under other companies' names, one was scored on another bank's website, and we said Bank of America customers can't turn off text-message codes without good evidence. Banks we can't reach now have no score, and unknown login rules say so." },
+      { date: "2026-12-30", text: "Read more public pages, guides and App Store listings, which brought the banks and credit unions with a published security rule to 176, including 47 of the 50 largest banks." },
       { date: "2026-12-29", text: "Read public pages from banks and credit unions nationwide, which raised the number with quoted login rules from 20 to 160. Of those, 38 mention passkeys or security keys, and 2 say you can turn off text-message codes." },
       { date: "2026-12-29", text: "The first working version is live at bank-security.usefulailab.org." },
       { date: "2026-12-28", text: "Idea added." }
