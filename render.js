@@ -205,7 +205,7 @@
     ].join("\n");
   }
   function repoUrls(p) {
-    return (p.links || []).map(function (l) { return l.url || ""; })
+    return (p.links || []).filter(function (l) { return !l.external; }).map(function (l) { return l.url || ""; })
       .filter(function (u) { return /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(u); });
   }
   function auditPrompt(p) {

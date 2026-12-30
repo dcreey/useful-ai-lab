@@ -603,7 +603,10 @@ window.PROJECTS = [
       { label: "Report a broken opt-out", url: "https://github.com/dcreey/opt-out-kit/issues", text: "Brokers change their forms often. Tell us which one stopped working." },
       { label: "Help with the code or data", url: "https://github.com/dcreey/opt-out-kit", text: "The broker list and state rules are open for anyone to improve." }
     ],
-    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/opt-out-kit" }],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/opt-out-kit" },
+      { label: "Big Ass Data Broker Opt-Out List by Yael Grauer (manual guide, CC BY-NC-SA 4.0)", url: "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List", external: true }
+    ],
     log: [
       { date: "2026-12-26", text: "Updated the App Store listing and screenshots for App Review feedback, linking to Useful AI Lab." },
       { date: "2026-12-16", text: "Sent to Apple for App Store review." },
