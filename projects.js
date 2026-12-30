@@ -360,12 +360,12 @@ window.PROJECTS = [
     name: "U.S. Bank Cybersecurity Readiness Index",
     tagline: "Compare how well U.S. banks protect your account from takeover, beyond simple passkey and 2FA checkboxes.",
     question: "How well does my bank actually protect my account from being taken over?",
-    answer: "We can't fully answer that yet for most banks. We found written login rules for only 160 of 7,852 banks and credit unions, and 38 of those say they offer passkeys or security keys, the strongest way to log in. What we can check from outside shows gaps: only 31% fully block fake emails sent in their name.",
+    answer: "We can't fully answer that yet for most banks. We found written login rules for only 176 of 7,852 banks and credit unions, and 39 of those say they offer passkeys or security keys, the strongest way to log in. What we can check from outside shows gaps: only 31% fully block fake emails sent in their name.",
     description:
       "Your bank account is only as safe as its weakest way in. A strong login helps much less if a thief can still get in with a text-message code or an easy security question, or can send your money out unchecked. Most trackers only say whether a bank offers a strong login. This free, open-source index covers 7,852 U.S. banks (4,107) and credit unions (3,745). It scores each one on how you log in, how a lost account is recovered, how well it blocks fake emails, how safe its website is, how it shares your data with other apps, and whether it gives researchers a way to report problems. Every fact links to where it came from: a public check of the bank's website and email settings, a quote from the bank's own pages or an open list, or a customer report checked by a person. Anything we couldn't find is marked unverified, but it earns no points. So a low overall score often means we haven't found a bank's rules yet, not that the bank is unsafe. That is why the list is sorted by what we can check for every bank.",
     status: "beta",
-    statusNote: "Login rules found for 160 of 7,852 banks and credit unions so far",
-    updated: "2026-12-29",
+    statusNote: "Login rules found for 176 of 7,852 banks and credit unions so far",
+    updated: "2026-12-30",
     platform: "Website and open data",
     live: "https://bank-security.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
@@ -380,7 +380,7 @@ window.PROJECTS = [
         "A deterministic, unit-tested scoring engine computes the 0–100 score, weakest-link caps, pure public-hygiene percentage and data coverage directly from the verified records, with Copy for AI on every comparison and institution view."
       ]
     },
-    next: "Find the login rules for 19 of the 50 largest banks, whose websites block automated reading, and collect checked customer reports.",
+    next: "Reach out to the 50 largest banks to verify behind-the-login rules (like turning off text-message fallbacks and transfer lockdowns) and collect checked customer reports.",
     goals: [
       "Find and quote the login rules of more banks and credit unions, starting with the largest.",
       "Grow reviewer-checked Tier 3 account-holder reports and bank right-of-reply submissions to verify behind-the-login controls.",
@@ -402,6 +402,7 @@ window.PROJECTS = [
       { label: "Chromium HSTS Preload List (BSD-3-Clause)", url: "https://hstspreload.org" }
     ],
     log: [
+      { date: "2026-12-30", text: "Recovered pages from Common Crawl, public MFA PDF guides, JS-rendered sites and the Apple App Store, raising coverage to 47 of the 50 largest banks and 176 policy-audited domains (39 with passkeys or security keys, 111 with authenticator apps or tokens)." },
       { date: "2026-12-29", text: "Read public pages from banks and credit unions nationwide, which raised the number with quoted login rules from 20 to 160. Of those, 38 mention passkeys or security keys, and 2 say you can turn off text-message codes." },
       { date: "2026-12-29", text: "The first working version is live at bank-security.usefulailab.org." },
       { date: "2026-12-28", text: "Idea added." }
