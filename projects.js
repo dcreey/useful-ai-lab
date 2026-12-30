@@ -331,9 +331,9 @@ window.PROJECTS = [
       steps: [
         "Claude wrote the fetchers and parser for Texas's Power to Choose plans and Electricity Facts Labels, PUCT monthly delivery charges, choice-state default rates and offers (MA, OH, DC, RI), Illinois price history and Attorney General actions, and all 50 states' bill-help and protection programs.",
         "Every Texas plan's terms (base fee, tiers, time of use, bill credits, minimum-usage fees and delivery charges) are kept only when the parsed math reproduces the label's own 500, 1,000 and 2,000 kWh averages, with a link to each source document.",
-        "A free weekly GitHub job refreshes the data, checks tariffs, and opens a pull request with a random sample of plans for a person to spot-check before merging.",
+        "A free weekly GitHub job refreshes the data, checks tariffs, and saves the result on a separate branch with a random sample of plans. A person opens the pull request and spot-checks it before anything goes live.",
         "Consumer advocates and utility experts have not yet reviewed all 50 states' rate tables, discount rules and wording.",
-        "Your usage and household numbers stay in your browser and never go in the page address or Ask links; they are included in copied AI text only if you tick \"Include my numbers\"."
+        "Your usage and household numbers stay in your browser and never go in the page address or Ask links. Copy for AI includes them unless you untick \"Include my numbers\"."
       ]
     },
     next: "Have consumer advocates and utility experts review the sampled Texas labels, state rates and discount rules, and add automated offer collection for more choice states.",
@@ -350,6 +350,7 @@ window.PROJECTS = [
     ],
     links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/power-plan-check" }],
     log: [
+      { date: "2026-12-30", text: "You can now enter your bill in dollars instead of kWh, and there's a section for people facing a shutoff. Every entry shows its date; 235 of the 279 programs and shutoff rules still say \"Not checked yet\"." },
       { date: "2026-12-30", text: "An audit found mistakes, now fixed: about 180 Texas plans that charge a cancellation fee for each month left were shown as having none, prices were a week old, and Texas's ban on shutoffs in extreme weather was missing. The answer now shows the date of its prices." },
       { date: "2026-12-29", text: "Added dollar income limits for discounts, household and children inputs, and upgraded Copy for AI." },
       { date: "2026-12-28", text: "Expanded to all 50 states and DC: added all 37 regulated states, discounts, bill assistance and shutoff protections nationwide, and a 51-state test suite." },
