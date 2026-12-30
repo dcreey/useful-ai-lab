@@ -121,12 +121,26 @@ const DATED = {
   "benefits-finder": (all) => all(/^data\/programs\/.*\.json$/).flatMap((d) => d.programs).map((p) => ({ id: p.id, date: p.last_checked })),
   "claim-structure-lab": (all) => all(/^data\/claims\/.*\.json$/).map((c) => ({ id: c.id || c.slug, date: c.last_checked })),
   "credit-card-archive": (all) => all(/^data\/cards\.json$/).flatMap((d) => d.cards).map((c) => ({ id: c.id || c.name, date: c.checked })),
+  "power-plan-check": (all) => {
+    const one = (f) => all(new RegExp(`^data/${f}\\.json$`))[0];
+    const list = (o) => Object.entries(o).map(([id, e]) => ({ id, date: e.checked }));
+    return [
+      ...["texas-plans", "oh-offers", "ma-offers", "dc-offers", "ri-offers", "il-ptc-history"].map((f) => ({ id: f, date: one(f).updated })),
+      ...Object.entries(one("texas-plans").tdu).map(([id, e]) => ({ id, date: e.updated })),
+      ...Object.values(one("default-rates").states).flatMap((s) => s.utilities || []).filter((u) => (u.periods || []).length)
+        .map((u) => ({ id: u.id || u.name, date: u.updated || u.checked })),
+      ...list(one("delivery-rates").companies), ...list(one("state-averages").states),
+      ...one("il-enforcement").actions.map((e) => ({ id: e.id || e.name || "il-enforcement", date: e.checked })),
+      ...Object.entries(one("options").states).flatMap(([st, es]) => es.map((e) => ({ id: `${st}: ${e.id || e.name}`, date: e.checked }))),
+    ];
+  },
   "bank-security-index": (all) => all(/^data\/passive-scans\.json$/).flatMap((d) => Object.entries(d.domains)).map(([id, e]) => ({ id, date: e.scannedDate })),
 };
 const DATE_TEST = "every entry shows its date";
+// A date of null is allowed: the data says outright that nobody has checked the entry, and the site shows "Not checked yet".
 // The entries whose date is missing, isn't YYYY-MM-DD, or is in the future (a day's grace for time zones)
 function undated(entries, now = Date.now()) {
-  return entries.filter(({ date }) => !/^\d{4}-\d\d-\d\d$/.test(date || "") || !(Date.parse(date) <= now + 864e5));
+  return entries.filter(({ date }) => date !== null && (!/^\d{4}-\d\d-\d\d$/.test(date || "") || !(Date.parse(date) <= now + 864e5)));
 }
 
 async function audit(r) {
@@ -301,6 +315,8 @@ async function audit(r) {
       const none = undated(entries);
       if (!entries.length) fail(38, "found no entries to check: DATED in tools/audit-repos.js no longer matches the data");
       else if (none.length) fail(38, `${none.length} of ${entries.length} entries have no valid date: ${none.slice(0, 5).map((e) => e.id).join(", ")}`);
+      const unchecked = entries.filter((e) => e.date === null).length;
+      if (unchecked) warn(38, `${unchecked} of ${entries.length} entries say "Not checked yet"`);
     }
     const tests = files.filter((f) => /(^|[/_.-])tests?([/_.-]|$)|smoke|e2e/i.test(f) && /\.(m?js|ts|py)$/.test(f));
     if (!tests.some((f) => read(f).includes(DATE_TEST))) fail(38, `no test named "${DATE_TEST}"`);
