@@ -417,14 +417,14 @@ window.PROJECTS = [
     slug: "claim-structure-lab",
     areas: ["ai", "learning"],
     name: "Claim Structure Lab",
-    tagline: "See how a claim is argued, without being told whether it's true.",
-    question: "How can I tell a real cover-up from a conspiracy theory?",
-    answer: "We don't know yet whether the way a claim is argued is enough to tell. The website, schema, 10 AI-drafted comparison claims, local AI prompt builder and inter-rater agreement tool are live at claims.usefulailab.org, and the first real test is having independent people mark the same claims to see whether they agree.",
+    tagline: "See what evidence exposed real cover-ups, and whether a claim has anything like it.",
+    question: "What evidence exposed real cover-ups, and does this claim have any?",
+    answer: "In the five proven cases we wrote up, including Watergate and Tuskegee, it came out through things like records, investigations and court cases. The sources we read for five well-known theories, such as the faked Moon landings, had nothing like that, and evidence refutes them. An AI wrote all ten entries, and no person has checked them yet.",
     description:
-      "Fact-checks tell you whether one claim is true. This free website shows how a claim is built instead: whether anything could prove it wrong, how many people would have to be in on it, how many unproven steps it stacks up, and whether evidence against it gets counted as proof of a cover-up. Real conspiracies that were proven—such as Watergate, Tuskegee, MKUltra, COINTELPRO and tobacco industry disinformation—sit beside unproven and untestable theories so you can compare them side by side. It never rules a claim true or false or assigns a total score, because a true claim can be argued badly and a false one argued well. To look at a claim of your own, you paste it locally in your browser and copy a ready-made prompt into the AI you already use.",
+      "Real cover-ups happen, and people found out about them through evidence. This free website puts five proven ones (Watergate, Tuskegee, MKUltra, COINTELPRO and the tobacco industry) beside five well-known theories that evidence refutes, and starts each with what exposed it or what refutes it. It also shows how each claim is argued: whether anything could prove it wrong, how many people would have to be in on it, and how many unproven steps it needs. Those patterns can't tell you which cover-ups are real; the handbook they come from says so, and so does every claim page. To look at a claim of your own, you paste it into the page and copy a ready-made prompt into the AI you already use.",
     status: "prototype",
     statusNote: "10 AI-drafted claims; human review and inter-rater test pending",
-    updated: "2026-12-29",
+    updated: "2026-12-30",
     platform: "Website and open data",
     live: "https://claims.usefulailab.org",
     principles: ["free", "open-source", "no-server", "private", "public-data"],
@@ -434,7 +434,7 @@ window.PROJECTS = [
       steps: [
         "The traits come from published research: the seven CONSPIR traits in The Conspiracy Theory Handbook by Stephan Lewandowsky and John Cook.",
         "AI helps draft each entry from primary and historical sources. Every marked trait requires grounded evidence and citations, and entries stay labeled AI-drafted until people check them.",
-        "Each trait is shown on its own. Automatic checks reject any total score or true/false verdict, because a total would read like a verdict.",
+        "Each trait is shown on its own, and automatic checks reject any total score. \"Refuted by evidence\" comes from a cited source, never from the traits.",
         "A zero-dependency agreement tool computes pairwise agreement, Cohen's kappa and Fleiss' kappa so multiple people can mark claims blind and measure whether they agree.",
         "The site sends nothing anywhere: the prompt is made on your device, pasted claims never enter URLs or Ask links, and you choose which AI to give it to."
       ]
@@ -443,7 +443,7 @@ window.PROJECTS = [
     goals: [
       "Have people check the 10 AI-drafted entries against their primary sources and mark them human-checked.",
       "Have several people mark the same claims separately using the rubric and agreement tool, to see whether they agree.",
-      "Expand the open dataset with more documented cover-ups and untestable claims suggested by readers."
+      "Add more documented cover-ups, and harder cases: true claims argued badly, and claims nobody has settled yet."
     ],
     support: [
       { label: "Join the inter-rater test", url: "https://github.com/dcreey/claim-structure-lab/blob/main/docs/INTER-RATER.md", text: "Mark the 10 claims blind using the rubric so we can measure whether different people agree." },
@@ -455,6 +455,7 @@ window.PROJECTS = [
       { label: "ConspirED (research data labeled with six of the traits)", url: "https://aclanthology.org/2026.tacl-1.96/" }
     ],
     log: [
+      { date: "2026-12-30", text: "An audit found that sources were credited with things they don't say, some quotes were altered, and the argument patterns can't tell real cover-ups from theories. We rewrote all ten entries from sources an AI opened, marked patterns \"unclear\" where no source supports them, and changed the question the site asks." },
       { date: "2026-12-29", text: "Published prototype at claims.usefulailab.org and open-sourced the repository: CONSPIR schema and validator, 10 AI-drafted comparison claims (5 proven conspiracies, 5 unproven/untestable theories), side-by-side compare page, local AI prompt analyzer, inter-rater rubric and kappa CLI, and browser smoke tests." },
       { date: "2026-12-26", text: "Idea added." }
     ]
