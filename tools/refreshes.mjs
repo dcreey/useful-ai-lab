@@ -166,13 +166,22 @@ function lastDone(item, dir, closedIssues, key) {
 
 const issueUrl = (p = "") => `/repos/${OWNER}/${HOME_REPO}/issues${p}`;
 async function gh(method, url, body) {
-  const r = await fetch(`https://api.github.com${url}`, {
-    method,
-    headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "useful-ai-lab-refreshes" },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  if (!r.ok) throw new Error(`${method} ${url}: HTTP ${r.status} ${await r.text()}`);
-  return r.status === 204 ? null : r.json();
+  for (let attempt = 1; ; attempt++) {
+    let r;
+    try {
+      r = await fetch(`https://api.github.com${url}`, {
+        method,
+        headers: { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "useful-ai-lab-refreshes" },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch (e) {
+      if (attempt < 3) { await new Promise((ok) => setTimeout(ok, attempt * 1500)); continue; }
+      throw e;
+    }
+    if (r.status >= 500 && attempt < 3) { await new Promise((ok) => setTimeout(ok, attempt * 1500)); continue; }
+    if (!r.ok) throw new Error(`${method} ${url}: HTTP ${r.status} ${await r.text()}`);
+    return r.status === 204 ? null : r.json();
+  }
 }
 async function refreshIssues(state) {
   const out = [];
