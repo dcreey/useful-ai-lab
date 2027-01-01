@@ -897,7 +897,7 @@ window.PROJECTS = [
     question: "Will my retirement savings last across taxes, government pensions and bad market years?",
     answer: "You can model US and Canadian retirement accounts, taxes, government pensions and 1,000-scenario Monte Carlo runs directly in your browser with no account or server. Estimates only, not financial advice—verify any result yourself before relying on it.",
     description:
-      "Most retirement calculators either hide behind an advisory sales funnel or gloss over account types, taxes and sequence-of-returns risk. Retirement Planner is a free, MIT-licensed web app that runs directly in your browser (and works offline after you open it once) with no account, server or tracking. It models US accounts (401(k), IRA, Roth, RMDs and Social Security) and Canadian accounts (RRSP, TFSA, CPP and OAS), compares tax-aware withdrawal paths, and runs 1,000-scenario Monte Carlo simulations. Everything stays in your browser's local storage. Estimates only, not financial advice.",
+      "Most retirement calculators either hide behind an advisory sales funnel or gloss over account types, taxes and sequence-of-returns risk. Retirement Planner is a free, MIT-licensed web app that runs directly in your browser (and works offline after you open it once) with no account, server or tracking. It models US accounts (401(k), IRA, Roth, RMDs and Social Security) and Canadian accounts (RRSP, TFSA, CPP and OAS), simulates tax-aware withdrawals, compares up to three plans side by side, and runs 1,000-scenario Monte Carlo simulations. Everything stays in your browser's local storage. Estimates only, not financial advice.",
     status: "live",
     statusNote: "Estimates only, not financial advice",
     updated: "2026-12-31",
