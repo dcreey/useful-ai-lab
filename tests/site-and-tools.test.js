@@ -52,6 +52,12 @@ test("attributed projects credit real owners and never say from Useful AI Lab (r
     assert.match(detail, /class="credit-note"/, `${p.slug}: detailHtml missing top credit notice`);
     assert.ok(detail.includes(p.credit), `${p.slug}: detailHtml missing creator`);
   }
+  const labMade = ctx.window.PROJECTS.filter((p) => !p.credit);
+  assert.ok(labMade.length > 0);
+  for (const p of labMade) {
+    assert.match(R.cardHtml(p, ctx.window.AREAS), /By Useful AI Lab/, `${p.slug}: card missing By Useful AI Lab`);
+    assert.match(R.detailHtml(p, ctx.window.SITE), /<p class="credit-note">By Useful AI Lab<\/p>/, `${p.slug}: detail missing By Useful AI Lab`);
+  }
 });
 
 test("audit-repos undated rejects missing, malformed, impossible calendar, and future dates while allowing null", () => {

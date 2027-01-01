@@ -76,7 +76,7 @@
     return `<a class="card" href="${LANG.base}/projects/${encodeURIComponent(p.slug)}">` +
       `<div class="row">${pill(p)}<span class="meta">${esc(areaNames(p, AREAS).concat(p.platform ? [t(p.platform)] : []).join(" · "))}</span></div>` +
       `<h3>${esc(p.name)}</h3>${p.question ? `<p class="q">${te(p.question)}</p>` : ""}<p>${te(p.tagline)}</p>` +
-      (p.credit ? `<div class="meta">${te("By")} ${esc(p.credit)} · ${te("independent project")}</div>` : "") +
+      `<div class="meta">${p.credit ? `${te("By")} ${esc(p.credit)} · ${te("independent project")}` : `${te("By")} Useful AI Lab`}</div>` +
       (p.method && p.method.summary ? `<div class="method-line"><b>${te("How AI helped")}</b>${te(p.method.summary)}</div>` : "") +
       `${track(p)}<div class="tags">${tags(p)}</div>` +
       `<div class="row"><span class="meta">${p.updated ? `${te("Updated")} ${esc(fmtDate(p.updated))}` : te("Not checked yet")}</span><span>${needBadges(p)}</span></div></a>`;
@@ -102,7 +102,7 @@
     const dd = (k, v) => `<dt>${te(k)}</dt><dd>${v}</dd>`;
     return `<div class="dlg" style="--sc:${color(p.status)}">${pill(p)}${badges ? " " + badges : ""}` +
       `<h2 id="dTitle">${esc(p.name)}</h2>` +
-      (p.credit ? `<p class="credit-note">${esc(fill("By {credit} — independent project featured here, not made or owned by Useful AI Lab.", { credit: p.credit }))}</p>` : "") +
+      `<p class="credit-note">${p.credit ? esc(fill("By {credit} — independent project featured here, not made or owned by Useful AI Lab.", { credit: p.credit })) : `${te("By")} Useful AI Lab`}</p>` +
       `${p.question ? `<p class="q">${te(p.question)}</p>` : ""}<p class="tagline">${te(p.tagline)}</p>${ctas}${track(p)}` +
       `<div class="stages">${STAGES.map((s, i) => `<span class="${i === idx ? "here" : ""}">${esc(stageName(s))}</span>`).join("")}</div>` +
       `<h4>${te("About")}</h4><p>${te(p.description)}</p>` +
@@ -111,7 +111,7 @@
       auditHtml(auditPrompt(p), t(p.credit ? "Don't take this summary's word for it. Ask an AI to read the code and check these claims." : "Don't take our word for it. Ask an AI to read the code and check these claims.")) +
       `<h4>${te("Details")}</h4><dl>` +
         (p.platform ? dd("Works on", te(p.platform)) : "") +
-        (p.credit ? dd("Made by", esc(p.credit)) : "") +
+        dd("Made by", p.credit ? esc(p.credit) : "Useful AI Lab") +
         (p.cost ? dd("Cost to run", te(p.cost.tier === "low" ? "Low" : "Free") + (p.cost.note ? " — " + te(p.cost.note) : "")) : "") +
         (p.next ? dd("Next", te(p.next)) : "") +
         dd("Updated", esc(p.updated ? fmtDate(p.updated) : t("Not checked yet"))) +
