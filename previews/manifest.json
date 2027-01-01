@@ -59,6 +59,10 @@
   "heading": "Power Plan Check",
   "text": "Sehen Sie, was ein Stromtarif Sie wirklich kostet, je nachdem, wie viel Strom Sie tatsächlich verbrauchen."
  },
+ "de/retirement-planner.png": {
+  "heading": "Retirement Planner",
+  "text": "Ein Ruhestands-Simulator für die USA und Kanada, der direkt im Browser läuft – mit 401(k), IRA, Roth, RRSP, TFSA, Social Security, CPP/OAS und Monte-Carlo-Simulationen."
+ },
  "de/site.png": {
   "heading": "KI für möglichst viele Menschen nützlich machen.",
   "text": "Kostenlose Werkzeuge, offen entwickelt"
@@ -126,6 +130,10 @@
  "en/power-plan-check.png": {
   "heading": "Power Plan Check",
   "text": "See what an electricity plan will really cost you, based on how much power you actually use."
+ },
+ "en/retirement-planner.png": {
+  "heading": "Retirement Planner",
+  "text": "A US and Canada retirement simulator that runs in your browser—covering 401(k), IRA, Roth, RRSP, TFSA, Social Security, CPP/OAS and Monte Carlo runs."
  },
  "en/site.png": {
   "heading": "Making AI useful for as many people as possible.",
@@ -195,6 +203,10 @@
   "heading": "Power Plan Check",
   "text": "Mira cuánto te costará realmente un plan de electricidad, según cuánta energía usas de verdad."
  },
+ "es/retirement-planner.png": {
+  "heading": "Retirement Planner",
+  "text": "Un simulador de jubilación para Estados Unidos y Canadá que funciona en tu navegador: cubre 401(k), IRA, Roth, RRSP, TFSA, Seguro Social, CPP/OAS y simulaciones de Monte Carlo."
+ },
  "es/site.png": {
   "heading": "Hacer que la IA sea útil para la mayor cantidad de personas posible.",
   "text": "Herramientas gratuitas, hechas a la vista de todos"
@@ -262,6 +274,10 @@
  "fr/power-plan-check.png": {
   "heading": "Power Plan Check",
   "text": "Découvrez ce que vous coûtera vraiment une offre d'électricité, selon votre consommation réelle."
+ },
+ "fr/retirement-planner.png": {
+  "heading": "Retirement Planner",
+  "text": "Un simulateur de retraite pour les États-Unis et le Canada qui tourne dans votre navigateur : 401(k), IRA, Roth, REER (RRSP), CELI (TFSA), Social Security, RPC/SV (CPP/OAS) et simulations de Monte-Carlo."
  },
  "fr/site.png": {
   "heading": "Rendre l'IA utile au plus grand nombre.",

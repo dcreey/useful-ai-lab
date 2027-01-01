@@ -888,5 +888,42 @@ window.PROJECTS = [
       { date: "2026-12-14", text: "First public release: the detector, accuracy tests and Supreme Court results." },
       { date: "2026-12-10", text: "First research results: ways to spot AI use, federal trends and a scan of judges' decisions." }
     ]
+  },
+  {
+    slug: "retirement-planner",
+    areas: ["money"],
+    name: "Retirement Planner",
+    tagline: "A US and Canada retirement simulator that runs in your browser—covering 401(k), IRA, Roth, RRSP, TFSA, Social Security, CPP/OAS and Monte Carlo runs.",
+    question: "Will my retirement savings last across taxes, government pensions and bad market years?",
+    answer: "You can model US and Canadian retirement accounts, taxes, government pensions and 1,000-scenario Monte Carlo runs directly in your browser with no account or server. Estimates only, not financial advice—verify any result yourself before relying on it.",
+    description:
+      "Most retirement calculators either hide behind an advisory sales funnel or gloss over account types, taxes and sequence-of-returns risk. Retirement Planner is a free, MIT-licensed web app that runs directly in your browser (and works offline after you open it once) with no account, server or tracking. It models US accounts (401(k), IRA, Roth, RMDs and Social Security) and Canadian accounts (RRSP, TFSA, CPP and OAS), compares tax-aware withdrawal paths, and runs 1,000-scenario Monte Carlo simulations. Everything stays in your browser's local storage. Estimates only, not financial advice.",
+    status: "live",
+    statusNote: "Estimates only, not financial advice",
+    updated: "2026-12-31",
+    platform: "Web",
+    live: "https://mjcrepeau.github.io/retirement-planner/",
+    credit: "Matthew Crepeau and contributors",
+    principles: ["free", "open-source", "no-server", "on-device", "private"],
+    cost: { tier: "free", note: "Static web app on GitHub Pages. All calculations and saved plans stay in your browser." },
+    method: {
+      summary: "Built with Claude Code and checked with an automated calculation test suite; runs in your browser (and offline after first load) with no account, server or AI calls.",
+      steps: [
+        "Built with Claude Code alongside community contributions, including Canadian account and pension support.",
+        "An automated calculation test suite checks tax, withdrawal and simulation math; users are reminded to check results themselves before relying on them.",
+        "No AI runs in the app—everything executes locally in your browser."
+      ]
+    },
+    sponsor: false,
+    support: [
+      { label: "Report a bug or suggest a feature", url: "https://github.com/mjcrepeau/retirement-planner/issues" }
+    ],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/mjcrepeau/retirement-planner" }
+    ],
+    log: [
+      { date: "2027-01-01", text: "Featured on Useful AI Lab with Matthew Crepeau's permission." },
+      { date: "2026-12-31", text: "Active US and Canada tax-aware retirement simulator with 1,000-scenario Monte Carlo runs on GitHub Pages." }
+    ]
   }
 ];
