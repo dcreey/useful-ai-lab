@@ -24,6 +24,7 @@ Link previews: every page has share tags and a 1200x630 preview image (`previews
 - Every project past the idea stage has its public GitHub repo in `links`, so its page gets the "Check it with AI" section. The build names any that don't.
 - `live` (a working version) and `app` (where to install it) put a "See it live" / "Get the app" button at the top of a project. Use only public URLs.
 - Never publish the parents' lawsuit, the novak/ analysis, the sublease, travel-map or claude-mon. Don't name litigants or the family case. BananaBucks: credit Riva Reed only.
+- Featured / third-party projects (lab rule 40): set `credit` to the real creators and `sponsor: false`; never present them as made or owned by Useful AI Lab on cards, project pages, or in AI audit prompts.
 
 ## Domain and Cloudflare (dashboard, not in code)
 

@@ -76,7 +76,7 @@
     return `<a class="card" href="${LANG.base}/projects/${encodeURIComponent(p.slug)}">` +
       `<div class="row">${pill(p)}<span class="meta">${esc(areaNames(p, AREAS).concat(p.platform ? [t(p.platform)] : []).join(" · "))}</span></div>` +
       `<h3>${esc(p.name)}</h3>${p.question ? `<p class="q">${te(p.question)}</p>` : ""}<p>${te(p.tagline)}</p>` +
-      (p.credit ? `<div class="meta">${te("By")} ${esc(p.credit)}</div>` : "") +
+      (p.credit ? `<div class="meta">${te("By")} ${esc(p.credit)} · ${te("independent project")}</div>` : "") +
       (p.method && p.method.summary ? `<div class="method-line"><b>${te("How AI helped")}</b>${te(p.method.summary)}</div>` : "") +
       `${track(p)}<div class="tags">${tags(p)}</div>` +
       `<div class="row"><span class="meta">${p.updated ? `${te("Updated")} ${esc(fmtDate(p.updated))}` : te("Not checked yet")}</span><span>${needBadges(p)}</span></div></a>`;
@@ -101,12 +101,14 @@
       .filter((c) => safeUrl(c[0])).map((c) => extLink(c[0], t(c[1]) + " ↗", "live")).join(" ");
     const dd = (k, v) => `<dt>${te(k)}</dt><dd>${v}</dd>`;
     return `<div class="dlg" style="--sc:${color(p.status)}">${pill(p)}${badges ? " " + badges : ""}` +
-      `<h2 id="dTitle">${esc(p.name)}</h2>${p.question ? `<p class="q">${te(p.question)}</p>` : ""}<p class="tagline">${te(p.tagline)}</p>${ctas}${track(p)}` +
+      `<h2 id="dTitle">${esc(p.name)}</h2>` +
+      (p.credit ? `<p class="credit-note">${esc(fill("By {credit} — independent project featured here, not made or owned by Useful AI Lab.", { credit: p.credit }))}</p>` : "") +
+      `${p.question ? `<p class="q">${te(p.question)}</p>` : ""}<p class="tagline">${te(p.tagline)}</p>${ctas}${track(p)}` +
       `<div class="stages">${STAGES.map((s, i) => `<span class="${i === idx ? "here" : ""}">${esc(stageName(s))}</span>`).join("")}</div>` +
       `<h4>${te("About")}</h4><p>${te(p.description)}</p>` +
       (p.answer ? `<h4>${te("The answer so far")}</h4><p>${te(p.answer)}</p>` : "") +
       (p.method ? `<h4>${te("How AI was used")}</h4><div class="method">${p.method.summary ? `<p>${te(p.method.summary)}</p>` : ""}${(p.method.steps || []).length ? `<ol>${p.method.steps.map((s) => `<li>${te(s)}</li>`).join("")}</ol>` : ""}</div>` : "") +
-      auditHtml(auditPrompt(p), t("Don't take our word for it. Ask an AI to read the code and check these claims.")) +
+      auditHtml(auditPrompt(p), t(p.credit ? "Don't take this summary's word for it. Ask an AI to read the code and check these claims." : "Don't take our word for it. Ask an AI to read the code and check these claims.")) +
       `<h4>${te("Details")}</h4><dl>` +
         (p.platform ? dd("Works on", te(p.platform)) : "") +
         (p.credit ? dd("Made by", esc(p.credit)) : "") +
@@ -152,7 +154,10 @@
   function auditPrompt(p) {
     const repos = repoUrls(p);
     if (!repos.length) return "";
-    const lines = [fill('Please audit the open-source project "{name}" from Useful AI Lab (usefulailab.org).', { name: p.name })];
+    const intro = p.credit
+      ? fill('Please audit the open-source project "{name}" by {credit} (featured on Useful AI Lab, usefulailab.org; independent project, not made or owned by Useful AI Lab).', { name: p.name, credit: p.credit })
+      : fill('Please audit the open-source project "{name}" from Useful AI Lab (usefulailab.org).', { name: p.name });
+    const lines = [intro];
     if (safeUrl(p.live)) lines.push(fill("It runs at {url}", { url: p.live }));
     lines.push(`${t("Its code:")} ${repos.join(" ")}`);
     const claims = (p.principles || []).filter((k) => CLAIMS[k]).map((k) => t(CLAIMS[k]));

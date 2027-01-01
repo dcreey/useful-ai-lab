@@ -75,6 +75,7 @@ This file is in the repo but not on the site (`build.sh` doesn't copy it).
     - **User-facing text:** Plain words, as short as they can be while staying accurate and unambiguous.
 
     (Added December 30, 2026. Numbered 39 so the other rules keep their numbers.)
+40. **Attribute every featured or third-party project unmistakably to its real owners.** Whenever a site lists a project made or owned by someone else (`credit` set in `projects.js`), credit its real creators on the card and at the top of the project page, state clearly that it is an independent project featured here (not made or owned by Useful AI Lab), omit the lab's sponsor link (`sponsor: false`), exclude its repo from the lab's own `principles.html` audit list, and word its "Check it with AI" prompt to name the real creator rather than saying "from Useful AI Lab". (Added January 1, 2027. Numbered 40 so the other rules keep their numbers.)
 
 ## Sites and apps
 

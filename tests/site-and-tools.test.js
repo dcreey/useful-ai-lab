@@ -33,6 +33,25 @@ test("principles.html audit prompt excludes external third-party repositories", 
   const html = fs.readFileSync(path.join(ROOT, "dist/principles.html"), "utf8");
   assert.match(html, /github\.com\/dcreey\/useful-ai-lab/);
   assert.doesNotMatch(html, /yaelwrites/);
+  assert.doesNotMatch(html, /mjcrepeau\/retirement-planner/);
+});
+
+test("attributed projects credit real owners and never say from Useful AI Lab (rule 40)", () => {
+  const vm = require("node:vm");
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "projects.js"), "utf8"), ctx);
+  const attributed = ctx.window.PROJECTS.filter((p) => p.credit);
+  assert.ok(attributed.length > 0);
+  for (const p of attributed) {
+    assert.strictEqual(p.sponsor, false, `${p.slug}: sponsor must be false`);
+    const prompt = R.auditPrompt(p);
+    assert.doesNotMatch(prompt, /from Useful AI Lab/, `${p.slug}: auditPrompt claimed lab ownership`);
+    assert.ok(prompt.includes(p.credit), `${p.slug}: auditPrompt missing creator`);
+    assert.match(prompt, /not made or owned by Useful AI Lab/, `${p.slug}: auditPrompt missing independence note`);
+    const detail = R.detailHtml(p, ctx.window.SITE);
+    assert.match(detail, /class="credit-note"/, `${p.slug}: detailHtml missing top credit notice`);
+    assert.ok(detail.includes(p.credit), `${p.slug}: detailHtml missing creator`);
+  }
 });
 
 test("audit-repos undated rejects missing, malformed, impossible calendar, and future dates while allowing null", () => {

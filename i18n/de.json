@@ -810,5 +810,9 @@
   "Static web app on GitHub Pages. All calculations and saved plans stay in your browser.": "Statische Web-App auf GitHub Pages. Alle Berechnungen und gespeicherten Pläne bleiben in Ihrem Browser.",
   "Report a bug or suggest a feature": "Fehler melden oder Funktion vorschlagen",
   "Featured on Useful AI Lab with Matthew Crepeau's permission.": "Mit Erlaubnis von Matthew Crepeau auf Useful AI Lab vorgestellt.",
-  "Active US and Canada tax-aware retirement simulator with 1,000-scenario Monte Carlo runs on GitHub Pages.": "Aktiver steuerbewusster Ruhestands-Simulator für die USA und Kanada mit 1.000-Szenarien-Monte-Carlo-Läufen auf GitHub Pages."
+  "Active US and Canada tax-aware retirement simulator with 1,000-scenario Monte Carlo runs on GitHub Pages.": "Aktiver steuerbewusster Ruhestands-Simulator für die USA und Kanada mit 1.000-Szenarien-Monte-Carlo-Läufen auf GitHub Pages.",
+  "independent project": "unabhängiges Projekt",
+  "By {credit} — independent project featured here, not made or owned by Useful AI Lab.": "Von {credit} — unabhängiges Projekt, das hier vorgestellt wird, nicht von Useful AI Lab erstellt oder betrieben.",
+  "Don't take this summary's word for it. Ask an AI to read the code and check these claims.": "Verlassen Sie sich nicht nur auf diese Zusammenfassung. Lassen Sie eine KI den Code lesen und diese Angaben prüfen.",
+  "Please audit the open-source project \"{name}\" by {credit} (featured on Useful AI Lab, usefulailab.org; independent project, not made or owned by Useful AI Lab).": "Bitte prüfe das Open-Source-Projekt „{name}“ von {credit} (vorgestellt auf Useful AI Lab, usefulailab.org; unabhängiges Projekt, nicht von Useful AI Lab erstellt oder betrieben)."
 }

@@ -177,8 +177,8 @@ const pageDates = new Map(PAGES.map(([file]) => {
   return [file, file === "index.html" && newestProject > d ? newestProject : d];
 }));
 
-const LAB_REPOS = [...new Set([SITE.sourceUrl].filter((u) => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(u || ""))
-  .concat(...PROJECTS.map((p) => R.repoUrls(p))))];
+const LAB_REPOS = [...new Set([SITE.sourceUrl].filter((u) => /^https:\/\/github\.com\/dcreey\/[\w.-]+\/?$/.test(u || ""))
+  .concat(...PROJECTS.filter((p) => !p.credit).flatMap((p) => R.repoUrls(p)).filter((u) => /^https:\/\/github\.com\/dcreey\//.test(u))))];
 
 const principlesAuditHtml = (L) => R.auditHtml(
   [R.fill("Please audit Useful AI Lab (usefulailab.org) and its projects against the principles it publishes at {url}", { url: urlFor(L, "/principles") }),
