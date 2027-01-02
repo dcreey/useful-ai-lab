@@ -624,61 +624,63 @@ window.PROJECTS = [
     name: "Medical Cost Map",
     tagline: "Shop for medical care: where to go, what it should cost, and whether to use your insurance.",
     question: "Where should I go for care, and what will it cost me?",
-    answer: "Hospitals and insurers have to publish their prices, so you can compare them before you go. An early version does that for a few states. It shows typical prices, not your final bill.",
+    answer: "Hospitals have to publish their prices, so you can compare them before you go. Live now across all 50 states and D.C. (3,529 of 4,514 hospitals, checked 2026-12-30; 985 are still missing or blocked). It shows typical prices, not your final bill.",
     description:
-      "A free website for shopping for medical care before you go. Search for a procedure, like \"having a baby\" or \"mammogram\", and compare hospitals near you on a map: what insurers typically pay, the cash price if you pay without insurance, and your own plan's rate when the hospital lists it. Each hospital also shows Medicare's quality scores, including its overall star rating, patient ratings and safety, so you can weigh price against how good the care is. And it shows whether your plan usually beats the cash price, so you can decide whether to use your insurance or pay cash, especially before you've met your deductible. Built only from public data: the prices hospitals and insurers are required to publish, plus Medicare's public data and quality ratings. The goal is that anyone, of any income or background, understands it immediately. An early version is online: it covers only a few states and isn't updated regularly yet.",
-    status: "building",
-    statusNote: "Early version online: a few states, prices refreshed 4 times a year",
-    updated: "2026-12-24",
+      "A free website for shopping for medical care before you go. Search for a procedure, like \"having a baby\" or \"mammogram\", and compare hospitals near you on a map: what insurers typically pay, the cash price if you pay without insurance, and your own plan's rate when the hospital lists it. Each hospital also shows Medicare's quality scores, including its overall star rating, patient ratings and safety, so you can weigh price against how good the care is. And it shows whether your plan usually beats the cash price, so you can decide whether to use your insurance or pay cash, especially before you've met your deductible. Built only from public data: the prices hospitals are required to publish, plus Medicare's public data and quality ratings, with automated quality checks and public per-hospital data-quality notes. Live across all 50 states and D.C. (3,529 of 4,514 CMS hospitals); 985 hospitals are still missing or blocked behind bot walls, and prices refresh quarterly until funded for serving at scale and monthly updates.",
+    status: "live",
+    statusNote: "All 50 states and D.C. live (3,529 of 4,514 hospitals); refreshed quarterly until funded",
+    updated: "2026-12-30",
     platform: "Website",
     live: "https://medical-costs.usefulailab.org",
     principles: ["free", "open-source", "no-server", "public-data"],
-    cost: { tier: "low", note: "Hospital price files are turned into simple data files, stored online and served through a low-cost content network. No server to run." },
-    needsFunding: "Finishing the build and one year of running costs for all 50 states, with prices refreshed every month: about $400.",
+    cost: { tier: "low", note: "Hospital price files are turned into static price packs, stored online and served through a content network. No server to run." },
+    needsFunding: "Serving all 50 states at scale with monthly price refreshes, and filling in the remaining 985 missing or blocked hospitals: about $400 for one year.",
     budget: {
-      title: "Estimated cost, first year",
+      title: "Estimated cost, one year at scale",
       items: [
-        { label: "Monthly price update (a cloud computer for about 2 days)", month: 7 },
-        { label: "Storing the site and its data", month: 3 },
-        { label: "Refreshing the content network after each update", month: 8 },
-        { label: "Serving visitors (about 50,000 visits a month, free content network)", month: 0 },
-        { label: "First full run for all 50 states", once: 20 },
-        { label: "AI matching everyday words to billing codes (once, then kept)", once: 20 },
-        { label: "AI coding help while building the rest (Claude Pro plan, 2 months)", once: 40 }
+        { label: "Monthly price update across all 50 states (a cloud computer for about 2 days)", month: 7 },
+        { label: "Storing the site, price packs, and working data", month: 3 },
+        { label: "Refreshing the content network after each monthly update", month: 8 },
+        { label: "Serving high traffic at scale (CDN and Cloud Run headroom beyond free tiers)", month: 5 },
+        { label: "Filling in the remaining 985 missing or blocked hospitals (AI coding help, 2 months Claude Pro)", once: 40 }
       ],
       margin: 25,
       goal: 400,
       build: {
-        time: "About 100 hours over 2 months, part-time. So far: about 50 hours over 10 days.",
-        tokens: "About 2 billion, mostly Claude re-reading the code as it works: about $400 at pay-as-you-go prices, covered by the $20-a-month plan above."
+        time: "All 50 states are live; roughly 40–60 hours remaining to track down missing hospitals and add wait-time signals.",
+        tokens: "Covered by the $20-a-month Claude Pro plan above."
       },
       goalNote: "for one year (rounded up)",
-      note: "Doesn't include anyone's time. More visitors barely change the cost: the content network is free, and the refresh depends on how much data changes, not on visits."
+      note: "Doesn't include anyone's time. Modest traffic is free on Cloudflare; the $5/month headroom covers spikes if the site is widely shared."
     },
     method: {
-      summary: "AI does the data work and turns everyday words into medical billing codes. It never makes up a price.",
+      summary: "AI writes the parsers and quality checks for messy hospital files. It never makes up a price.",
       steps: [
-        "Claude helped write almost all of it: 66 of 67 changes to the code.",
-        "The tools Claude wrote read hospitals' published price files, which come in many different formats, and combine them into one.",
-        "Planned: an AI model matches everyday searches (\"having a baby\") to the right billing codes, or asks one clarifying question (vaginal birth or planned C-section?).",
+        "AI helped write the pipeline, parsers, and static site; every price comes directly from hospitals' published files or CMS Medicare data.",
+        "Automated QA checks every build against hand-checked golden cases, raw-vs-parsed samples, CMS's open-source schema validator, and state peer medians — filtering 27.3M corrupted rows (multipliers, placeholders, and mangled codes) before publishing.",
+        "Remaining hospital-file issues and missing hospitals are published openly on the site and in docs/qa-summary.md.",
         "Rule: numbers come from published data, never from AI."
       ]
     },
-    next: "Expand from 5 states to all 50 states and add everyday-word search in English and Spanish.",
+    next: "Fill in the remaining 985 missing or blocked hospitals, move to monthly cloud refreshes, and add wait-time signals.",
     goals: [
-      "Cover all 50 states.",
-      "Refresh every price once a month, so it stays current.",
+      "Fill in the remaining 985 missing or blocked hospitals to reach near-complete U.S. coverage.",
+      "Serve high traffic reliably at scale and refresh every price once a month.",
       "Show how long patients wait for common procedures, next to the price.",
       "Add more signals of quality, so price sits beside how good the care is.",
-      "Search in everyday words, in English and Spanish, and check with real people that it makes sense at a glance."
+      "Keep improving plain-language search in English and Spanish with real-user testing."
     ],
     support: [
       { label: "Pass it on", text: "Share it with someone planning a procedure or facing a medical bill." },
-      { label: "Report a mistake", url: "https://github.com/dcreey/healthcare-map/issues/new?template=mistake.yml", text: "A wrong price, address or kind of place? Every hospital on the map has a link to report it." },
-      { label: "Help with the code or data", url: "https://github.com/dcreey/healthcare-map", text: "The pipeline and the website are open for anyone to check and improve." }
+      { label: "Report a mistake", url: "https://github.com/dcreey/healthcare-map/issues/new?template=mistake.yml", text: "A wrong price, missing hospital, or broken file link? Every hospital on the map has a link to report it." },
+      { label: "Help with the code or data", url: "https://github.com/dcreey/healthcare-map", text: "The pipeline, QA scorecard, and website are open for anyone to check and improve." }
     ],
-    links: [{ label: "Source on GitHub", url: "https://github.com/dcreey/healthcare-map" }],
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/dcreey/healthcare-map" },
+      { label: "Data quality & coverage", url: "https://github.com/dcreey/healthcare-map/blob/main/docs/qa-summary.md" }
+    ],
     log: [
+      { date: "2026-12-30", text: "Live across all 50 states and D.C. (3,529 of 4,514 hospitals), with automated QA filtering 27.3M corrupted rows, CMS schema validation in the pipeline, and public data-quality notes on the site." },
       { date: "2026-12-24", text: "Set a quarterly price-refresh schedule while in beta and stopped keeping raw hospital files in cloud storage." },
       { date: "2026-12-17", text: "The code is now open for anyone on GitHub." },
       { date: "2026-12-17", text: "Early version for a few states, at medical-costs.usefulailab.org." },
